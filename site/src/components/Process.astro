@@ -1,0 +1,30 @@
+---
+import { process } from "../data/site";
+import ProcessDrawing from "./ProcessDrawing.astro";
+import "../styles/process.css";
+---
+
+<section id="zusammenarbeit" class="process section-dark" aria-labelledby="process-heading">
+  <div class="shell">
+    <header class="process-intro">
+      <div class="section-meta">Zusammenarbeit</div>
+      <h2 id="process-heading" data-arrival>Ihr Vorhaben. <em>Ein klarer Weg.</em></h2>
+    </header>
+    <ol class="process-steps" role="list">
+      {process.map(([title, copy], i) => (
+        <li class="process-step">
+          <div class="study-plate" data-study-reveal>
+            <ProcessDrawing step={i + 1} />
+          </div>
+          <div class="study-caption" data-study-reveal>
+            <span class="study-number" aria-hidden="true">0{i + 1}</span>
+            <div class="study-text">
+              <h3>{title}</h3>
+              <p>{copy}</p>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

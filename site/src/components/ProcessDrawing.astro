@@ -1,0 +1,100 @@
+---
+import RoomStudy from "./RoomStudy.astro";
+interface Props { step: number }
+const { step } = Astro.props;
+---
+<svg class="process-art" viewBox="0 0 420 252" aria-hidden="true" focusable="false">
+  {step === 1 && <>
+    <defs>
+      <linearGradient id="study-paper" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+        <stop stop-color="#fffaf0" /><stop offset="1" stop-color="#e8dcc5" />
+      </linearGradient>
+    </defs>
+    <ellipse cx="204" cy="169" rx="157" ry="36" fill="#563f2a" opacity=".23" style="filter:blur(8px)" />
+    <g transform="matrix(1 .26 -.72 .59 150 44)">
+      <path d="M-5 10 227 3l8 157-229 6z" fill="#bba88b" />
+      <path d="m-4 5 231-3 5 157-230 5z" fill="#e1cfb1" stroke="#bca988" />
+      <path d="M0 0h229v157H0z" fill="url(#study-paper)" stroke="#d7c6a9" />
+      <g fill="none" stroke="#bcae97" stroke-width=".85">
+        <path d="M12 12h205v133H12zM23 119h181M26 27h165m-150-9v106m143-107v107M20 138h51m9 0h19" />
+        <path d="M36 112h154m-150-4v8m143-8v8M202 33v62m-4-62h8m-8 62h8" />
+      </g>
+      <g fill="none" stroke-linecap="square" stroke-linejoin="round">
+        <path class="plan-line" pathLength="1" d="M79 97H40V33h143v64h-78" stroke="#514c40" stroke-width="3.3" />
+        <path class="plan-detail" pathLength="1" d="M118 33v38m0 15v11m0-31h65M80 97V74a23 23 0 0 1 23 23" stroke="#686756" stroke-width="1.5" />
+        <path class="plan-detail plan-fittings" pathLength="1" d="M49 40h45v13H49zm78 0h46v18h-46zM49 70h13v20H49z" stroke="#908d78" stroke-width="1.2" />
+        <path d="M59 33h38m40 0h32" stroke="#c29061" stroke-width="4" />
+      </g>
+      <g fill="#a89b85"><path d="M172 130h34v2h-34zm0 6h21v1h-21z" /></g>
+    </g>
+    <g class="pencil" transform="translate(255 104)">
+      <g transform="rotate(-35) translate(0 -6)">
+        <path d="m0 6 22-4h97v7H22z" fill="#6a5945" opacity=".3" transform="translate(1 5)" />
+        <path d="m0 6 19-5h107l3 2v5l-3 2H19z" fill="#895339" />
+        <path d="M19 1h107l3 2-108 1z" fill="#e2a36d" />
+        <path d="M21 4h108v4H21z" fill="#bc7149" />
+        <path d="m0 6 19-5 3 3-2 2 2 2-3 2z" fill="#e2c29b" />
+        <path d="m0 6 7-2 1 3z" fill="#403b31" />
+        <path d="M116 1h5v9h-5z" fill="#d2bb92" />
+      </g>
+    </g>
+  </>}
+  {step === 2 && <>
+    <defs>
+      <pattern id="swatch-stone" width="17" height="13" patternUnits="userSpaceOnUse">
+        <path d="m2 3 2-1 1 2-2 1zm8 7 3-1v2h-3z" fill="#a7967c" opacity=".5" />
+        <path d="m7 5 1-1 2 1-2 1z" fill="#fff3dd" />
+      </pattern>
+      <pattern id="swatch-oak" width="78" height="12" patternUnits="userSpaceOnUse">
+        <path d="M-2 2q20 3 44 0t45 0M-2 7q16-2 34 1t55-1" fill="none" stroke="#925e3f" stroke-width="1" opacity=".65" />
+      </pattern>
+    </defs>
+    <ellipse cx="218" cy="174" rx="144" ry="36" fill="#101d19" opacity=".54" style="filter:blur(9px)" />
+    <g transform="matrix(1 .33 -.81 .52 148 47)">
+      <path d="m-4 14 219-6 10 148-219 7z" fill="#688074" />
+      <path d="M0 0h219v150H0z" fill="#a2b3a5" stroke="#bbc5b5" stroke-width=".9" />
+      <g stroke="#536f65" stroke-width="1.1" fill="none">
+        <path d="M13 13h194v124H13zM26 114h164M31 30h144v65h-54m-22 0H31Zm86 0v43m0 9v13m0-35h58" />
+        <path d="M36 103h140m-142-4v8m141-8v8" />
+      </g>
+    </g>
+    <g transform="matrix(1 .33 -.81 .52 148 47)">
+      <g class="sample sample-stone">
+        <path d="M32 36h98v62H32z" fill="#796953" transform="translate(3 5)" />
+        <path d="M28 30h102v62H28z" fill="#e5d6b8" />
+        <path d="M28 30h102v62H28z" fill="url(#swatch-stone)" />
+      </g>
+      <g class="sample sample-wood">
+        <path d="M83 47h94v60H83z" fill="#74563d" transform="translate(3 6)" />
+        <path d="M83 46h94v58H83z" fill="#c99364" />
+        <path d="M83 46h94v58H83z" fill="url(#swatch-oak)" />
+      </g>
+      <g class="sample sample-clay">
+        <path d="M137 70h66v54h-66z" fill="#744838" transform="translate(3 5)" />
+        <path d="M137 70h66v53h-66z" fill="#bf7c5c" stroke="#d79876" stroke-width="1.2" />
+        <path d="M142 75h56v42h-56z" fill="none" stroke="#e0ab86" opacity=".4" />
+      </g>
+    </g>
+    <g transform="matrix(1 -.22 .42 .73 197 84)">
+      <g class="ruler">
+        <path d="M0 0h142v15H0z" fill="#b49159" stroke="#ead19a" />
+        {Array.from({length:34}, (_, i) => <path d={`M${6 + i * 4} 0v${i % 5 === 0 ? 8 : 3.5}`} stroke="#70593b" stroke-width=".85" />)}
+        <circle cx="135" cy="11" r="1.5" fill="#526558" />
+      </g>
+    </g>
+  </>}
+  {step === 3 && <RoomStudy finished={false} />}
+  {step === 4 && <>
+    <defs>
+      <linearGradient id="room-window" x2="0" y2="1">
+        <stop stop-color="#b2c7c2" /><stop offset="1" stop-color="#ede9d1" />
+      </linearGradient>
+      <pattern id="room-oak-floor" width="54" height="14" patternUnits="userSpaceOnUse">
+        <path d="M0 0h54v14H0z" fill="#d9b487" />
+        <path d="M0 .6h54M0 7.5h54M14 0v7m26 0v7" fill="none" stroke="#b18864" stroke-width=".65" />
+        <path d="M2 5q10-2 30-1m-13 6q14 1 28 0" fill="none" stroke="#bb9067" stroke-width=".55" />
+      </pattern>
+    </defs>
+    <RoomStudy finished />
+  </>}
+</svg>

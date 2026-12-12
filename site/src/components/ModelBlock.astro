@@ -1,0 +1,18 @@
+---
+// Axonometric projection shared by the shell, joinery and furniture of the room study.
+interface Props {
+  x: number; y: number; z: number;
+  width: number; depth: number; height: number;
+  colors: [string, string, string];
+}
+const { x, y, z, width, depth, height, colors } = Astro.props;
+const point = (dx: number, dy: number, dz: number) =>
+  `${(179 + x + dx - .82 * (y + dy)).toFixed(2)},${(108 + .34 * (x + dx) + .47 * (y + dy) - z - dz).toFixed(2)}`;
+const back = point(0, 0, height), right = point(width, 0, height);
+const left = point(0, depth, height), front = point(width, depth, height);
+---
+<g stroke-linejoin="round">
+  <polygon fill={colors[1]} points={`${left} ${front} ${point(width, depth, 0)} ${point(0, depth, 0)}`} />
+  <polygon fill={colors[2]} points={`${front} ${right} ${point(width, 0, 0)} ${point(width, depth, 0)}`} />
+  <polygon fill={colors[0]} points={`${back} ${right} ${front} ${left}`} />
+</g>

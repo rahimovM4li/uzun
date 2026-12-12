@@ -1,0 +1,13 @@
+node_modules/
+.astro/
+site/dist/
+.DS_Store
+.env
+.env.*
+!.env.example
+motion/**/.hyperframes/
+motion/**/renders/
+motion/**/snapshots/
+__pycache__/
+# Unbearbeitete Kundenfotos im Projektstamm
+/*.jpg

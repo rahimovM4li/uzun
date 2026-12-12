@@ -1,0 +1,50 @@
+---
+import { photo } from "../data/site";
+const samples = [
+  { asset: "fliese", title: "Fliese", className: "ceramic" },
+  { asset: "wand", title: "Wand", className: "finish" },
+  { asset: "material", title: "Boden", className: "timber" },
+] as const;
+---
+
+<section
+  class="sample-intro shell"
+  id="haltung"
+  aria-labelledby="intro-heading"
+>
+  <div class="sample-copy">
+    <div class="section-meta">Unser Anspruch</div>
+    <h2 id="intro-heading" data-arrival>
+      Vom ersten Strich.
+      <br />
+      <em>Bis ins Detail.</em>
+    </h2>
+    <p class="prose">
+      An einer sauberen Kante, am Anschluss zur Wand, am Übergang von Raum zu
+      Raum zeigt sich gutes Handwerk. Diesen Blick fürs Detail bringen wir in
+      Ihr Bauvorhaben ein.
+    </p>
+  </div>
+  <figure class="sample-book" data-scroll-figure>
+    <div class="sample-leaves">
+      {samples.map((sample) => (
+        <div class={"sample-leaf " + sample.className}>
+          <div class="sample-surface">
+            <img
+              {...photo(sample.asset)}
+              sizes="(max-width: 760px) 140px, 200px"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <span class="sample-label">
+            <i></i>
+            {sample.title}
+          </span>
+        </div>
+      ))}
+    </div>
+    <figcaption>Oberflächen aus unseren Arbeiten</figcaption>
+  </figure>
+</section>

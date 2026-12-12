@@ -1,0 +1,109 @@
+---
+import darkArtwork from "../../public/marke/horizontal-dunkel.svg?raw";
+import lightArtwork from "../../public/marke/horizontal-hell.svg?raw";
+
+interface Props {
+  placement: "header" | "menu";
+}
+
+const { placement } = Astro.props;
+const inHeader = placement === "header";
+const maskId = `${placement}-logo-reveal`;
+// Embed the small master so the first frame never waits for a separate image request.
+const artwork = "data:image/svg+xml," + encodeURIComponent(inHeader ? darkArtwork : lightArtwork);
+
+// The four reveal areas follow the glyphs in the horizontal UZUN wordmark.
+const letters = [[84, 30], [115, 30], [147, 30], [180, 34]];
+---
+
+<svg
+  class="animated-logo"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 215 54"
+  width={inHeader ? 180 : 165}
+  height={inHeader ? 46 : 43}
+  style={`--logo-mask: url(#${maskId})`}
+  role="img"
+  aria-label="UZUN Bau & Ausbau"
+  focusable="false"
+>
+  <defs>
+    <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="215" height="54" fill="white">
+      <rect class="house" width="80" height="54" />
+      {letters.map(([x, width], i) => (
+        <rect class="letter" x={x} y="4" width={width} height="33" style={`--delay: ${540 + i * 120}ms`} />
+      ))}
+      <rect class="subtitle" x="82" y="38" width="133" height="16" />
+    </mask>
+  </defs>
+  <image class="artwork" href={artwork} width="215" height="54" />
+  <g transform="translate(0 3) scale(.8)">
+    <path
+      class="roof-trace"
+      d="M2 34 47 8.5 69.5 21.5V9.5h5v15.3L92 34.5"
+      pathLength="1"
+      fill="none"
+      stroke={inHeader ? "#8c5c32" : "#e9b880"}
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      opacity="0"
+    />
+  </g>
+</svg>
+
+<style>
+  .animated-logo {
+    max-width: 100%;
+    height: auto;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .animated-logo {
+      --subtitle-start: 1180ms;
+      --subtitle-duration: 540ms;
+    }
+    .artwork {
+      animation: reveal-artwork calc(var(--subtitle-start) + var(--subtitle-duration)) linear;
+    }
+    .roof-trace {
+      stroke-dasharray: 1;
+      animation: sketch-roof 1050ms linear both;
+    }
+    .house {
+      animation: resolve-house 460ms 440ms ease-out backwards;
+    }
+    .letter,
+    .subtitle {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: uncover-letter 500ms var(--delay) cubic-bezier(.28,.35,.2,1) backwards;
+    }
+    .subtitle {
+      --delay: var(--subtitle-start);
+      transform-origin: left center;
+      animation-name: uncover-subtitle;
+      animation-duration: var(--subtitle-duration);
+    }
+    @keyframes reveal-artwork {
+      from, to { mask: var(--logo-mask); }
+    }
+    @keyframes sketch-roof {
+      0% { opacity: 0; stroke-dashoffset: 1; }
+      10% { opacity: 1; }
+      60% { opacity: 1; stroke-dashoffset: 0; }
+      100% { opacity: 0; stroke-dashoffset: 0; }
+    }
+    @keyframes resolve-house {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes uncover-letter {
+      from { opacity: 0; transform: scaleY(0); }
+      to { opacity: 1; transform: scaleY(1); }
+    }
+    @keyframes uncover-subtitle {
+      from { opacity: 0; transform: scaleX(0); }
+      to { opacity: 1; transform: scaleX(1); }
+    }
+  }
+</style>

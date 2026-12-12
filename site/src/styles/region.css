@@ -1,0 +1,76 @@
+.map-plate {
+  position: relative;
+  grid-column: 7/-1;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 6px var(--curve) 6px var(--curve);
+  background: #23392f;
+}
+.map-plate .map {
+  background: radial-gradient(ellipse at 30% 26%, #304b3e, #1d3129);
+  border-radius: inherit;
+}
+.map-label {
+  font-family: var(--display-sans);
+  font-weight: 580;
+  stroke: #344e40;
+  stroke-width: 4px;
+  paint-order: stroke fill;
+  stroke-linejoin: round;
+}
+.map-motion {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #879781;
+  border-radius: 50%;
+  background: #20342b;
+  color: #ffe4bb;
+}
+.map-motion:hover { background: #375142; }
+.map-motion:focus-visible { outline-color: #ffdda9; }
+.map-motion svg:last-child,
+.map-plate.paused .map-motion svg:first-child { display: none; }
+.map-plate.paused .map-motion svg:last-child { display: block; }
+@media (prefers-reduced-motion: reduce) {
+  .map-motion { display: none; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .map-plate.motion-ready .map-edge {
+    stroke-dasharray: 1;
+    animation: chart-outline 3s cubic-bezier(.32,.15,.3,1) both;
+  }
+  .map-plate.motion-ready .map-city {
+    animation: mark-city 900ms calc(800ms + var(--beat)) ease-in-out backwards;
+  }
+  .map-plate.motion-ready .map-wave {
+    animation: city-wave 3.2s calc(1150ms + var(--beat)) ease-out infinite both;
+  }
+  .map-plate.motion-ready .map-glow {
+    animation: city-glow 3.2s calc(1150ms + var(--beat)) ease-out infinite both;
+  }
+  .map-plate:is(.paused,:not(.in-view)) :is(.map-edge,.map-city,.map-wave,.map-glow) {
+    animation-play-state: paused;
+  }
+  @keyframes mark-city {
+    from { opacity: .12; }
+    to { opacity: 1; }
+  }
+  @keyframes chart-outline {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes city-wave {
+    0% { opacity: 0; transform: scale(.8); }
+    18% { opacity: .8; }
+    76%,100% { opacity: 0; transform: scale(2.35); }
+  }
+  @keyframes city-glow {
+    0%,72%,100% { opacity: .28; }
+    17% { opacity: 1; }
+  }
+}

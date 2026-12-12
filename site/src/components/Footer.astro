@@ -1,0 +1,56 @@
+---
+import { company, navigation } from "../data/site";
+import Icon from "./Icon.astro";
+import "../styles/footer.css";
+---
+
+<footer id="seitenabschluss" class="footer">
+  <div class="shell">
+    <div class="footer-top">
+      <a href="/#start" aria-label="Zur Startseite">
+        <img
+          src="/marke/horizontal-hell.svg"
+          alt="UZUN Bau & Ausbau"
+          width="170"
+          height="44"
+        />
+      </a>
+      <span>Wir bauen Ihre Ideen.</span>
+      <a class="to-top" href="#seitenanfang">
+        Nach oben <span class="return-arrow"><Icon name="up" /></span>
+      </a>
+    </div>
+    <div class="footer-info">
+      <p>
+        Köln · Düsseldorf · NRW
+        <br />
+        <a href={"tel:" + company.tel}>{company.phone}</a>
+        <br />
+        <a href={"mailto:" + company.email}>{company.email}</a>
+      </p>
+      <nav aria-label="Fußnavigation">
+        {navigation.map(([text, id]) => (
+          <a href={"/#" + id}>{text}</a>
+        ))}
+      </nav>
+    </div>
+    <div class="footer-sign" aria-hidden="true">
+      <img
+        src="/bilder/steinrelief-1440.webp"
+        srcset="/bilder/steinrelief-640.webp 640w, /bilder/steinrelief-1440.webp 1440w"
+        sizes="(max-width: 700px) 96vw, 90vw"
+        width="1440" height="480" loading="lazy" decoding="async" alt=""
+      />
+      <div class="giant-word">
+        {Array.from("UZUN.").map((letter,i) => <span style={`--delay:${150 + i * 230}ms`}>{letter}</span>)}
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© {new Date().getFullYear()} UZUN Bau &amp; Ausbau</span>
+      <div>
+        <a href="/impressum/">Impressum</a>
+        <a href="/datenschutz/">Datenschutz</a>
+      </div>
+    </div>
+  </div>
+</footer>

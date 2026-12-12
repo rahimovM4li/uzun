@@ -1,0 +1,81 @@
+---
+import { outline } from "../data/nrw";
+import Icon from "./Icon.astro";
+import "../styles/region.css";
+---
+
+<section id="einsatzgebiet" class="region" aria-labelledby="region-heading">
+  <div class="shell region-grid">
+    <div>
+      <div class="section-meta">
+        Einsatzgebiet
+      </div>
+      <h2 id="region-heading" data-arrival>
+        Für Sie in
+        <br />
+        Nordrhein-
+        <wbr />
+        Westfalen<span class="dot">.</span>
+      </h2>
+      <p class="prose">
+        In Köln, Düsseldorf und darüber hinaus. Wir betreuen private und
+        gewerbliche Bauvorhaben in ganz NRW.
+      </p>
+    </div>
+    <figure class="map-plate">
+    <svg
+      class="map"
+      viewBox="0 0 520 520"
+      role="img"
+      aria-label="Umriss von Nordrhein-Westfalen mit Köln südlich von Düsseldorf"
+    >
+      <defs>
+        <path id="map-land" d={outline} pathLength="1" />
+        <linearGradient id="map-relief" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#527461" /><stop offset="1" stop-color="#385647" />
+        </linearGradient>
+        <radialGradient id="city-glow">
+          <stop stop-color="#ffc783" stop-opacity=".75" />
+          <stop offset="1" stop-color="#ffc783" stop-opacity="0" />
+        </radialGradient>
+        <pattern
+          id="map-grid"
+          width="31"
+          height="31"
+          patternUnits="userSpaceOnUse"
+        >
+          <path d="M31 0H0V31" fill="none" stroke="#a7bb9c" stroke-opacity=".24" stroke-width=".8" />
+          <path d="M0 3V0h3" fill="none" stroke="#bfc6a2" stroke-opacity=".44" />
+        </pattern>
+      </defs>
+      <rect width="520" height="520" fill="url(#map-grid)" />
+      <use href="#map-land" transform="translate(0 5)" fill="#13281f" stroke="#142b23" stroke-width="4" />
+      <use href="#map-land" fill="url(#map-relief)" stroke="#92a68b" stroke-width="1.2" />
+      <use href="#map-land" fill="url(#map-grid)" />
+      <use href="#map-land" class="map-edge" fill="none" stroke="#efd5a8" stroke-width="1.6" />
+      <path d="M146 277l22 54" fill="none" stroke="#ecc49b" stroke-width="1.2" stroke-dasharray="2 4" />
+      {[
+        [146, 277, "Düsseldorf"],
+        [168, 331, "Köln"],
+      ].map(([x, y, name], i) => (
+        <g class="map-city" transform={`translate(${x} ${y})`} style={`--beat: ${i * 1050}ms`}>
+          <circle r="20" class="map-glow" fill="url(#city-glow)" />
+          <circle r="10" class="map-wave" fill="none" stroke="#ffce87" stroke-width="1.5" opacity="0" />
+          <circle r="8" fill="#243f34" stroke="#efc68b" />
+          <circle r="4.3" fill="#ffe1a3" />
+          <text x="18" y="5.8" class="map-label" font-size="16.5" fill="#fff5df">
+            {name}
+          </text>
+        </g>
+      ))}
+      <path d="M472 65V29l-5 10m5-10 5 10" stroke="#e5d7b6" fill="none" />
+      <text x="467" y="22" font-size="12" fill="#f3e5c4">
+        N
+      </text>
+    </svg>
+    <button type="button" class="map-motion" aria-label="Kartenanimation pausieren" hidden>
+      <Icon name="pause" size={16} /><Icon name="play" size={16} />
+    </button>
+    </figure>
+  </div>
+</section>

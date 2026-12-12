@@ -1,0 +1,26 @@
+---
+import { faq } from "../data/site";
+import Icon from "./Icon.astro";
+---
+
+<section class="faq shell" aria-labelledby="faq-heading">
+  <div>
+    <div class="section-meta">
+      Gut zu wissen
+    </div>
+    <h2 id="faq-heading">
+      Ihre Fragen<span class="dot">.</span>
+    </h2>
+  </div>
+  <div class="faq-items">
+    {faq.map(([q, a]) => (
+      <details>
+        <summary>
+          {q}
+          <Icon name="plus" />
+        </summary>
+        <p>{a}</p>
+      </details>
+    ))}
+  </div>
+</section>

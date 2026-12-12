@@ -1,0 +1,95 @@
+.footer {
+  color: #fff3e4;
+  background: #2a2421;
+  border-top: 3px solid #bc936d;
+  padding-top: clamp(35px, 4vw, 64px);
+}
+.footer-top > span {
+  color: #e6cab0;
+  font: italic 480 clamp(18px, 1.7vw, 29px)/1.2 var(--display-serif);
+}
+.footer .to-top {
+  color: #fff3e4;
+  font-family: var(--display-sans);
+}
+.return-arrow {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #503e32;
+  border: 1px solid #a68c72;
+  color: #ffe0be;
+}
+.footer .to-top:is(:hover,:focus-visible) .return-arrow {
+  background: #e5bd96;
+  color: #2a2421;
+}
+.footer a:focus-visible { outline-color: #efc599; }
+.footer .footer-info {
+  border-top: 1px solid #655448;
+  margin: clamp(19px, 2.4vw, 38px) 0;
+  padding-top: clamp(16px, 2vw, 28px);
+}
+.footer .footer-info p, .footer .footer-info nav { color: #f0dfc9; }
+.footer .footer-info a:hover { color: #fffaf0; }
+.footer-sign {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 4.5;
+  border-radius: 5px clamp(25px, 3.8vw, 72px) 5px 5px;
+  background: #745840;
+}
+.footer-sign img,
+.footer-sign::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.footer-sign img { z-index: -2; object-fit: cover; object-position: center; }
+.footer-sign::after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, #261c15b3, #311f1540 68%, transparent);
+}
+.footer .giant-word {
+  display: flex;
+  padding: .05em .13em .1em;
+  font: 780 clamp(70px, 16.8vw, 292px)/.86 var(--display-sans);
+  letter-spacing: -.035em;
+  color: #fff3df;
+}
+.footer .giant-word span { color: inherit; }
+.footer .giant-word span:last-child { color: #f4bc81; }
+.footer .footer-base {
+  color: #e5d7c6;
+  border: 0;
+  padding-block: 18px 22px;
+}
+@media (max-width: 650px) {
+  .footer-sign { aspect-ratio: 3; }
+  .footer .giant-word { font-size: clamp(78px, 22vw, 148px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .return-arrow,
+  .return-arrow svg { transition: transform 280ms var(--ease), background 200ms; }
+  .to-top:is(:hover,:focus-visible) .return-arrow svg { transform: translate(1px,-1px) rotate(-45deg); }
+  .footer-sign.reveal-ready .giant-word span {
+    animation: engrave-letter 1120ms var(--delay) cubic-bezier(.3,.22,.2,1) backwards;
+  }
+  .footer-sign.reveal-ready img { animation: settle-stone 1850ms ease-out backwards; }
+  .footer-sign.reveal-ready:not(.seen) :is(img,.giant-word span) { animation-play-state: paused; }
+  @keyframes engrave-letter {
+    from { opacity: .18; transform: translateY(24%); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes settle-stone {
+    from { transform: scale(1.055); }
+    to { transform: none; }
+  }
+}

@@ -1,0 +1,169 @@
+---
+import { company, services } from "../data/site";
+import Icon from "./Icon.astro";
+import Film from "./Film.astro";
+const endpoint = import.meta.env.PUBLIC_INQUIRY_ENDPOINT || "";
+if (endpoint && !/^\/(?!\/)[a-zA-Z0-9/_-]+$/.test(endpoint))
+  throw new Error("PUBLIC_INQUIRY_ENDPOINT must be a same-origin route.");
+---
+
+<section
+  class="contact section-dark"
+  id="kontakt" tabindex="-1"
+  aria-labelledby="contact-heading"
+>
+  <div class="shell">
+    <div class="section-meta">
+      Kontakt
+    </div>
+    <div class="contact-grid">
+      <div class="contact-copy">
+        <h2 id="contact-heading" data-arrival>
+          Lassen Sie uns
+          <br />
+          <em>etwas bauen.</em>
+        </h2>
+        <p>
+          Sie haben ein Bauvorhaben oder möchten bestehende Räume verändern?
+          Erzählen Sie uns davon.
+        </p>
+        <div class="direct-contact">
+          <a href={"tel:" + company.tel}>
+            <Icon name="phone" />
+            <span>
+              <small>Direkt anrufen</small>
+              {company.phone}
+            </span>
+          </a>
+          <a href={"mailto:" + company.email}>
+            <Icon name="mail" />
+            <span>
+              <small>E-Mail schreiben</small>
+              {company.email}
+            </span>
+          </a>
+        </div>
+        <Film
+          id="signatur"
+          title="Das UZUN Zeichen entsteht"
+          description="Zeichenstudie · Aus Dachlinien entsteht das UZUN Firmenzeichen."
+        />
+      </div>
+      <div class="form-panel">
+        <h3>Ihr Projekt anfragen</h3>
+        <p class="form-note">
+          {endpoint
+            ? "Beschreiben Sie Ihr Vorhaben. Felder mit * sind erforderlich."
+            : "Demoformular: Wir bereiten einen E-Mail-Entwurf vor. Sie versenden ihn selbst. Felder mit * sind erforderlich."}
+        </p>
+        <noscript>
+          <p>
+            Für die Projektanfrage erreichen Sie uns telefonisch oder per
+            E-Mail.
+          </p>
+        </noscript>
+        <form
+          id="inquiry"
+          data-endpoint={endpoint}
+          data-address={company.email}
+          hidden
+        >
+          <div class="error-summary" tabindex="-1" hidden></div>
+          <div class="field">
+            <label for="name">Name *</label>
+            <input
+              id="name"
+              name="name"
+              autocomplete="name"
+              maxlength="100"
+              required
+            />
+            <small id="name-error"></small>
+          </div>
+          <div class="field">
+            <label for="email">E-Mail-Adresse *</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              maxlength="200"
+              required
+            />
+            <small id="email-error"></small>
+          </div>
+          <div class="field">
+            <label for="phone">
+              Telefon <em>(optional)</em>
+            </label>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              autocomplete="tel"
+              maxlength="50"
+            />
+          </div>
+          <div class="field">
+            <label for="customer">Kundengruppe *</label>
+            <select id="customer" name="customer" required>
+              <option value="">Bitte wählen</option>
+              <option>Privatkunde</option>
+              <option>Gewerbekunde</option>
+            </select>
+            <small id="customer-error"></small>
+          </div>
+          <div class="field">
+            <label for="service">Gewünschte Leistung *</label>
+            <select id="service" name="service" required>
+              <option value="">Bitte wählen</option>
+              {services.map((s) => (
+                <option>{s.name}</option>
+              ))}
+              <option>Mehrere Leistungen</option>
+            </select>
+            <small id="service-error"></small>
+          </div>
+          <div class="field">
+            <label for="location">Projektort *</label>
+            <input
+              id="location"
+              name="location"
+              autocomplete="address-level2"
+              required
+              maxlength="120"
+            />
+            <small id="location-error"></small>
+          </div>
+          <div class="field full">
+            <label for="description">Ihr Vorhaben *</label>
+            <textarea
+              id="description"
+              name="description"
+              rows="4"
+              required
+              maxlength="1600"
+              placeholder="Welche Arbeiten planen Sie?"
+            ></textarea>
+            <small id="description-error"></small>
+          </div>
+          <div class="field full">
+            <label class="check" for="privacy">
+              <input type="checkbox" name="privacy" id="privacy" required />
+              <span>
+                Ich habe die <a href="/datenschutz/">Datenschutzhinweise</a>{" "}
+                gelesen. *
+              </span>
+            </label>
+            <small id="privacy-error"></small>
+          </div>
+          <button class="btn bronze full" type="submit">
+            {endpoint ? "Projektanfrage senden" : "E-Mail-Entwurf vorbereiten"}{" "}
+            <Icon name="arrow" />
+          </button>
+          <div class="form-result full" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

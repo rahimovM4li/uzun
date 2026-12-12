@@ -1,0 +1,45 @@
+---
+import Film from "./Film.astro";
+import Photo from "./Photo.astro";
+---
+
+<section class="about shell" id="ueber-uns" tabindex="-1" aria-labelledby="about-heading">
+  <div class="section-meta">
+    Über uns
+  </div>
+  <div class="about-grid">
+    <div class="about-photo" data-scroll-figure>
+      <Photo asset="fliese" />
+      <span class="photo-credit">Auf der Baustelle · Fliesenverlegung</span>
+    </div>
+    <div>
+      <h2 id="about-heading" data-arrival>
+        Gutes Handwerk beginnt mit <em>Vertrauen.</em>
+      </h2>
+      <p class="prose">
+        UZUN Bau &amp; Ausbau wurde im August 2026 gegründet. Wir stehen für
+        persönlichen Austausch, nachvollziehbare Absprachen und einen
+        sorgfältigen Umgang mit Ihrem Bauvorhaben.
+      </p>
+      <ul class="values">
+        <li>Qualität.</li>
+        <li>Zuverlässigkeit.</li>
+        <li>Handwerk.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="material-story">
+    <div>
+      <h3>Schicht für Schicht.</h3>
+      <p class="prose">
+        Manches bleibt im fertigen Raum verborgen. Unsere Materialstudie macht
+        das Zusammenspiel der Schichten sichtbar.
+      </p>
+    </div>
+    <Film
+      id="schichten"
+      title="Materialschichten im Modell"
+      description="Materialstudie · Tragplatte, Ausgleich, Holz und Oberfläche im schematischen Aufbau."
+    />
+  </div>
+</section>

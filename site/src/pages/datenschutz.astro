@@ -1,0 +1,41 @@
+---
+import Base from "../layouts/Base.astro";
+import { company } from "../data/site";
+const live = Boolean(import.meta.env.PUBLIC_INQUIRY_ENDPOINT);
+---
+
+<Base title="Datenschutzhinweise | UZUN Bau & Ausbau">
+  <article class="legal shell">
+    <a class="inline-link" href="/">
+      Zur Startseite
+    </a>
+    <h1>
+      Datenschutz<span class="dot">.</span>
+    </h1>
+    <p>
+      Hinweise zur privaten Website-Vorschau. Die endgültige
+      Datenschutzerklärung wird auf das Hosting und die Kontaktbearbeitung der
+      veröffentlichten Website abgestimmt.
+    </p>
+    <h2>Projektanfragen</h2>
+    <p>
+      {live
+        ? "Beim Absenden werden Ihre Angaben an den konfigurierten Anfrage-Endpunkt dieser Website übermittelt."
+        : "In der Vorschau verarbeitet das Formular Ihre Eingaben ausschließlich im Browser. Erst wenn Sie den E-Mail-Entwurf öffnen, werden die Angaben an Ihr E-Mail-Programm übergeben. Dort entscheiden Sie über den Versand."}
+    </p>
+    <h2>Technischer Betrieb</h2>
+    <p>
+      Die Website lädt ihre Schriften, Bilder, Filme und Karte vom selben
+      Server. Die Vorschau verwendet keine Analysewerkzeuge, Werbecookies oder
+      eingebetteten Kartendienste.
+    </p>
+    <h2>Kontakt und weitere Angaben</h2>
+    <p>
+      Fragen können Sie an{" "}
+      <a href={"mailto:" + company.email}>{company.email}</a> richten.
+      Verantwortliche Stelle mit Anschrift, Hostinganbieter, Rechtsgrundlagen,
+      Empfänger, Speicherfristen, Betroffenenrechte und zuständige
+      Aufsichtsbehörde sind vor dem öffentlichen Start zu ergänzen.
+    </p>
+  </article>
+</Base>

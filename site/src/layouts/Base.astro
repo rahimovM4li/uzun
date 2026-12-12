@@ -1,0 +1,129 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { seo, company } from "../data/site";
+import "../styles/base.css";
+import "../styles/sections.css";
+import "../styles/responsive.css";
+import "../styles/atelier.css";
+import "../styles/navigation.css";
+import fontUrl from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2?url";
+const {
+  title = seo.title,
+  description = seo.description,
+  home = false,
+} = Astro.props;
+const canonical = seo.origin
+  ? new URL(Astro.url.pathname, seo.origin).href
+  : "";
+const business = {
+  "@context": "https://schema.org",
+  "@type": "GeneralContractor",
+  name: company.name,
+  telephone: company.tel,
+  email: company.email,
+  foundingDate: company.founded,
+  areaServed: company.regions.map((name) => ({ "@type": "Place", name })),
+  ...(seo.origin ? { url: seo.origin } : {}),
+};
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#171918" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="robots"
+      content={seo.indexed ? "index,follow" : "noindex,nofollow,noarchive"}
+    />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/marke/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href={fontUrl}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={company.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta
+      property="og:image"
+      content={(seo.origin || "") + "/bilder/vorschau.jpg"}
+    />
+    <meta
+      property="og:image:alt"
+      content="UZUN Bau & Ausbau – Modellstudie eines Wohnhauses"
+    />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    {home && (
+      <script type="application/ld+json" set:html={JSON.stringify(business)} />
+    )}
+    <noscript>
+      <style>
+        .frame-controls,
+        .menu-toggle,
+        .compare-view input,
+        .compare-hint {
+          display: none !important;
+        }
+        .moving-house { display:none; }
+        .mast-inner {
+          display: flex;
+          justify-content: space-between;
+        }
+        .masthead {
+          position: relative;
+        }
+        .desktop-nav {
+          display: flex;
+          gap: 12px;
+          flex-wrap: wrap;
+        }
+        .desktop-nav a {
+          font-size: 13px; flex:auto; width:auto; height:44px; padding:0;
+        }
+        .stage-slide {
+          visibility: hidden;
+        }
+        .stage-slide:first-child {
+          visibility: visible;
+        }
+        @media (max-width: 800px) {
+          .mast-inner {
+            height: auto;
+            min-height: 80px;
+            flex-wrap: wrap;
+            gap: 0 12px;
+            padding-block: 12px;
+          }
+          .desktop-nav {
+            order: 3;
+            flex-basis: 100%;
+          }
+        }
+      </style>
+    </noscript>
+  </head>
+  <body id="seitenanfang">
+    <a class="skip" href="#inhalt">
+      Zum Inhalt springen
+    </a>
+    <Header />
+    <main id="inhalt">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import "../scripts/site";
+    </script>
+  </body>
+</html>

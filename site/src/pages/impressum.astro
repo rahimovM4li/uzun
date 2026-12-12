@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import { company } from "../data/site";
+---
+
+<Base title="Impressum | UZUN Bau & Ausbau">
+  <article class="legal shell">
+    <a class="inline-link" href="/">
+      Zur Startseite
+    </a>
+    <h1>
+      Impressum<span class="dot">.</span>
+    </h1>
+    <p>
+      Diese private Website-Vorschau enthält die bisher bestätigten
+      Kontaktdaten. Die vollständigen Anbieterangaben werden vor der
+      Veröffentlichung ergänzt.
+    </p>
+    <h2>Anbieter und Kontakt</h2>
+    <p>
+      {company.name}
+      <br />
+      <a href={"tel:" + company.tel}>{company.phone}</a>
+      <br />
+      <a href={"mailto:" + company.email}>{company.email}</a>
+    </p>
+    <h2>Angaben in Vorbereitung</h2>
+    <p>
+      Vollständiger Anbietername, Rechtsform, vertretungsberechtigte Person und
+      ladungsfähige Anschrift sind noch zu bestätigen. Angaben zu Register,
+      Identifikationsnummern und berufsrechtlichen Pflichten werden nach ihrer
+      Anwendbarkeit ergänzt.
+    </p>
+  </article>
+</Base>

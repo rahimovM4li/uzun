@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>UZUN · Der Rundbogen</title>
+    <script src="gsap.min.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        background: transparent;
+      }
+      main {
+        position: relative;
+        width: 1000px;
+        height: 500px;
+        overflow: hidden;
+      }
+      .plane {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .lens {
+        position: absolute;
+        inset: 12px 134px 25px;
+        overflow: hidden;
+        border-radius: 26px;
+      }
+      .stage {
+        position: absolute;
+        left: -134px;
+        top: -12px;
+        width: 1000px;
+        height: 500px;
+        perspective: 760px;
+        perspective-origin: 490px 183px;
+      }
+      .leaf-space {
+        perspective: 760px;
+        perspective-origin: 490px 183px;
+      }
+      .door-mask {
+        clip-path: url(#leaf-opening);
+      }
+      .world {
+        transform-style: preserve-3d;
+        transform-origin: 0 0;
+      }
+      .room {
+        position: absolute;
+        left: 0;
+        top: 0;
+      }
+      .outside-drawing {
+        pointer-events: none;
+      }
+      .leaf {
+        position: absolute;
+        top: 45px;
+        width: 297px;
+        height: 401px;
+        background-color: #5b3e2a;
+        background-image:
+          linear-gradient(
+            102deg,
+            rgba(239, 184, 114, 0.26),
+            rgba(70, 44, 19, 0.03) 47%,
+            rgba(27, 17, 13, 0.44)
+          ),
+          url("lamellen.webp");
+        background-size:
+          100% 100%,
+          145px 100%;
+        background-repeat: no-repeat, repeat-x;
+        border-bottom: 3px solid #392e24;
+        backface-visibility: hidden;
+      }
+      .leaf::after {
+        content: "";
+        position: absolute;
+        top: 58%;
+        bottom: 22%;
+        width: 4px;
+        background: linear-gradient(
+          90deg,
+          #3b2b1d,
+          #c69c61 45%,
+          #e0c599 68%,
+          #63503b
+        );
+        box-shadow: 2px 2px 3px #24181099;
+      }
+      .leaf-left {
+        left: 203px;
+        transform-origin: left center;
+        border-radius: 100% 0 0 0 / 58% 0 0 0;
+      }
+      .leaf-left::after {
+        right: 17px;
+      }
+      .leaf-right {
+        left: 500px;
+        transform-origin: right center;
+        border-radius: 0 100% 0 0 / 0 58% 0 0;
+        border-left: 2px solid #392c21;
+      }
+      .leaf-right::after {
+        left: 17px;
+      }
+      .construction {
+        fill: none;
+        stroke: #8d6545;
+        stroke-width: 1.55;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .dimension {
+        fill: none;
+        stroke: #9b7856;
+        stroke-width: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <main
+      data-composition-id="raumbogen"
+      data-start="0"
+      data-width="1000"
+      data-height="500"
+      data-duration="12"
+    >
+      <svg class="plane survey" viewBox="0 0 1000 500" aria-hidden="true">
+        <defs>
+          <clipPath id="leaf-opening" clipPathUnits="userSpaceOnUse">
+            <path
+              id="projected-opening"
+              d="M204 445V278A296 231 0 0 1 796 278V445Z"
+            />
+          </clipPath>
+        </defs>
+        <g class="dimension">
+          <path
+            class="guide"
+            d="M142 448V278m-8 170h18m-18-170h18M179 466h642m-642-7v14m642-14v14"
+          />
+          <path
+            class="guide"
+            d="M500 14v29M167 278h41m586 0h38M851 50h14m-7-7v14"
+          />
+          <path
+            class="guide"
+            d="M205 275a295 232 0 0 1 590 0"
+            stroke-dasharray="3 8"
+          />
+        </g>
+      </svg>
+      <img id="room-texture" src="innenraum.webp" alt="" hidden />
+      <div class="lens">
+        <div class="stage">
+          <canvas
+            class="room"
+            width="1000"
+            height="500"
+            aria-hidden="true"
+          ></canvas>
+          <div class="plane world">
+            <svg class="plane" viewBox="0 0 1000 500" aria-hidden="true">
+              <defs>
+                <linearGradient
+                  id="stone-face"
+                  x1="0"
+                  x2="1"
+                  y1=".9"
+                  y2=".1"
+                  gradientUnits="objectBoundingBox"
+                >
+                  <stop stop-color="#ae8866" />
+                  <stop offset=".18" stop-color="#d8baa0" />
+                  <stop offset=".45" stop-color="#f0ddbf" />
+                  <stop offset=".73" stop-color="#d5b698" />
+                  <stop offset="1" stop-color="#a88260" />
+                </linearGradient>
+                <linearGradient id="return">
+                  <stop stop-color="#a88765" />
+                  <stop offset=".45" stop-color="#ab8d70" />
+                  <stop offset=".9" stop-color="#73553e" />
+                  <stop offset="1" stop-color="#5a422f" />
+                </linearGradient>
+                <radialGradient id="shadow">
+                  <stop stop-color="#624937" stop-opacity=".38" />
+                  <stop offset="1" stop-color="#624937" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <ellipse
+                class="shadow"
+                cx="503"
+                cy="451"
+                rx="342"
+                ry="14"
+                fill="url(#shadow)"
+              />
+              <g class="stone">
+                <path
+                  fill="url(#stone-face)"
+                  fill-rule="evenodd"
+                  d="M180 445V278A320 254 0 0 1 820 278V445H180Z M196 445V278A304 238 0 0 1 804 278V445Z"
+                />
+                <path
+                  fill="url(#return)"
+                  fill-rule="evenodd"
+                  d="M195 445V278A305 239 0 0 1 805 278V445H195Z M205 445V278A295 230 0 0 1 795 278V445Z"
+                />
+              </g>
+            </svg>
+          </div>
+          <div class="plane door-mask">
+            <div class="plane leaf-space">
+              <div class="plane world">
+                <div class="leaf leaf-left"></div>
+                <div class="leaf leaf-right"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <svg
+        class="plane outside-drawing"
+        viewBox="0 0 1000 500"
+        aria-hidden="true"
+      >
+        <path
+          class="construction outline"
+          pathLength="1"
+          d="M180 445V278A320 254 0 0 1 820 278V445"
+        />
+        <path
+          class="construction inner-line"
+          pathLength="1"
+          d="M204 445V278A296 231 0 0 1 796 278V445"
+        />
+        <path class="construction sill" pathLength="1" d="M176 446h649" />
+      </svg>
+    </main>
+    <script>
+      const film = gsap.timeline({
+        paused: true,
+        defaults: { ease: "power2.inOut" },
+      });
+      gsap.set(".outline, .inner-line, .sill", {
+        strokeDasharray: 1,
+        strokeDashoffset: 0,
+      });
+      gsap.set(".outline", { strokeDashoffset: 0.76 });
+      gsap.set(".inner-line", { strokeDashoffset: 0.93 });
+      gsap.set(".sill", { strokeDashoffset: 0.2 });
+      gsap.set(".stone, .shadow, .leaf", { opacity: 0 });
+      gsap.set(".guide", { opacity: 0.55 });
+
+      const canvas = document.querySelector(".room");
+      const ctx = canvas.getContext("2d");
+      const photo = document.querySelector("#room-texture");
+      const foreground = document.querySelectorAll(".world");
+      const doorMask = document.querySelector(".door-mask");
+      const projectedOpening = document.querySelector("#projected-opening");
+      const view = {
+        travel: 0,
+        drift: 0,
+        dissolve: 0,
+        light: 0,
+        appearance: 0,
+      };
+      const focal = 760,
+        threshold = 760,
+        backWall = 3410;
+      const axisX = 490,
+        horizon = 183;
+      const imageLeft = 63,
+        imageTop = -41,
+        imageWidth = 874,
+        imageHeight = (imageWidth * 2) / 3;
+      const floorLine = imageTop + imageHeight * 0.73;
+      const floorHeight = ((floorLine - horizon) * backWall) / focal;
+      const arch = new Path2D("M204 445V278A296 231 0 0 1 796 278V445Z");
+
+      // The leaves hinge in a 3D world. The physical eye passes their jambs at
+      // z=760 and both fully open tips at z=1057, then continues into the room.
+      function drawRoom() {
+        const z = view.travel;
+        const progress = z / 1270;
+        const eyeX = -102 * progress - 22 * view.drift;
+        const eyeY = -7 * Math.sin(progress * Math.PI) + 2 * view.drift;
+        for (const plane of foreground) {
+          plane.style.transform =
+            "translate3d(" + -eyeX + "px," + -eyeY + "px," + z + "px)";
+          plane.style.visibility = z > 1080 ? "hidden" : "visible";
+        }
+        ctx.clearRect(0, 0, 1000, 500);
+        if (!photo.complete || !photo.naturalWidth) return;
+        ctx.save();
+        if (z < threshold - 4) {
+          const d = threshold - z,
+            k = threshold / d;
+          const tx = axisX * (1 - k) - (eyeX * focal) / d,
+            ty = horizon * (1 - k) - (eyeY * focal) / d;
+          projectedOpening.setAttribute(
+            "transform",
+            "matrix(" + [k, 0, 0, k, tx, ty].join(" ") + ")",
+          );
+          doorMask.style.clipPath = "url(#leaf-opening)";
+          ctx.setTransform(k, 0, 0, k, tx, ty);
+          ctx.clip(arch);
+          ctx.resetTransform();
+        } else {
+          doorMask.style.clipPath = "none";
+        }
+        const wallScale = backWall / (backWall - z);
+        const left =
+          axisX +
+          (imageLeft - axisX) * wallScale -
+          (eyeX * focal) / (backWall - z);
+        const top =
+          horizon +
+          (imageTop - horizon) * wallScale -
+          (eyeY * focal) / (backWall - z);
+        ctx.drawImage(
+          photo,
+          left,
+          top,
+          imageWidth * wallScale,
+          imageHeight * wallScale,
+        );
+
+        // Inverse-project the floor onto a horizontal plane. Its foreground travels
+        // faster than the wall while their shared edge stays registered to the photograph.
+        const seam = horizon + (focal * (floorHeight - eyeY)) / (backWall - z);
+        const sourceY = (y) => {
+          const depth = z + (focal * (floorHeight - eyeY)) / (y - horizon);
+          return (
+            ((horizon + (focal * floorHeight) / depth - imageTop) *
+              photo.naturalHeight) /
+            imageHeight
+          );
+        };
+        for (let y = Math.max(0, Math.floor(seam)); y < 500; y += 2) {
+          const depth = z + (focal * (floorHeight - eyeY)) / (y + 1 - horizon);
+          const scale = depth / (depth - z);
+          const x =
+            axisX + (imageLeft - axisX) * scale - (eyeX * focal) / (depth - z);
+          const from = sourceY(y),
+            to = sourceY(y + 2);
+          ctx.drawImage(
+            photo,
+            0,
+            from,
+            photo.naturalWidth,
+            to - from,
+            x,
+            y,
+            imageWidth * scale,
+            2,
+          );
+        }
+        if (view.light > 0) {
+          ctx.globalCompositeOperation = "source-atop";
+          ctx.fillStyle = "rgba(255,232,199," + view.light + ")";
+          ctx.fillRect(0, 0, 1000, 500);
+        }
+        ctx.restore();
+      }
+
+      // Return through a tracing-paper dissolve while the camera is inside.
+      // The rig resets only after the photographic layer is fully transparent.
+      function paint() {
+        canvas.style.opacity = String(view.appearance * (1 - view.dissolve));
+        drawRoom();
+      }
+      photo.addEventListener("load", paint);
+      paint();
+      film.eventCallback("onUpdate", paint);
+      film
+        .to(
+          ".outline, .inner-line, .sill",
+          { strokeDashoffset: 0, stagger: 0.07, duration: 0.85 },
+          0,
+        )
+        .to(".shadow, .stone, .leaf", { opacity: 1, duration: 0.82 }, 0.46)
+        .to(view, { appearance: 1, duration: 0.86 }, 0.48)
+        .to(".outside-drawing", { opacity: 0, duration: 0.82 }, 1.06)
+        .to(".guide", { opacity: 0, duration: 1.05 }, 1.26)
+        .to(".leaf-left", { rotationY: 88, duration: 2.16 }, 1.1)
+        .to(".leaf-right", { rotationY: -86, duration: 2.2 }, 1.23)
+        .to(view, { travel: 1270, duration: 6.25, ease: "sine.inOut" }, 2.38)
+        .to(view, { drift: 1, duration: 3.1, ease: "sine.inOut" }, 6.3)
+        .to(view, { light: 0.18, duration: 1.05 }, 8.75)
+        .to(view, { dissolve: 1, duration: 1.95, ease: "sine.inOut" }, 9.16)
+        .to(".outside-drawing", { opacity: 1, duration: 1.69 }, 9.3)
+        .to(".guide", { opacity: 0.55, duration: 1.48 }, 9.67)
+        .set(".stone, .leaf, .shadow", { opacity: 0 }, 11.15)
+        .set(".leaf-left, .leaf-right", { rotationY: 0 }, 11.16)
+        .set(
+          view,
+          { appearance: 0, travel: 0, drift: 0, dissolve: 0, light: 0 },
+          11.19,
+        )
+        .to(".inner-line", { strokeDashoffset: 0.93, duration: 0.75 }, 11.22)
+        .to(".sill", { strokeDashoffset: 0.2, duration: 0.56 }, 11.4)
+        .to(".outline", { strokeDashoffset: 0.76, duration: 0.74 }, 11.26);
+      window.__timelines = window.__timelines || {};
+      window.__timelines.raumbogen = film;
+    </script>
+  </body>
+</html>

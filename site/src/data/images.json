@@ -1,0 +1,103 @@
+{
+  "modellstudie": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1200,
+      1536
+    ]
+  },
+  "fassade": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1200,
+      1536
+    ]
+  },
+  "wohnraum": {
+    "width": 3064,
+    "height": 4080,
+    "widths": [
+      420,
+      760,
+      1200
+    ]
+  },
+  "material": {
+    "width": 3064,
+    "height": 4080,
+    "widths": [
+      420,
+      760,
+      1200
+    ]
+  },
+  "flur": {
+    "width": 3064,
+    "height": 4080,
+    "widths": [
+      420,
+      760,
+      1200
+    ]
+  },
+  "fenster": {
+    "width": 1178,
+    "height": 1546,
+    "widths": [
+      420,
+      760,
+      1178
+    ]
+  },
+  "fliese": {
+    "width": 1178,
+    "height": 880,
+    "widths": [
+      420,
+      760,
+      1178
+    ]
+  },
+  "bad-vorher": {
+    "width": 1178,
+    "height": 1551,
+    "widths": [
+      420,
+      760,
+      1178
+    ]
+  },
+  "bad-nachher": {
+    "width": 1178,
+    "height": 1529,
+    "widths": [
+      420,
+      760,
+      1178
+    ]
+  },
+  "wand": {
+    "width": 3064,
+    "height": 4080,
+    "widths": [
+      420,
+      760,
+      1200
+    ]
+  },
+  "kueche": {
+    "width": 3064,
+    "height": 4080,
+    "widths": [
+      420,
+      760,
+      1200
+    ]
+  }
+}

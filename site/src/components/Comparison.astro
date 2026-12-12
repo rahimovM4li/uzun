@@ -1,0 +1,44 @@
+---
+import Photo from "./Photo.astro";
+---
+
+<section class="comparison shell" aria-labelledby="compare-heading">
+  <div class="compare-intro">
+    <div class="section-meta">
+      Baufortschritt
+    </div>
+    <h2 id="compare-heading" data-arrival>
+      Veränderung,
+      <br />
+      <em>die sichtbar wird.</em>
+    </h2>
+    <p class="prose">
+      Ein Bad unter dem Dach. Links sehen Sie die vorbereitete Vorwand, rechts
+      den Raum während der Fliesenverlegung. Die Aufnahmen zeigen leicht
+      unterschiedliche Blickwinkel.
+    </p>
+    <p class="compare-hint mono" id="compare-hint">
+      Schieber bewegen und Baustände vergleichen.
+    </p>
+  </div>
+  <div class="compare-view">
+    <Photo asset="bad-nachher" />
+    <div class="before-layer">
+      <Photo asset="bad-vorher" />
+    </div>
+    <div class="compare-label left">Vorher</div>
+    <div class="compare-label right">Nachher</div>
+    <div class="divider" aria-hidden="true">
+      <span>‹ ›</span>
+    </div>
+    <input
+      type="range"
+      min="0"
+      max="100"
+      value="50"
+      aria-label="Sichtbarer Anteil des Vorher-Bildes"
+      aria-describedby="compare-hint"
+      aria-valuetext="50 Prozent vorher"
+    />
+  </div>
+</section>

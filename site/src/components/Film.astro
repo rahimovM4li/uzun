@@ -1,0 +1,51 @@
+---
+import Icon from "./Icon.astro";
+interface Props {
+  id: "raumbogen" | "entwurf" | "schichten" | "signatur";
+  title: string;
+  description?: string;
+  compact?: boolean;
+}
+const { id, title, description, compact = false } = Astro.props;
+const base = "/film/" + id;
+---
+
+<figure
+  class:list={["film", "film-" + id, { "film-compact": compact }]}
+  data-film={id}
+  data-title={title}
+>
+  <div class="film-frame">
+    <img
+      class="film-image"
+      loading="lazy"
+      decoding="async"
+      src={base + ".webp"}
+      alt={title}
+      width="1000"
+      height="500"
+    />
+    <video
+      aria-hidden="true"
+      autoplay
+      muted
+      playsinline
+      loop
+      preload="none"
+      data-src={base + ".webm"}
+      data-fallback={base + ".loop.webp"}
+    ></video>
+  </div>
+  <div class="film-tools">
+    <button
+      class="film-toggle"
+      type="button"
+      aria-label={"Animation pausieren – " + title}
+      hidden
+    >
+      <Icon name="pause" size={16} />
+      <Icon name="play" size={16} />
+    </button>
+  </div>
+  {description && <figcaption>{description}</figcaption>}
+</figure>

@@ -1,0 +1,206 @@
+.process.section-dark {
+  background: #302923;
+  color: #fbf3e7;
+  border-radius: var(--curve) var(--curve) 0 0;
+  padding-block: clamp(56px, 7vw, 108px) clamp(64px, 8vw, 124px);
+}
+.process .shell {
+  max-width: 1440px;
+}
+.process-intro .section-meta {
+  margin-bottom: clamp(19px, 2.4vw, 35px);
+  color: #e6d4bb;
+}
+.process-intro h2 {
+  font-size: clamp(2.6rem, 5.45vw, 5.9rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.process-intro h2 em {
+  display: inline-block;
+  font-family: var(--display-serif);
+  font-weight: 450;
+  font-variation-settings: "opsz" 34;
+  letter-spacing: -.055em;
+  color: #f0cda0;
+}
+.process-steps {
+  --offset: clamp(52px, 6vw, 88px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(36px, 6vw, 94px);
+  row-gap: clamp(40px, 4vw, 66px);
+  list-style: none;
+  margin: clamp(30px, 4vw, 62px) 0 0;
+  padding: 0 0 var(--offset);
+}
+.process-step:nth-child(even) {
+  position: relative;
+  top: var(--offset);
+}
+.study-plate {
+  --surface: #d3bfa4;
+  --light: #efe1c9;
+  --marks: #524d42;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1.78;
+  border-radius: 4px clamp(28px, 3.8vw, 62px) 4px 4px;
+  background: radial-gradient(ellipse at 29% 14%, var(--light), var(--surface) 85%);
+}
+.process-step:nth-child(2) .study-plate {
+  --surface: #344a40;
+  --light: #536959;
+  --marks: #d3d9bb;
+}
+.process-step:nth-child(3) .study-plate {
+  --surface: #985a43;
+  --light: #c88d68;
+  --marks: #f4d0aa;
+}
+.process-step:nth-child(4) .study-plate {
+  --surface: #d1c5ae;
+  --light: #efe9d9;
+}
+.study-plate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-linear-gradient(15deg, transparent 0 21px, var(--marks) 22px, transparent 23px),
+    repeating-linear-gradient(-39deg, transparent 0 31px, var(--marks) 32px, transparent 33px);
+  opacity: .055;
+}
+.study-plate::after {
+  content: "";
+  position: absolute;
+  right: 15px;
+  bottom: 13px;
+  width: 49px;
+  height: 5px;
+  color: var(--marks);
+  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 6px);
+  border-bottom: 1px solid;
+  opacity: .65;
+}
+.process-art {
+  width: 100%;
+  height: 100%;
+}
+.study-caption {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(16px, 2vw, 30px);
+  align-items: baseline;
+  margin-top: clamp(16px, 1.8vw, 26px);
+}
+.study-number {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #e7bd92;
+  font: 500 .78rem/1 var(--mono);
+}
+.study-number::after {
+  content: "";
+  width: clamp(15px, 1.7vw, 28px);
+  height: 1px;
+  background: currentColor;
+}
+.study-text h3 {
+  font-size: clamp(1.7rem, 2.5vw, 2.65rem);
+  line-height: 1.06;
+  letter-spacing: -.045em;
+}
+.study-text p {
+  margin-top: .55em;
+  max-width: 38ch;
+  font-size: clamp(1.04rem, 1.32vw, 1.24rem);
+  line-height: 1.48;
+  color: #e5d9c9;
+}
+@media (max-width: 650px) {
+  .process-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding-bottom: 0;
+  }
+  .process-step:nth-child(even) { top: auto; }
+  .study-plate { border-top-right-radius: 32px; }
+  .process-intro h2 em { display: block; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* The observer starts each study and its caption independently as each enters view. */
+  .is-illustrated .plan-line,
+  .is-illustrated .plan-detail {
+    stroke-dasharray: 1;
+    animation: study-draw 1950ms 150ms linear both;
+  }
+  .is-illustrated .plan-detail { animation: study-draw 1100ms 1380ms ease-in-out both; }
+  .is-illustrated .plan-fittings { animation-delay: 1920ms; }
+  .is-illustrated .pencil { animation: pencil-mark 2600ms linear both; }
+  .is-illustrated .sample,
+  .is-illustrated .ruler,
+  .is-illustrated .slab,
+  .is-illustrated .wall-left,
+  .is-illustrated .wall-right,
+  .is-illustrated .beam,
+  .is-illustrated .furnish {
+    animation: place-piece 1150ms var(--delay, 0ms) cubic-bezier(.30,.12,.19,1) both;
+  }
+  .sample-stone { --dx: -18px; --dy: -20px; }
+  .sample-wood { --dy: -30px; --delay: 550ms; }
+  .sample-clay { --dx: 20px; --dy: -23px; --delay: 1100ms; }
+  .ruler { --dx: 22px; --dy: -5px; --delay: 1760ms; }
+  .slab { --dy: -12px; }
+  .wall-left { --dy: -32px; --delay: 570ms; }
+  .wall-right { --dy: -40px; --delay: 1190ms; }
+  .beam { --dy: -26px; --delay: 1900ms; }
+  .bench { --dy: -16px; }
+  .cushions { --dy: -12px; --delay: 540ms; }
+  .table { --dy: -20px; --delay: 1050ms; }
+  .book { --dy: -8px; --delay: 1620ms; }
+  .is-illustrated .process-step:last-child :is(.slab,.wall-left,.wall-right) { animation: none; }
+  .is-illustrated .sunlight {
+    animation: room-light 1350ms 1960ms ease-in-out both;
+  }
+  .is-illustrated .study-number,
+  .is-illustrated .study-text h3,
+  .is-illustrated .study-text p {
+    animation: set-caption 900ms var(--delay, 0ms) cubic-bezier(.25,.35,.2,1) both;
+  }
+  .study-text h3 { --delay: 240ms; }
+  .study-text p { --delay: 520ms; }
+  .is-illustrated [data-study-reveal]:not(.seen) *,
+  .is-illustrated .study-plate:not(.in-view) * {
+    animation-play-state: paused;
+  }
+  @keyframes study-draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes pencil-mark {
+    /* Each projected corner is reached when the drawn outline reaches that corner. */
+    0%, 5.77% { transform: translate(159.16px,121.77px); }
+    13.31% { transform: translate(120.16px,111.63px); }
+    25.68% { transform: translate(166.24px,73.87px); }
+    53.32% { transform: translate(309.24px,111.05px); }
+    65.7% { transform: translate(263.16px,148.81px); }
+    80.77% { transform: translate(185.16px,128.53px); animation-timing-function: ease-in-out; }
+    100% { transform: translate(255px,104px); }
+  }
+  @keyframes place-piece {
+    from { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, 0px)); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes room-light {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes set-caption {
+    from { opacity: 0; transform: translateY(9px); }
+    to { opacity: 1; transform: none; }
+  }
+}

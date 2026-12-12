@@ -1,0 +1,103 @@
+---
+import Photo from "./Photo.astro";
+import Icon from "./Icon.astro";
+import { heroSlides, photo } from "../data/site";
+const data = heroSlides.map((x) => ({ ...x, ...photo(x.key) }));
+---
+
+<section
+  class="hero atelier"
+  id="start" tabindex="-1"
+  aria-label="UZUN Bau & Ausbau"
+  data-slides={JSON.stringify(data)}
+  style={`--amount: ${100 / data.length}%`}
+>
+  <div class="hero-media">
+    <div class="hero-camera">
+      <picture>
+        <source
+          type="image/avif"
+          srcset="/bilder/modellstudie-480.avif 480w, /bilder/modellstudie-800.avif 800w, /bilder/modellstudie-1200.avif 1200w, /bilder/modellstudie-1536.avif 1536w"
+          sizes="(max-width: 859px) 100vw, 75vw"
+        />
+        <Photo
+          asset="modellstudie"
+          sizes="(max-width: 859px) 100vw, 75vw"
+          eager
+        />
+      </picture>
+      <div class="model-drawing" aria-hidden="true">
+        <img
+          data-drawing="/bilder/modellzeichnung.webp"
+          width="1200"
+          height="800"
+          alt=""
+        />
+      </div>
+    </div>
+  </div>
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="kicker hero-kicker">
+        <span class="rule"></span>Bau &amp; Ausbau in NRW
+      </div>
+      <h1>
+        <span>Wir bauen</span>
+        <em>Ihre Ideen.</em>
+      </h1>
+      <p>
+        Rohbau, Innenausbau und Sanierung für Ihr Vorhaben in Köln, Düsseldorf
+        und ganz NRW.
+      </p>
+      <div class="hero-actions">
+        <a class="btn bronze" href="#kontakt">
+          Projekt anfragen
+          <svg class="inquiry-mark" width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M7 25h18M10 24V7h12v17" stroke="currentColor" stroke-width="1.5" />
+            <path class="inquiry-door" d="M11 8h10v16H11z" fill="#d9a377" />
+            <path class="inquiry-arrow" d="M5 16h12m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a class="works-link" href="#projekte">
+          <svg class="portfolio-mark" width="28" height="26" viewBox="0 0 30 28" fill="none" aria-hidden="true">
+            <g stroke="currentColor" stroke-linejoin="round" stroke-width="1.35">
+              <path class="folio-back-sheet" d="M6 4h16v16H6z" fill="#725a44" />
+              <path class="folio-front-sheet" d="M9 8h16v16H9z" fill="#322a23" />
+              <path d="M12 19l3-4 3 2 4-5" />
+            </g>
+          </svg>
+          <span>Arbeiten entdecken</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <a
+      href="#haltung"
+      class="scroll-link"
+      aria-label="Weiter entdecken – Unser Anspruch"
+    >
+      <span class="scroll-icon">
+        <Icon name="down" size={16} />
+      </span>
+      <span>Weiter entdecken</span>
+    </a>
+    <div class="model-legend">
+      <span class="frame-count">
+        <strong>01</strong>
+        <i></i>{String(data.length).padStart(2, "0")}
+      </span>
+      <span class="hero-kind">Modellvisualisierung</span>
+      <div class="frame-controls" aria-label="Bildauswahl">
+        <button class="square prev" aria-label="Vorheriges Titelbild">
+          <Icon name="prev" size={16} />
+        </button>
+        <button class="square next" aria-label="Nächstes Titelbild">
+          <Icon name="arrow" size={16} />
+        </button>
+      </div>
+    </div>
+  </div>
+  <span class="sr-only" aria-live="polite" id="hero-announcement"></span>
+</section>

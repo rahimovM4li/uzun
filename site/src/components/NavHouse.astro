@@ -1,0 +1,29 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 100 48"
+  preserveAspectRatio="none"
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path
+    class="house-face"
+    d="M6 22 46 4l21 9.5V8h7v8.7l20 9V41q0 3-3 3H9q-3 0-3-3Z"
+  />
+  <path
+    class="house-eave"
+    pathLength="1"
+    d="m2 23 44-20 21 9.4V7h7v8.5L98 26"
+  />
+  <path
+    class="house-window"
+    d="M43 10h2.5v2.5H43zm3.8 0h2.5v2.5h-2.5zM43 13.8h2.5v2.5H43zm3.8 0h2.5v2.5h-2.5z"
+  />
+</svg>

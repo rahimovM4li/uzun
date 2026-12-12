@@ -1,0 +1,91 @@
+---
+import { projects, photo } from "../data/site";
+import Photo from "./Photo.astro";
+import Icon from "./Icon.astro";
+---
+
+<section class="project-folio" id="projekte" tabindex="-1" aria-labelledby="gallery-heading">
+  <div class="folio-layout shell">
+    <div class="folio-index">
+      <div class="section-meta">Ausgewählte Arbeiten</div>
+      <h2 id="gallery-heading" data-arrival>
+        Handwerk,
+        <br />
+        <em>das man sieht.</em>
+      </h2>
+      <p>Einblicke in echte Räume und in die Arbeit, die darin steckt.</p>
+      <nav class="folio-links" aria-label="Projektmotiv auswählen">
+        {projects.map((p, i) => (
+          <a href={"#projektbild-" + (i + 1)} data-folio-link={i}>
+            <small>0{i + 1}</small>
+            <span>{p.category}</span>
+            <Icon name="down" size={14} />
+          </a>
+        ))}
+      </nav>
+    </div>
+    <div class="folio-plates">
+      {projects.map((p, i) => (
+        <>
+          <div
+            id={"projektbild-" + (i + 1)}
+            class="folio-marker"
+            data-folio-marker={i}
+          ></div>
+          <figure class="folio-plate" data-folio-plate={i}>
+            <a
+              class="gallery-open"
+              href={photo(p.key).src}
+              data-gallery={i}
+              aria-label={p.title + " vergrößern"}
+            >
+              <Photo asset={p.key} sizes="(max-width: 759px) 94vw, 55vw" />
+              <span class="expand">
+                <Icon name="expand" />
+              </span>
+            </a>
+            <figcaption>
+              <div>
+                <span class="category">{p.category}</span>
+                <h3>{p.title}</h3>
+              </div>
+              <span class="plate-no">0{i + 1}</span>
+            </figcaption>
+          </figure>
+        </>
+      ))}
+    </div>
+  </div>
+  <dialog
+    class="lightbox"
+    aria-label="Projektbilder"
+    data-photos={JSON.stringify(
+      projects.map((p) => ({ ...p, ...photo(p.key) })),
+    )}
+  >
+    <div class="lightbox-top">
+      <span class="kicker">Projektansicht</span>
+      <button
+        class="icon-btn close-lightbox"
+        aria-label="Bildansicht schließen"
+      >
+        <Icon name="close" />
+      </button>
+    </div>
+    <img class="lightbox-image" alt="" />
+    <div class="lightbox-bottom">
+      <div aria-live="polite">
+        <span class="category lightbox-index"></span>
+        <h3 class="lightbox-title"></h3>
+      </div>
+      <div>
+        <button class="square prev" aria-label="Vorheriges Projektbild">
+          <Icon name="prev" />
+        </button>
+        <button class="square next" aria-label="Nächstes Projektbild">
+          <Icon name="arrow" />
+        </button>
+      </div>
+    </div>
+  </dialog>
+</section>
