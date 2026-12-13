@@ -1,6 +1,6 @@
 ---
 import { process } from "../data/site";
-import ProcessDrawing from "./ProcessDrawing.astro";
+import Film from "./Film.astro";
 import "../styles/process.css";
 ---
 
@@ -11,12 +11,12 @@ import "../styles/process.css";
       <h2 id="process-heading" data-arrival>Ihr Vorhaben. <em>Ein klarer Weg.</em></h2>
     </header>
     <ol class="process-steps" role="list">
-      {process.map(([title, copy], i) => (
+      {process.map(([shot, alt, title, copy], i) => (
         <li class="process-step">
-          <div class="study-plate" data-study-reveal>
-            <ProcessDrawing step={i + 1} />
+          <div class="study-plate" data-depth>
+            <Film id={shot} title={alt} compact />
           </div>
-          <div class="study-caption" data-study-reveal>
+          <div class="study-caption" data-arrival>
             <span class="study-number" aria-hidden="true">0{i + 1}</span>
             <div class="study-text">
               <h3>{title}</h3>

@@ -39,54 +39,71 @@
   top: var(--offset);
 }
 .study-plate {
-  --surface: #d3bfa4;
-  --light: #efe1c9;
-  --marks: #524d42;
+  --surface: #2b211b;
+  --light: #856749;
+  --line: #e6c69952;
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  aspect-ratio: 1.78;
-  border-radius: 4px clamp(28px, 3.8vw, 62px) 4px 4px;
-  background: radial-gradient(ellipse at 29% 14%, var(--light), var(--surface) 85%);
+  border-radius: 12px clamp(36px, 4vw, 66px) 12px 12px;
+  background:
+    radial-gradient(ellipse at 42% 28%, var(--light), transparent 76%),
+    var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line), 0 18px 34px -18px #120e0b99;
 }
 .process-step:nth-child(2) .study-plate {
-  --surface: #344a40;
-  --light: #536959;
-  --marks: #d3d9bb;
+  --surface: #102620;
+  --light: #4a665a;
 }
 .process-step:nth-child(3) .study-plate {
-  --surface: #985a43;
-  --light: #c88d68;
-  --marks: #f4d0aa;
+  --surface: #48281d;
+  --light: #a46140;
 }
 .process-step:nth-child(4) .study-plate {
-  --surface: #d1c5ae;
-  --light: #efe9d9;
+  --surface: #191b18;
+  --light: #575747;
 }
 .study-plate::before {
   content: "";
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: repeating-linear-gradient(15deg, transparent 0 21px, var(--marks) 22px, transparent 23px),
-    repeating-linear-gradient(-39deg, transparent 0 31px, var(--marks) 32px, transparent 33px);
-  opacity: .055;
+  inset: -15%;
+  background: linear-gradient(126deg, transparent 12%, #fff0bf18 29%, transparent 29.5% 33%, #f8cb7c0d 34% 50%, transparent 51%);
+  pointer-events: none;
+  filter: blur(7px);
 }
 .study-plate::after {
   content: "";
   position: absolute;
-  right: 15px;
-  bottom: 13px;
-  width: 49px;
-  height: 5px;
-  color: var(--marks);
-  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 6px);
+  bottom: 20px;
+  left: 18px;
+  width: 58px;
+  height: 6px;
+  color: #f0cda0;
+  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 5px);
   border-bottom: 1px solid;
-  opacity: .65;
+  opacity: .63;
+  pointer-events: none;
 }
-.process-art {
-  width: 100%;
+.study-plate .film {
+  padding-block: 4.5%;
+  height: auto;
+}
+.study-plate .film-tools {
+  top: auto;
+  bottom: 5px;
+  right: 6px;
+}
+.study-plate .film-toggle {
+  background: #1716115c;
+  color: #fff3da;
+}
+.study-plate .film-toggle::before {
   height: 100%;
+  width: 100%;
+  opacity: .36;
+}
+.study-plate .film-toggle:hover::before {
+  opacity: .95;
 }
 .study-caption {
   display: grid;
@@ -100,7 +117,7 @@
   align-items: center;
   gap: 7px;
   color: #e7bd92;
-  font: 500 .78rem/1 var(--mono);
+  font: italic 470 clamp(20px, 2vw, 30px)/1 var(--display-serif);
 }
 .study-number::after {
   content: "";
@@ -127,80 +144,39 @@
     padding-bottom: 0;
   }
   .process-step:nth-child(even) { top: auto; }
-  .study-plate { border-top-right-radius: 32px; }
+  .study-plate { border-top-right-radius: 36px; }
   .process-intro h2 em { display: block; }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  /* The observer starts each study and its caption independently as each enters view. */
-  .is-illustrated .plan-line,
-  .is-illustrated .plan-detail {
-    stroke-dasharray: 1;
-    animation: study-draw 1950ms 150ms linear both;
+  .study-plate {
+    --approach: clamp(0, 1 - var(--depth, .5) * 2.22, 1);
+    transform: perspective(1050px) rotateX(calc(var(--approach) * 13deg)) scale(calc(1 - var(--approach) * .075));
+    transform-origin: 50% 70%;
+    transition: transform 280ms ease-out;
   }
-  .is-illustrated .plan-detail { animation: study-draw 1100ms 1380ms ease-in-out both; }
-  .is-illustrated .plan-fittings { animation-delay: 1920ms; }
-  .is-illustrated .pencil { animation: pencil-mark 2600ms linear both; }
-  .is-illustrated .sample,
-  .is-illustrated .ruler,
-  .is-illustrated .slab,
-  .is-illustrated .wall-left,
-  .is-illustrated .wall-right,
-  .is-illustrated .beam,
-  .is-illustrated .furnish {
-    animation: place-piece 1150ms var(--delay, 0ms) cubic-bezier(.30,.12,.19,1) both;
+  .study-plate::before {
+    transform: translateX(calc((var(--depth, .5) - .5) * 97%));
+    transition: transform 400ms ease-out;
   }
-  .sample-stone { --dx: -18px; --dy: -20px; }
-  .sample-wood { --dy: -30px; --delay: 550ms; }
-  .sample-clay { --dx: 20px; --dy: -23px; --delay: 1100ms; }
-  .ruler { --dx: 22px; --dy: -5px; --delay: 1760ms; }
-  .slab { --dy: -12px; }
-  .wall-left { --dy: -32px; --delay: 570ms; }
-  .wall-right { --dy: -40px; --delay: 1190ms; }
-  .beam { --dy: -26px; --delay: 1900ms; }
-  .bench { --dy: -16px; }
-  .cushions { --dy: -12px; --delay: 540ms; }
-  .table { --dy: -20px; --delay: 1050ms; }
-  .book { --dy: -8px; --delay: 1620ms; }
-  .is-illustrated .process-step:last-child :is(.slab,.wall-left,.wall-right) { animation: none; }
-  .is-illustrated .sunlight {
-    animation: room-light 1350ms 1960ms ease-in-out both;
+  .study-plate .film-frame {
+    transform: translateY(calc((.5 - var(--depth, .5)) * 8%));
+    transition: transform 350ms ease-out;
   }
-  .is-illustrated .study-number,
-  .is-illustrated .study-text h3,
-  .is-illustrated .study-text p {
-    animation: set-caption 900ms var(--delay, 0ms) cubic-bezier(.25,.35,.2,1) both;
+  .study-caption.arrival-ready { animation: none; }
+  .study-caption.enter-view :is(.study-number, h3, p) {
+    animation: unfold-caption 1150ms var(--delay, 0ms) cubic-bezier(.22,.47,.16,1) backwards;
   }
-  .study-text h3 { --delay: 240ms; }
-  .study-text p { --delay: 520ms; }
-  .is-illustrated [data-study-reveal]:not(.seen) *,
-  .is-illustrated .study-plate:not(.in-view) * {
-    animation-play-state: paused;
+  .study-caption.arrival-ready:not(.enter-view) :is(.study-number, h3, p) { opacity: 0; }
+  .study-text h3 { --delay: 170ms; }
+  .study-text p { --delay: 405ms; }
+  .study-caption.enter-view .study-number::after {
+    transform-origin: left center;
+    animation: draw-rule 990ms 190ms ease both;
   }
-  @keyframes study-draw {
-    from { stroke-dashoffset: 1; }
-    to { stroke-dashoffset: 0; }
-  }
-  @keyframes pencil-mark {
-    /* Each projected corner is reached when the drawn outline reaches that corner. */
-    0%, 5.77% { transform: translate(159.16px,121.77px); }
-    13.31% { transform: translate(120.16px,111.63px); }
-    25.68% { transform: translate(166.24px,73.87px); }
-    53.32% { transform: translate(309.24px,111.05px); }
-    65.7% { transform: translate(263.16px,148.81px); }
-    80.77% { transform: translate(185.16px,128.53px); animation-timing-function: ease-in-out; }
-    100% { transform: translate(255px,104px); }
-  }
-  @keyframes place-piece {
-    from { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, 0px)); }
-    to { opacity: 1; transform: none; }
-  }
-  @keyframes room-light {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-  @keyframes set-caption {
-    from { opacity: 0; transform: translateY(9px); }
-    to { opacity: 1; transform: none; }
+  @keyframes draw-rule { from { transform: scaleX(0); } }
+  @keyframes unfold-caption {
+    from { opacity: 0; transform: translateY(17px); clip-path: inset(0 0 94% 0); }
+    to { opacity: 1; transform: none; clip-path: inset(-8% 0 -12% 0); }
   }
 }

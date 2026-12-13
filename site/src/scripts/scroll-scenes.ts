@@ -6,6 +6,7 @@ export function createScrollScenes(signal: AbortSignal) {
   const figures = document.querySelectorAll<HTMLElement>(
     "[data-scroll-figure]",
   );
+  const depthScenes = document.querySelectorAll<HTMLElement>("[data-depth]");
   const plates = Array.from(
     document.querySelectorAll<HTMLElement>("[data-folio-plate]"),
   );
@@ -43,6 +44,13 @@ export function createScrollScenes(signal: AbortSignal) {
         "--phase",
         String(clamp((height - rect.top) / (height + rect.height))),
       );
+    }
+    // Scroll controls the framing, independently of the film's playback clock.
+    for (const scene of depthScenes) {
+      if (!active.has(scene) || reduced.matches || scene.classList.contains("paused")) continue;
+      const rect = scene.getBoundingClientRect();
+      const phase = clamp((height - rect.top) / (height + rect.height));
+      scene.style.setProperty("--depth", phase.toFixed(4));
     }
     if (!folio || !active.has(folio)) return;
     const tops = markers.map((marker) => marker.getBoundingClientRect().top);
@@ -85,7 +93,7 @@ export function createScrollScenes(signal: AbortSignal) {
     },
     { rootMargin: "80px 0px" },
   );
-  for (const el of [hero, folio, ...figures]) if (el) visibility.observe(el);
+  for (const el of [hero, folio, ...figures, ...depthScenes]) if (el) visibility.observe(el);
   track?.classList.add("is-enhanced");
 
   // A keyboard user tabbing back through a stack should see the focused photograph.

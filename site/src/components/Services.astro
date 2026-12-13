@@ -88,7 +88,10 @@ import Film from "./Film.astro";
               {s.image === "modell" ? (
                 <Film id="entwurf" title="Axonometrische Rohbaustudie" compact />
               ) : (
-                <Photo asset={s.image} />
+                <div class="service-study" data-depth>
+                  <Photo asset={s.image} sizes="100vw" />
+                  <span class="stage-caption">KI-Visualisierung</span>
+                </div>
               )}
             </div>
             <a class="inline-link" data-request={s.name} href="#kontakt">

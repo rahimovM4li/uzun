@@ -579,6 +579,7 @@ h2 em,
 }
 .film-compact .film-tools {
   position: absolute;
+  grid-area: auto;
   right: 4px;
   top: 4px;
 }
@@ -1339,5 +1340,34 @@ h2 em,
 @media (prefers-reduced-motion: reduce) {
   .model-drawing {
     display: none;
+  }
+}
+
+/* Mobile keeps the origin label inside the photo, as on the sticky desktop stage. */
+.service-study {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.service-study .stage-caption,
+.stage-slide .stage-caption {
+  max-width: calc(100% - 24px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.36;
+  background: #141711cf;
+  color: #fff3e1;
+  backdrop-filter: blur(8px);
+}
+.stage-slide .stage-caption svg { flex: none; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .service-study img {
+    transform: scale(1.115) translateY(calc((.5 - var(--depth, .5)) * 9%));
+    transition: transform .42s ease-out;
+  }
+  .stage-slide > img {
+    transform: scale(1.12) translateY(2%);
+    transition-duration: 1.8s;
   }
 }

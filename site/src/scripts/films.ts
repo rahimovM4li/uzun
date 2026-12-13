@@ -1,6 +1,7 @@
 /** Autoplay transparent motion graphics while their section is visible. */
 export function setupFilms(signal: AbortSignal) {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const narrow = matchMedia("(max-width: 700px)");
   for (const figure of document.querySelectorAll<HTMLElement>("[data-film]")) {
     const video = figure.querySelector("video")!;
     const image = figure.querySelector<HTMLImageElement>(".film-image")!;
@@ -61,7 +62,12 @@ export function setupFilms(signal: AbortSignal) {
       } else if (running) {
         if (!video.canPlayType('video/webm; codecs="vp9"'))
           return useAnimatedImage();
-        if (!video.hasAttribute("src")) video.src = source;
+        // Pick once on first reveal. Rotating a phone must not restart the shot.
+        if (!video.hasAttribute("src")) {
+          video.src = narrow.matches && video.dataset.mobileSrc
+            ? video.dataset.mobileSrc
+            : source;
+        }
         video.muted = true;
         video.play().catch((error: DOMException) => {
           if (running && error.name !== "AbortError") useAnimatedImage();

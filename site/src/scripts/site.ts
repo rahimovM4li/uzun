@@ -120,25 +120,8 @@ function initialize() {
     motion.addEventListener("click", () => {
       const paused = map.classList.toggle("paused");
       motion.setAttribute("aria-label", paused ? "Kartenanimation fortsetzen" : "Kartenanimation pausieren");
+      if (!paused) schedule();
     }, opts);
-  }
-  const process = document.querySelector<HTMLElement>(".process");
-  if (process) {
-    const studies = new IntersectionObserver((entries, observer) => {
-      for (const entry of entries) {
-        const plate = entry.target.classList.contains("study-plate");
-        if (plate) entry.target.classList.toggle("in-view", entry.isIntersecting);
-        if (!entry.isIntersecting) continue;
-        // A magnified study may be taller than the viewport in landscape.
-        const tall = entry.boundingClientRect.height > (entry.rootBounds?.height ?? innerHeight);
-        if (entry.intersectionRatio < 0.5 && !tall) continue;
-        entry.target.classList.add("seen");
-        if (!plate) observer.unobserve(entry.target);
-      }
-    }, { rootMargin: "0px 0px -32px", threshold: [0, 0.5] });
-    process.querySelectorAll("[data-study-reveal]").forEach(el => studies.observe(el));
-    process.classList.add("is-illustrated");
-    closed.push(studies);
   }
   window.addEventListener(
     "pagehide",

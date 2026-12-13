@@ -9,7 +9,7 @@ out=root/'site/public/bilder'
 out.mkdir(parents=True,exist_ok=True)
 selection={
  'modellstudie':('artwork/modellstudie.png','Generierte Modellstudie im Einstieg'),
- 'fassade':('artwork/fassadenstudie.png','Architekturstudie im Titelbild und im Entwurfsfilm'),
+ 'fassade':('artwork/fassadenstudie.png','Architekturstudie im Titelbild'),
  'wohnraum':('PXL_20261121_131113240.jpg','Innenausbau, Projektstrecke und Innenraummotiv'),
  'material':('PXL_20261121_130941469.jpg','Oberflächendetail im Materialfächer'),
  'flur':('PXL_20261121_131037160.jpg','Wohnungsflur in der Projektstrecke'),
@@ -20,18 +20,20 @@ selection={
  'wand':('PXL_20261121_131107959.jpg','Innenraum mit hellen Wandflächen als Gestaltungsbeispiel'),
  'kueche':('PXL_20261121_130933245.jpg','Renovierung und Bildstrecke')
 }
+for name in ['wohnraum','kueche','fenster','wand']:
+ selection['leistung-'+name]=('artwork/leistungen/'+name+'.png','KI-Visualisierung im Leistungsbereich')
 manifest={}
 for key,(file,_) in selection.items():
  img=ImageOps.exif_transpose(Image.open(root/file)).convert('RGB')
- if key not in ('fassade','modellstudie'):
+ if key not in ('fassade','modellstudie') and not key.startswith('leistung-'):
   img=ImageEnhance.Color(img).enhance(.94)
   img=ImageEnhance.Contrast(img).enhance(1.035)
  elif key=='fassade':
   img=ImageEnhance.Color(img).enhance(.77)
- widths=sorted(set(min(w,img.width) for w in ([480,800,1200,1536] if key in ('fassade','modellstudie') else [420,760,1200])))
+ widths=sorted(set(min(w,img.width) for w in ([480,800,1200,1536] if key in ('fassade','modellstudie') or key.startswith('leistung-') else [420,760,1200])))
  for w in widths:
   thumb=img.resize((w,round(img.height*w/img.width)),Image.Resampling.LANCZOS)
-  thumb.save(out/f'{key}-{w}.webp',quality=84,method=6)
+  thumb.save(out/f'{key}-{w}.webp',quality=87 if key.startswith('leistung-') else 84,method=6)
  if key=='modellstudie':
   for w in widths:
    img.resize((w,round(img.height*w/img.width)),Image.Resampling.LANCZOS).save(out/f'modellstudie-{w}.avif',quality=58,speed=6)
@@ -86,7 +88,7 @@ for group in sorted(groups.values(),key=lambda g:g[0].name):
  notes.append(f"| {'<br>'.join(x.name for x in group)} | {im.width} × {im.height} | {note} |")
 notes+=['','## Redaktionelle Auswahl','',
 'Die hochauflösenden Hochformate zeigen fertige Innenräume bei unterschiedlichem Tageslicht. Wohnraum und Flur haben lesbare Raumachsen. Die Küchenansicht enthält private Einrichtungsgegenstände. Die Baustellenbilder sind komprimiert und eignen sich vor allem als Zustands- und Materialdetails. Das zweite Titelmotiv ist eine generierte Fassadenstudie. Das Dachbad ist an Dachfenster, Vorwand rechts und Anschlüssen wiederzuerkennen. Der Blickwinkel ändert sich zwischen den Bauständen.','','## Ableitungen und Freigabe','',
-'Alle publizierbaren Ableitungen liegen unter site/public/bilder. Sie enthalten keine übernommenen EXIF- oder Standortdaten. Die Bildbearbeitung beschränkt sich auf Ausrichtung, Skalierung, dezente Farb- und Kontrastanpassung und Ausschnitte. Das Material und der Bauzustand bleiben erhalten. Die Auswahl zeigt bei der Sichtprüfung keine erkennbaren Personen, Adressen oder Kennzeichen. Eigentums- und Nutzungsrechte sowie Innenraumansichten und Ausblicke sind vom Auftraggeber freizugeben. Die Originalfotos wurden ausschließlich lokal verarbeitet.','',
-'Die Bild-KI erhielt eine textliche Beschreibung eines fiktiven Sichtbetonbaus. Das Masterbild liegt unter artwork/fassadenstudie.png. Es erscheint als Architekturstudie im Einstieg und im Film, getrennt von der Kundenbildstrecke. Die Zeichenstudien der Filme und die Kartenskizze sind Illustrationen.']
-notes += ['','## Modell und Materialfächer','','Die generierte Modellstudie (`artwork/modellstudie.png`) eröffnet die Seite. `scripts/model-drawing.py` leitet aus derselben Projektion die Linienzeichnung für den Scrollübergang ab. Für die Materialansichten wurden Ausschnitte der Kundenaufnahmen von Boden, Fliese und Wand gewählt. Die Bezeichnung Holzoptik beschreibt das Aussehen der Oberfläche.','','## Weitere Bildquellen','','Das Ausgangsmaterial für den Landesumriss stammt aus dem frei nutzbaren Admin-1-Datensatz von Natural Earth. Die Website enthält einen vereinfachten lokalen SVG-Pfad und zwei Stadtmarken. [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)\n\nDie sieben SVG-Dateien in `site/public/marke/` bilden den vorgeschlagenen Zeichensatz. Die vier Filmposter sind Einzelbilder der jeweiligen HyperFrames-Komposition. Im Rohbaufilm erscheint die Fassadenstudie des zweiten Titelmotivs. Für den Rundbogenfilm wurde ein eigener Innenraum mit Travertinbank und Holzvertäfelung generiert. Der Master liegt in `artwork/raumbogen.png`. Aus diesem Bild stammen die Raumansicht und die Textur der beweglichen Türflügel in `motion/raumbogen/`. Schriftlizenzen liegen in `site/public/lizenzen/`.']
+'Alle publizierbaren Ableitungen liegen unter site/public/bilder. Sie enthalten keine übernommenen EXIF- oder Standortdaten. Die Bearbeitung der Kundenfotos in der Projektgalerie beschränkt sich auf Ausrichtung, Skalierung, dezente Farb- und Kontrastanpassung und Ausschnitte. Das Material und der Bauzustand bleiben erhalten. Die Auswahl zeigt bei der Sichtprüfung keine erkennbaren Personen, Adressen oder Kennzeichen. Eigentums- und Nutzungsrechte sowie Innenraumansichten und Ausblicke sind vom Auftraggeber freizugeben. Die hochauflösenden Originaldateien bleiben unverändert.\n\nDie vier Leistungsbilder zu Innenausbau, Renovierung, Sanierung und Malerarbeiten wurden mit ImageGen neu visualisiert. Als Referenzen dienten die 760-Pixel-Fassungen von `wohnraum`, `kueche`, `fenster` und `wand`. Die Master liegen unter `artwork/leistungen/`. Abweichungen bei Licht, Perspektive, Einrichtung und Details sind möglich. Die Motive sind als KI-Visualisierungen gekennzeichnet. Die Projektgalerie verwendet weiterhin Kundenfotos.','',
+'Die Bild-KI erhielt eine textliche Beschreibung eines fiktiven Sichtbetonbaus. Das Masterbild liegt unter artwork/fassadenstudie.png. Es erscheint als Architekturstudie im Einstieg, getrennt von der Kundenbildstrecke. Die 3D-Modelle der Filme sind illustrative Entwürfe.']
+notes += ['','## Modell und Materialfächer','','Die generierte Modellstudie (`artwork/modellstudie.png`) eröffnet die Seite. `scripts/model-drawing.py` leitet aus derselben Projektion die Linienzeichnung für den Scrollübergang ab. Für die Materialansichten wurden Ausschnitte der Kundenaufnahmen von Boden, Fliese und Wand gewählt. Die Bezeichnung Holzoptik beschreibt das Aussehen der Oberfläche.','','## Weitere Bildquellen','','Das Ausgangsmaterial für den Landesumriss stammt aus dem frei nutzbaren Admin-1-Datensatz von Natural Earth. Die Website enthält einen vereinfachten lokalen SVG-Pfad und zwei Stadtmarken. [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)\n\nDas Relief basiert auf [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) im Terrarium-Format, Stand 13. Dezember 2026. `scripts/terrain.mjs` projiziert die Höhen auf den NRW-Ausschnitt, berechnet Schummerung und Höhenlinien und speichert das Ergebnis lokal als WebP. Europe terrain data produced using Copernicus data and information funded by the European Union – EU-DEM layers. [Datenquellen und Lizenzen](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)\n\nDie sieben SVG-Dateien in `site/public/marke/` bilden den vorgeschlagenen Zeichensatz. Die acht Filmposter sind Einzelbilder der jeweiligen HyperFrames-Komposition. Für die Rohbau-, Material- und Werkstattstudien berechnet der lokale Renderer die Geometrie, Materialien und Beleuchtung aus den Szenen in `motion/`. Für den Rundbogenfilm wurde ein eigener Innenraum mit Travertinbank und Holzvertäfelung generiert. Der Master liegt in `artwork/raumbogen.png`. Die Textur der Türflügel entsteht in `motion/raumbogen/raum.js`. Die Steinlaibung verwendet einen Ausschnitt aus dem Travertinmotiv des Footers. Schriftlizenzen liegen in `site/public/lizenzen/`.']
 (root/'docs/BILDINVENTAR.md').write_text('\n'.join(notes)+'\n')

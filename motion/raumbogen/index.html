@@ -13,12 +13,6 @@
         margin: 0;
         background: transparent;
       }
-      main {
-        position: relative;
-        width: 1000px;
-        height: 500px;
-        overflow: hidden;
-      }
       .plane {
         position: absolute;
         inset: 0;
@@ -59,58 +53,96 @@
       .outside-drawing {
         pointer-events: none;
       }
+      main {
+        width: 1440px;
+        height: 720px;
+        overflow: hidden;
+      }
+      .composition {
+        position: relative;
+        transform-origin: 0 0;
+        transform: scale(1.44);
+        width: 1000px;
+        height: 500px;
+      }
+      .room {
+        width: 1000px;
+        height: 500px;
+      }
       .leaf {
         position: absolute;
         top: 45px;
         width: 297px;
         height: 401px;
-        background-color: #5b3e2a;
+        background-color: #784123;
         background-image:
-          linear-gradient(
-            102deg,
-            rgba(239, 184, 114, 0.26),
-            rgba(70, 44, 19, 0.03) 47%,
-            rgba(27, 17, 13, 0.44)
-          ),
-          url("lamellen.webp");
-        background-size:
-          100% 100%,
-          145px 100%;
-        background-repeat: no-repeat, repeat-x;
-        border-bottom: 3px solid #392e24;
+          radial-gradient(ellipse at 42% 73%, transparent 36%, #1b0c05aa 100%),
+          linear-gradient(90deg, #c18a514d, #40291908 67%, #210d0580),
+          var(--oak);
+        background-size: 100% 100%;
+        box-shadow: inset 0 -7px 8px #2c1309ba, inset 0 5px 9px #241002;
+        border-bottom: 4px solid #392819;
         backface-visibility: hidden;
+        overflow: hidden;
+      }
+      .leaf::before {
+        position: absolute;
+        content: "";
+        inset: -56% -20%;
+        transform: translateY(var(--glide));
+        background: linear-gradient(154deg, transparent 34%, #ffbf632e 35%, #ffaa5019 43%,
+          #0e06021c 43.4%, #1408001e 47%, #ffd9942e 47.5%, #ffce822d 60%, transparent 78%);
       }
       .leaf::after {
-        content: "";
         position: absolute;
-        top: 58%;
-        bottom: 22%;
-        width: 4px;
-        background: linear-gradient(
-          90deg,
-          #3b2b1d,
-          #c69c61 45%,
-          #e0c599 68%,
-          #63503b
-        );
-        box-shadow: 2px 2px 3px #24181099;
+        content: "";
+        inset: 0;
+        box-shadow: inset 0 0 80px #190c07;
+        opacity: var(--shade);
       }
       .leaf-left {
         left: 203px;
         transform-origin: left center;
         border-radius: 100% 0 0 0 / 58% 0 0 0;
-      }
-      .leaf-left::after {
-        right: 17px;
+        border-right: 3px solid #362317;
       }
       .leaf-right {
         left: 500px;
         transform-origin: right center;
         border-radius: 0 100% 0 0 / 0 58% 0 0;
-        border-left: 2px solid #392c21;
+        border-left: 3px solid #362317;
       }
-      .leaf-right::after {
-        left: 17px;
+      .edge {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 9px;
+        background: linear-gradient(90deg,#54341e,#ac6d36 68%,#f1cc89 78%,#392313 92%);
+        box-shadow: -2px 0 3px #1a090578;
+      }
+      .pull {
+        position: absolute;
+        top: 49%;
+        height: 30%;
+        width: 6px;
+        border-radius: 2px;
+        background:
+          linear-gradient(170deg, transparent 25%, #f9cc7b3b 44%, #fff2cc88 47%, #ffc86a12 52%, transparent 58%),
+          linear-gradient(90deg, #533720, #ce9c51 23%, #ffe1a0 39%, #a37744 67%, #51320e);
+        box-shadow: inset 0 1px #ffdf9a, inset 0 -2px #8e6032, 4px 3px 4px #130a03cd;
+      }
+      .leaf-left .edge { right: 0 }
+      .leaf-right .edge { left: 0; transform: scaleX(-1) }
+      .leaf-left .pull { right: 22px }
+      .leaf-right .pull { left: 22px }
+      .pull::before {
+        content:"";
+        position: absolute;
+        left:-16px;
+        width:38px;
+        height:17px;
+        top:var(--spark);
+        background: radial-gradient(ellipse closest-side, #fff4ccad 1%, #ffbc5430 39%,transparent);
       }
       .construction {
         fill: none;
@@ -130,10 +162,11 @@
     <main
       data-composition-id="raumbogen"
       data-start="0"
-      data-width="1000"
-      data-height="500"
+      data-width="1440"
+      data-height="720"
       data-duration="12"
     >
+      <div class="composition">
       <svg class="plane survey" viewBox="0 0 1000 500" aria-hidden="true">
         <defs>
           <clipPath id="leaf-opening" clipPathUnits="userSpaceOnUse">
@@ -143,7 +176,7 @@
             />
           </clipPath>
         </defs>
-        <g class="dimension">
+        <g class="dimension" opacity=".69">
           <path
             class="guide"
             d="M142 448V278m-8 170h18m-18-170h18M179 466h642m-642-7v14m642-14v14"
@@ -164,13 +197,22 @@
         <div class="stage">
           <canvas
             class="room"
-            width="1000"
-            height="500"
+            width="1440"
+            height="720"
             aria-hidden="true"
           ></canvas>
           <div class="plane world">
             <svg class="plane" viewBox="0 0 1000 500" aria-hidden="true">
               <defs>
+                <pattern id="grain" width="1000" height="500" patternUnits="userSpaceOnUse">
+                  <image href="travertin.webp" x="-185" y="-25" width="1740" height="580"/>
+                </pattern>
+                <linearGradient id="reveal">
+                  <stop stop-color="#ffce88"/>
+                  <stop offset=".18" stop-color="#8a5929"/>
+                  <stop offset=".65" stop-color="#ffedc5"/>
+                  <stop offset="1" stop-color="#bc854d"/>
+                </linearGradient>
                 <linearGradient
                   id="stone-face"
                   x1="0"
@@ -210,8 +252,13 @@
                   fill-rule="evenodd"
                   d="M180 445V278A320 254 0 0 1 820 278V445H180Z M196 445V278A304 238 0 0 1 804 278V445Z"
                 />
+                <path fill="url(#grain)" opacity=".49" fill-rule="evenodd"
+                  d="M180 445V278A320 254 0 0 1 820 278V445H180Z M196 445V278A304 238 0 0 1 804 278V445Z"/>
+                <path d="M181 445V278A319 253 0 0 1 819 278V445" fill="none" stroke="#fff1d2" stroke-width="1.7"/>
+                <path d="M192 445V278A308 242 0 0 1 808 278V445" fill="none" stroke="#553618" stroke-width="3"/>
+                <path d="M192 445V278A308 242 0 0 1 808 278V445" fill="none" stroke="url(#reveal)" stroke-width="1.65"/>
                 <path
-                  fill="url(#return)"
+                  fill="url(#return)" stroke="#4b2d16" stroke-width="1.3"
                   fill-rule="evenodd"
                   d="M195 445V278A305 239 0 0 1 805 278V445H195Z M205 445V278A295 230 0 0 1 795 278V445Z"
                 />
@@ -221,15 +268,15 @@
           <div class="plane door-mask">
             <div class="plane leaf-space">
               <div class="plane world">
-                <div class="leaf leaf-left"></div>
-                <div class="leaf leaf-right"></div>
+                <div class="leaf leaf-left"><i class="edge"></i><i class="pull"></i></div>
+                <div class="leaf leaf-right"><i class="edge"></i><i class="pull"></i></div>
               </div>
             </div>
           </div>
         </div>
       </div>
       <svg
-        class="plane outside-drawing"
+        class="plane outside-drawing" style="opacity:.6"
         viewBox="0 0 1000 500"
         aria-hidden="true"
       >
@@ -245,173 +292,29 @@
         />
         <path class="construction sill" pathLength="1" d="M176 446h649" />
       </svg>
+      </div>
     </main>
+    <script src="raum.js"></script>
     <script>
-      const film = gsap.timeline({
-        paused: true,
-        defaults: { ease: "power2.inOut" },
-      });
-      gsap.set(".outline, .inner-line, .sill", {
-        strokeDasharray: 1,
-        strokeDashoffset: 0,
-      });
-      gsap.set(".outline", { strokeDashoffset: 0.76 });
-      gsap.set(".inner-line", { strokeDashoffset: 0.93 });
-      gsap.set(".sill", { strokeDashoffset: 0.2 });
-      gsap.set(".stone, .shadow, .leaf", { opacity: 0 });
-      gsap.set(".guide", { opacity: 0.55 });
-
-      const canvas = document.querySelector(".room");
-      const ctx = canvas.getContext("2d");
-      const photo = document.querySelector("#room-texture");
-      const foreground = document.querySelectorAll(".world");
-      const doorMask = document.querySelector(".door-mask");
-      const projectedOpening = document.querySelector("#projected-opening");
-      const view = {
-        travel: 0,
-        drift: 0,
-        dissolve: 0,
-        light: 0,
-        appearance: 0,
-      };
-      const focal = 760,
-        threshold = 760,
-        backWall = 3410;
-      const axisX = 490,
-        horizon = 183;
-      const imageLeft = 63,
-        imageTop = -41,
-        imageWidth = 874,
-        imageHeight = (imageWidth * 2) / 3;
-      const floorLine = imageTop + imageHeight * 0.73;
-      const floorHeight = ((floorLine - horizon) * backWall) / focal;
-      const arch = new Path2D("M204 445V278A296 231 0 0 1 796 278V445Z");
-
-      // The leaves hinge in a 3D world. The physical eye passes their jambs at
-      // z=760 and both fully open tips at z=1057, then continues into the room.
-      function drawRoom() {
-        const z = view.travel;
-        const progress = z / 1270;
-        const eyeX = -102 * progress - 22 * view.drift;
-        const eyeY = -7 * Math.sin(progress * Math.PI) + 2 * view.drift;
-        for (const plane of foreground) {
-          plane.style.transform =
-            "translate3d(" + -eyeX + "px," + -eyeY + "px," + z + "px)";
-          plane.style.visibility = z > 1080 ? "hidden" : "visible";
-        }
-        ctx.clearRect(0, 0, 1000, 500);
-        if (!photo.complete || !photo.naturalWidth) return;
-        ctx.save();
-        if (z < threshold - 4) {
-          const d = threshold - z,
-            k = threshold / d;
-          const tx = axisX * (1 - k) - (eyeX * focal) / d,
-            ty = horizon * (1 - k) - (eyeY * focal) / d;
-          projectedOpening.setAttribute(
-            "transform",
-            "matrix(" + [k, 0, 0, k, tx, ty].join(" ") + ")",
-          );
-          doorMask.style.clipPath = "url(#leaf-opening)";
-          ctx.setTransform(k, 0, 0, k, tx, ty);
-          ctx.clip(arch);
-          ctx.resetTransform();
-        } else {
-          doorMask.style.clipPath = "none";
-        }
-        const wallScale = backWall / (backWall - z);
-        const left =
-          axisX +
-          (imageLeft - axisX) * wallScale -
-          (eyeX * focal) / (backWall - z);
-        const top =
-          horizon +
-          (imageTop - horizon) * wallScale -
-          (eyeY * focal) / (backWall - z);
-        ctx.drawImage(
-          photo,
-          left,
-          top,
-          imageWidth * wallScale,
-          imageHeight * wallScale,
-        );
-
-        // Inverse-project the floor onto a horizontal plane. Its foreground travels
-        // faster than the wall while their shared edge stays registered to the photograph.
-        const seam = horizon + (focal * (floorHeight - eyeY)) / (backWall - z);
-        const sourceY = (y) => {
-          const depth = z + (focal * (floorHeight - eyeY)) / (y - horizon);
-          return (
-            ((horizon + (focal * floorHeight) / depth - imageTop) *
-              photo.naturalHeight) /
-            imageHeight
-          );
-        };
-        for (let y = Math.max(0, Math.floor(seam)); y < 500; y += 2) {
-          const depth = z + (focal * (floorHeight - eyeY)) / (y + 1 - horizon);
-          const scale = depth / (depth - z);
-          const x =
-            axisX + (imageLeft - axisX) * scale - (eyeX * focal) / (depth - z);
-          const from = sourceY(y),
-            to = sourceY(y + 2);
-          ctx.drawImage(
-            photo,
-            0,
-            from,
-            photo.naturalWidth,
-            to - from,
-            x,
-            y,
-            imageWidth * scale,
-            2,
-          );
-        }
-        if (view.light > 0) {
-          ctx.globalCompositeOperation = "source-atop";
-          ctx.fillStyle = "rgba(255,232,199," + view.light + ")";
-          ctx.fillRect(0, 0, 1000, 500);
-        }
-        ctx.restore();
-      }
-
-      // Return through a tracing-paper dissolve while the camera is inside.
-      // The rig resets only after the photographic layer is fully transparent.
-      function paint() {
-        canvas.style.opacity = String(view.appearance * (1 - view.dissolve));
-        drawRoom();
-      }
-      photo.addEventListener("load", paint);
-      paint();
-      film.eventCallback("onUpdate", paint);
-      film
-        .to(
-          ".outline, .inner-line, .sill",
-          { strokeDashoffset: 0, stagger: 0.07, duration: 0.85 },
-          0,
-        )
-        .to(".shadow, .stone, .leaf", { opacity: 1, duration: 0.82 }, 0.46)
-        .to(view, { appearance: 1, duration: 0.86 }, 0.48)
-        .to(".outside-drawing", { opacity: 0, duration: 0.82 }, 1.06)
-        .to(".guide", { opacity: 0, duration: 1.05 }, 1.26)
-        .to(".leaf-left", { rotationY: 88, duration: 2.16 }, 1.1)
-        .to(".leaf-right", { rotationY: -86, duration: 2.2 }, 1.23)
-        .to(view, { travel: 1270, duration: 6.25, ease: "sine.inOut" }, 2.38)
-        .to(view, { drift: 1, duration: 3.1, ease: "sine.inOut" }, 6.3)
-        .to(view, { light: 0.18, duration: 1.05 }, 8.75)
-        .to(view, { dissolve: 1, duration: 1.95, ease: "sine.inOut" }, 9.16)
-        .to(".outside-drawing", { opacity: 1, duration: 1.69 }, 9.3)
-        .to(".guide", { opacity: 0.55, duration: 1.48 }, 9.67)
-        .set(".stone, .leaf, .shadow", { opacity: 0 }, 11.15)
-        .set(".leaf-left, .leaf-right", { rotationY: 0 }, 11.16)
-        .set(
-          view,
-          { appearance: 0, travel: 0, drift: 0, dissolve: 0, light: 0 },
-          11.19,
-        )
-        .to(".inner-line", { strokeDashoffset: 0.93, duration: 0.75 }, 11.22)
-        .to(".sill", { strokeDashoffset: 0.2, duration: 0.56 }, 11.4)
-        .to(".outline", { strokeDashoffset: 0.76, duration: 0.74 }, 11.26);
-      window.__timelines = window.__timelines || {};
-      window.__timelines.raumbogen = film;
+    const { view, paint } = window.createPortal();
+      const film=gsap.timeline({paused:true,defaults:{ease:'power2.inOut'},onUpdate:paint});
+      film.to(view,{time:12,duration:12,ease:'none'},0)
+        .to(view,{opening:89,duration:2.79,ease:'sine.inOut'},.38)
+        .to(view,{other:87,duration:2.86,ease:'sine.inOut'},.48)
+        .to(view,{light:1,duration:2.1},.9)
+        .to('.survey',{opacity:0,duration:1.55},.36)
+        .to('.outside-drawing',{opacity:0,duration:1.29},.18)
+        .to(view,{travel:1540,duration:7.65,ease:'sine.inOut'},1.79)
+        .to(view,{drift:1,duration:4.96,ease:'sine.inOut'},4.99)
+        .set(view,{opening:117,other:117},7.24)
+        .to(view,{returnZ:0,duration:2.86,ease:'sine.inOut'},7.45)
+        .to(view,{opening:0,duration:2.54,ease:'sine.inOut'},9.28)
+        .to(view,{other:0,duration:2.52,ease:'sine.inOut'},9.36)
+        .to(view,{light:0,duration:1.5},10.4)
+        .to('.survey',{opacity:1,duration:1.4},10.44)
+        .to('.outside-drawing',{opacity:.6,duration:1.41},10.59);
+      window.__timelines=window.__timelines||{};
+      window.__timelines.raumbogen=film;
     </script>
   </body>
 </html>

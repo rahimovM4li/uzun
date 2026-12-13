@@ -1,13 +1,160 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><title>UZUN · signatur</title><script src="gsap.min.js"></script>
-<style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:transparent}main{position:relative;width:1000px;height:500px;overflow:hidden;background:transparent}
-main>svg{position:absolute;inset:0}.trace{stroke-dasharray:1250;stroke-dashoffset:0}.motto{font:27px Arial,sans-serif;fill:#f5f1e9;letter-spacing:-.7px}
-</style></head><body><main data-composition-id="signatur" data-start="0" data-width="1000" data-height="500" data-duration="4"><svg viewBox="75 -18 850 425" width="1000" height="500" aria-hidden="true"><defs><pattern id="wood" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(22)"><rect width="9" height="9" fill="#b68e64"/><path d="M0 0V9M5 0V9" stroke="#8c643e" stroke-width=".7"/></pattern><pattern id="stone" width="13" height="17" patternUnits="userSpaceOnUse"><rect width="13" height="17" fill="#c6bdab"/><path d="m2 3 2 1m5 7 1-1" stroke="#a49b88" stroke-width="1"/></pattern></defs><g stroke="#c58b55" fill="none"><path class="guide trace" d="M95 335 500 100l415 240M90 208h820M500 78v300"/></g><image class="signature" x="355" y="67" width="290" height="195" href="marke.svg"/><text class="motto" x="500" y="312" text-anchor="middle">Wir bauen Ihre Ideen.</text></svg></main>
-<script>const tl=gsap.timeline({paused:true,defaults:{ease:'power2.inOut'}});
-tl.from('.guide',{strokeDashoffset:1250,duration:1.25},0)
-.from('.signature',{clipPath:'inset(0 100% 0 0)',duration:1.25},.7)
-.to('.guide',{opacity:.15,duration:.9},1.3)
-.from('.motto',{y:12,opacity:0,duration:.8},1.7)
-.to('.guide,.signature,.motto',{opacity:0,duration:.5},3.5);
-
-window.__timelines=window.__timelines||{};window.__timelines['signatur']=tl;</script></body></html>
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>UZUN · signatur</title>
+  <script src="gsap.min.js"></script>
+  <style>
+    body { margin: 0; background: transparent }
+    main, canvas { display: block; width: 1280px; height: 640px }
+  </style>
+</head>
+<body>
+  <main data-composition-id="signatur" data-start="0" data-width="1280" data-height="640" data-duration="5">
+    <canvas width="1280" height="640" aria-hidden="true"></canvas>
+  </main>
+  <script>
+    // Profile coordinates of the original stacked mark in marke.svg.
+    const u='M0 0h7v16q0 6 7 6t7-6V0h7v16q0 12-14 12T0 16Z';
+    const parts=[
+      ['M1 34 47 7l21 12V8h8v16l18 11H82L47 15 13 34Z',14,-6,1.24,47,19,.02],
+      ...[0,1,2,3].map(i=>['M0 0h5v5h-5Z',14+1.24*(41+7*(i%2)),
+        -6+1.24*(23+7*Math.floor(i/2)),1.24,2.5,2.5,.4+i*.09]),
+      [u,9,42,1,14,14,.62],
+      ['M1 0h27v6L10 21h18v6H0v-6L18 6H1Z',40,42,1,14,14,.79],
+      [u,72,42,1,14,14,.96],
+      ['M0 0h7l17 17V0h7v27h-7L7 10v17h-7Z',105,42,1,15.5,14,1.13],
+    ].map(([path,x,y,k,cx,cy,delay])=>({path:new Path2D(path),x,y,k,cx,cy,delay}));
+    const ctx=document.querySelector('canvas').getContext('2d');
+    const {sin,cos,PI}=Math;
+    function gradient(x1,y1,x2,y2,stops) {
+      const g=ctx.createLinearGradient(x1,y1,x2,y2);
+      for(const [a,b] of stops)g.addColorStop(a,b);
+      return g;
+    }
+    function ease(t,start,end){
+      const f=Math.max(0,Math.min(1,(t-start)/(end-start)));
+      return f*f*(3-2*f);
+    }
+    function guide(x,y,u,v,alpha,weight=.23) {
+      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);
+      ctx.lineWidth=weight;
+      ctx.strokeStyle='rgba(236,185,131,'+alpha+')';
+      ctx.stroke();
+    }
+    function bloom(x,y,w,h,alpha) {
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.scale(w,h);
+      const g=ctx.createRadialGradient(0,0,0,0,0,1);
+      g.addColorStop(0,'rgba(255,230,177,'+alpha+')');
+      g.addColorStop(1,'#ffb85a00');
+      ctx.fillStyle=g;
+      ctx.fillRect(-1,-1,2,2);
+      ctx.restore();
+    }
+    function draw(t) {
+      const phase=t*PI*2/5;
+      const settled=ease(t,0,1.93)*(1-ease(t,3.8,5));
+      const yaw=-.28+.24*settled+.12*sin(phase);
+      const pitch=.21-.056*settled;
+      const size=6.28+.33*settled;
+      ctx.resetTransform();
+      ctx.clearRect(0,0,1280,640);
+      ctx.translate(640,316);
+      ctx.scale(size,size);
+      ctx.transform(cos(yaw),sin(yaw)*sin(pitch),0,cos(pitch),0,0);
+      ctx.translate(-72.5,-43.5);
+      const ink=1-ease(t,.42,2.19)*(1-ease(t,3.72,5));
+      // Brass registration ticks converge on the baseline and the apex.
+      for(const x of [9,40,72.3,104,136]){
+        guide(x,31-8*ink,x,85,.43*ink);
+        guide(x-1.42,42,x+1.42,42,.86*ink,.38);
+        guide(x-1.42,70,x+1.42,70,.86*ink,.38);
+      }
+      for(const y of [42,70]){
+        const spread=8+10*ink;
+        guide(9-spread,y,136+spread,y,.68*ink);
+      }
+      guide(72.3,-1,72.3,39,.63*ink);
+      guide(8,40.5,75,1.1,.81*ink,.34);
+      guide(69,1,139,41,.81*ink,.34);
+      for(const x of [9,136]){
+        guide(x,42,x,70,.48*ink,.39);
+        guide(x-1.7,40.3,x+1.7,43.7,ink,.31);
+        guide(x-1.7,68.3,x+1.7,71.7,ink,.31);
+      }
+      const sweep=-42+232*ease(t,.98,3.98);
+      for(const [i,p] of parts.entries()) {
+        const accent=i<5;
+        const build=ease(t,p.delay,p.delay+(i===0?1.31:.97))*
+          (1-ease(t,3.74+.051*(8-i),4.97));
+        const turn=(1-build)*(.8+.27*sin(i))*(i%2?1:-1);
+        ctx.save();
+        ctx.translate(p.x,p.y);
+        ctx.scale(p.k,p.k);
+        ctx.lineJoin='round';
+        ctx.lineWidth=accent?.49:.45;
+        ctx.strokeStyle='rgba(247,195,139,'+(.92*(1-build)*(1-build))+')';
+        ctx.stroke(p.path);
+        ctx.globalAlpha=Math.min(1,build*2);
+        // Parallel lofts of each original profile form the side wall. Local yaw
+        // folds the pieces onto the same plane from alternating directions.
+        const depth=(accent?3.5:4.15)*build;
+        const dx=-sin(yaw+turn)/cos(yaw), dy=sin(pitch)+.145*(1-build);
+        const ox=p.cx+(i===0?0:1.55*sin(i))*(1-build),oy=p.cy+(i===0?-1.5:5.7)*(1-build);
+        const sx=cos(yaw+turn)/cos(yaw);
+        const side=gradient(0,0,p.cx*1.63,p.cy*1.9,[
+          [0,'#452818'],[.27,'#c38b52'],[.44,'#704227'],[.62,'#422a1b'],[.87,'#dca867'],[1,'#543322']
+        ]);
+        ctx.fillStyle=side;
+        for(let l=16;l>=1;l--){
+          const z=depth*l/16;
+          ctx.save();
+          ctx.transform(sx,.05*sin(turn),0,1,ox-p.cx*sx+z*dx,oy-p.cy+z*dy);
+          ctx.fill(p.path);
+          ctx.restore();
+        }
+        ctx.transform(sx,.05*sin(turn),0,1,ox-p.cx*sx,oy-p.cy);
+        ctx.fillStyle=gradient(-1,1,p.cx*.6,p.cy*2,accent?
+          [[0,'#b97542'],[.36,'#ffdb9a'],[.59,'#dba26a'],[.93,'#b77540'],[1,'#ffc585']]:
+          [[0,'#fffae9'],[.41,'#f3e5cf'],[.77,'#d7c5aa'],[1,'#f7eddc']]);
+        ctx.strokeStyle=gradient(0,0,0,p.cy*2,[[0,'#fffae8'],[.57,'#edc394'],[1,'#a57342']]);
+        ctx.lineWidth=.36;
+        ctx.fill(p.path);
+        ctx.stroke(p.path);
+        const x=(sweep-p.x-p.y*.27)/p.k;
+        ctx.fillStyle=gradient(x-24,0,x+24,13,[
+          [0,'#fff6de00'],[.32,'#fff6de25'],[.47,'#ffffffb5'],[.54,'#ffffff75'],
+          [.66,'#ffe6c91c'],[.85,'#fff6de4d'],[1,'#fff6de00']
+        ]);
+        ctx.fill(p.path);
+        ctx.restore();
+      }
+      const subtitle=ease(t,1.41,2.39)*(1-ease(t,3.76,4.76));
+      ctx.save();
+      ctx.globalAlpha=subtitle;
+      ctx.font='bold 9.5px Arial, sans-serif';
+      ctx.fillStyle='#ffedd6';
+      const text='BAU & AUSBAU';
+      const spacing=(127-ctx.measureText(text).width)/(text.length-1);
+      let x=9;
+      for(const c of text){
+        ctx.fillText(c,x,83+4*(1-subtitle));
+        x+=ctx.measureText(c).width+spacing;
+      }
+      ctx.restore();
+      const f=ease(t,0,1.36), highlight=sin(PI*f);
+      const u=15.3+115*f, v=3+Math.abs(72.3-u)*.58;
+      bloom(u,v,11,7,highlight*.67);
+      bloom(u,v,2,2,highlight);
+    }
+    const playhead={seconds:0};
+    draw(0);
+    window.__timelines=window.__timelines||{};
+    window.__timelines.signatur=gsap.timeline({paused:true}).to(playhead,{
+      seconds:5,duration:5,ease:'none',onUpdate:()=>draw(playhead.seconds)
+    });
+  </script>
+</body>
+</html>

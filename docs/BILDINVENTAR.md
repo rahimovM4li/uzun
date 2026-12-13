@@ -46,9 +46,11 @@ Die hochauflösenden Hochformate zeigen fertige Innenräume bei unterschiedliche
 
 ## Ableitungen und Freigabe
 
-Alle publizierbaren Ableitungen liegen unter site/public/bilder. Sie enthalten keine übernommenen EXIF- oder Standortdaten. Die Bildbearbeitung beschränkt sich auf Ausrichtung, Skalierung, dezente Farb- und Kontrastanpassung und Ausschnitte. Das Material und der Bauzustand bleiben erhalten. Die Auswahl zeigt bei der Sichtprüfung keine erkennbaren Personen, Adressen oder Kennzeichen. Eigentums- und Nutzungsrechte sowie Innenraumansichten und Ausblicke sind vom Auftraggeber freizugeben. Die Originalfotos wurden ausschließlich lokal verarbeitet.
+Alle publizierbaren Ableitungen liegen unter site/public/bilder. Sie enthalten keine übernommenen EXIF- oder Standortdaten. Die Bearbeitung der Kundenfotos in der Projektgalerie beschränkt sich auf Ausrichtung, Skalierung, dezente Farb- und Kontrastanpassung und Ausschnitte. Das Material und der Bauzustand bleiben erhalten. Die Auswahl zeigt bei der Sichtprüfung keine erkennbaren Personen, Adressen oder Kennzeichen. Eigentums- und Nutzungsrechte sowie Innenraumansichten und Ausblicke sind vom Auftraggeber freizugeben. Die hochauflösenden Originaldateien bleiben unverändert.
 
-Die Bild-KI erhielt eine textliche Beschreibung eines fiktiven Sichtbetonbaus. Das Masterbild liegt unter artwork/fassadenstudie.png. Es erscheint als Architekturstudie im Einstieg und im Film, getrennt von der Kundenbildstrecke. Die Zeichenstudien der Filme und die Kartenskizze sind Illustrationen.
+Die vier Leistungsbilder zu Innenausbau, Renovierung, Sanierung und Malerarbeiten wurden mit ImageGen neu visualisiert. Als Referenzen dienten die 760-Pixel-Fassungen von `wohnraum`, `kueche`, `fenster` und `wand`. Die Master liegen unter `artwork/leistungen/`. Abweichungen bei Licht, Perspektive, Einrichtung und Details sind möglich. Die Motive sind als KI-Visualisierungen gekennzeichnet. Die Projektgalerie verwendet weiterhin Kundenfotos.
+
+Die Bild-KI erhielt eine textliche Beschreibung eines fiktiven Sichtbetonbaus. Das Masterbild liegt unter artwork/fassadenstudie.png. Es erscheint als Architekturstudie im Einstieg, getrennt von der Kundenbildstrecke. Die 3D-Modelle der Filme sind illustrative Entwürfe.
 
 ## Modell und Materialfächer
 
@@ -58,4 +60,6 @@ Die generierte Modellstudie (`artwork/modellstudie.png`) eröffnet die Seite. `s
 
 Das Ausgangsmaterial für den Landesumriss stammt aus dem frei nutzbaren Admin-1-Datensatz von Natural Earth. Die Website enthält einen vereinfachten lokalen SVG-Pfad und zwei Stadtmarken. [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)
 
-Die sieben SVG-Dateien in `site/public/marke/` bilden den vorgeschlagenen Zeichensatz. Die vier Filmposter sind Einzelbilder der jeweiligen HyperFrames-Komposition. Im Rohbaufilm erscheint die Fassadenstudie des zweiten Titelmotivs. Für den Rundbogenfilm wurde ein eigener Innenraum mit Travertinbank und Holzvertäfelung generiert. Der Master liegt in `artwork/raumbogen.png`. Aus diesem Bild stammen die Raumansicht und die Textur der beweglichen Türflügel in `motion/raumbogen/`. Schriftlizenzen liegen in `site/public/lizenzen/`.
+Das Relief basiert auf [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) im Terrarium-Format, Stand 13. Dezember 2026. `scripts/terrain.mjs` projiziert die Höhen auf den NRW-Ausschnitt, berechnet Schummerung und Höhenlinien und speichert das Ergebnis lokal als WebP. Europe terrain data produced using Copernicus data and information funded by the European Union – EU-DEM layers. [Datenquellen und Lizenzen](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)
+
+Die sieben SVG-Dateien in `site/public/marke/` bilden den vorgeschlagenen Zeichensatz. Die acht Filmposter sind Einzelbilder der jeweiligen HyperFrames-Komposition. Für die Rohbau-, Material- und Werkstattstudien berechnet der lokale Renderer die Geometrie, Materialien und Beleuchtung aus den Szenen in `motion/`. Für den Rundbogenfilm wurde ein eigener Innenraum mit Travertinbank und Holzvertäfelung generiert. Der Master liegt in `artwork/raumbogen.png`. Die Textur der Türflügel entsteht in `motion/raumbogen/raum.js`. Die Steinlaibung verwendet einen Ausschnitt aus dem Travertinmotiv des Footers. Schriftlizenzen liegen in `site/public/lizenzen/`.

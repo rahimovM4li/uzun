@@ -239,7 +239,7 @@
     gap: 12px;
   }
   .service h3 {
-    font-size: 34px;
+    font-size: clamp(28px, 9.25vw, 34px);
   }
   .service-mobile-img {
     display: block;

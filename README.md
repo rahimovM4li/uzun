@@ -30,7 +30,7 @@ In einer Agenten-Umgebung kann Astro den Server im Hintergrund starten. Mit `npm
 | `site/src/scripts/` | Galerie, Formulardialog, Validierung, Vergleich und Scrollverhalten |
 | `site/public/marke/` | SVG-Logos, vorgeschlagene Modernisierung |
 | `site/public/bilder/` und `site/public/film/` | Auslieferungsfertige Medien |
-| `motion/` | Vier editierbare HyperFrames-Projekte mit lokalen GSAP-Dateien |
+| `motion/` | Fünf editierbare HyperFrames-Projekte für acht Filme mit lokalen GSAP-Dateien |
 | `artwork/` | Master der Architekturmodell-, Fassaden- und Innenraumstudien |
 | `docs/qa/` | Bildschirmaufnahmen der lokalen Browserprüfung |
 
@@ -42,18 +42,25 @@ python3 scripts/model-drawing.py
 python3 scripts/brand.py
 ```
 
+Die Master der vier als KI-Visualisierungen gekennzeichneten Leistungsbilder liegen in `artwork/leistungen/`. Das Kartenrelief wird fertig mitgeliefert. Zum Neuerstellen mit Netzwerkzugang, curl und Sharp genügt `node scripts/terrain.mjs`. Der Browser ruft alle Kartenelemente lokal ab.
+
 ## Filmproduktion
 
-Jeder Film ist ein eigenständiges HyperFrames-Projekt mit einem pausierten, frei ansteuerbaren GSAP-Zeitstrahl in seiner `index.html`. Die Zeit in Sekunden gehört zur Komposition. Sichtbare Grafiken starten stumm und laufen in einer Schleife. Außerhalb des Sichtfelds pausieren sie. Bei aktivierter Bewegungsreduktion zeigt die Seite zunächst ein transparentes Standbild. Die Bildwechsel im Leistungsabschnitt werden separat anhand der Scrollposition gesteuert.
+Jedes HyperFrames-Projekt hat einen pausierten, frei ansteuerbaren GSAP-Zeitstrahl in seiner `index.html`. Die Zeit in Sekunden gehört zur Komposition. Sichtbare Grafiken starten stumm und laufen in einer Schleife. Außerhalb des Sichtfelds pausieren sie. Bei aktivierter Bewegungsreduktion zeigt die Seite zunächst ein transparentes Standbild. Die Bildwechsel im Leistungsabschnitt werden separat anhand der Scrollposition gesteuert.
 
 | Projekt | Dauer | Einsatz |
 | --- | --- | --- |
-| `motion/entwurf/` | 10 s | Axonometrische Modellmontage für die Leistung Rohbau |
-| `motion/raumbogen/` | 12 s | Kamerafahrt durch die geöffneten Holzflügel bis hinter die Schwelle mit Überblendung zur Bogenzeichnung |
-| `motion/schichten/` | 8 s | Materialstudie in der Unternehmensvorstellung |
-| `motion/signatur/` | 4 s | Aufbau des Firmenzeichens im Kontaktbereich |
+| `motion/entwurf/` | 10 s | Die Villa entsteht aus einem Linienmodell. Ein wandernder Schnitt legt das Innere frei. |
+| `motion/raumbogen/` | 12 s | Die Kamera fährt durch die offenen Türen zum hinteren Durchgang. Ein zweiter Bogen schließt den Kreis. |
+| `motion/schichten/` | 9 s | Vier Schichten mit gestaffelt bewegten Holzleisten und mitlaufenden Beschriftungen |
+| `motion/signatur/` | 5 s | Aus den Konturen des Logos setzen sich Dach und Schriftzug zusammen. |
+| `motion/werkstatt/` | 4 × 6,4 s | Zeichenstift, Musterkasten, Mauerwerk und Modellküche für die vier Schritte der Zusammenarbeit |
 
-Die HTML-Dateien können direkt bearbeitet werden. `motion/author.py` beschreibt die zugrunde liegende Modellgeometrie und erzeugt die HTML-Dateien für Entwurf, Schichten und Signatur. Der Rundbogen ist eigenständig in `motion/raumbogen/index.html` gestaltet. Ein Aufruf des Python-Skripts überschreibt manuelle Änderungen an den drei generierten HTML-Dateien. Das Renderskript validiert die Projekte und rendert mit HyperFrames 0.8.34 transparente PNG-Sequenzen. FFmpeg codiert daraus VP9-WebM mit Alphakanal. Pillow erzeugt das transparente Standbild und eine kleinere animierte WebP-Fassung für Browser, die transparentes Video oder automatische Wiedergabe einschränken. Benötigt werden Node, der HyperFrames-Chromiumbrowser, FFmpeg mit libvpx-vp9 und eine Python-Umgebung mit Pillow.
+Die vier Werkstattfilme teilen sich eine Zeitleiste. `motion/werkstatt/studies.js` enthält ihre Geometrie und Bewegung. Für die anderen Filme beginnt die Bearbeitung in der jeweiligen `index.html`. Die Perspektive des Rundbogens, der Boden und das Holz sind in `motion/raumbogen/raum.js` definiert.
+
+Das gemeinsame Raytracing für Entwurf, Schichten und Werkstatt liegt unter `motion/studio/`. Nach Änderungen an `tracer.cpp` oder `scene.js` erzeugt `python3 motion/author.py` die drei lokalen `studio.js`-Dateien neu. Nur dieser optionale Schritt benötigt das Python-Paket `ziglang==0.14.1`. Das WebAssembly-Modul wird ausschließlich bei der Filmproduktion ausgeführt.
+
+Das Renderskript validiert die Projekte und rendert mit HyperFrames 0.8.34 transparente PNG-Sequenzen mit 30 Bildern pro Sekunde. FFmpeg codiert daraus VP9-WebM mit Alphakanal. Für Entwurf, Rundbogen und Schichten lädt die Seite bis 700 Pixel eine kleinere Fassung. Die Signatur und die vier Werkstattfilme haben jeweils eine gemeinsame Fassung für alle Bildschirmbreiten. Pillow erzeugt das transparente Standbild und eine animierte WebP-Fassung mit 15 Bildern pro Sekunde für Browser, die transparentes Video oder automatische Wiedergabe einschränken. Benötigt werden Node, der HyperFrames-Chromiumbrowser, FFmpeg mit libvpx-vp9 und eine Python-Umgebung mit Pillow.
 
 ```sh
 npx --yes hyperframes@0.8.34 preview motion/entwurf
@@ -61,7 +68,7 @@ npx --yes hyperframes@0.8.34 preview motion/entwurf
 npm run build
 ```
 
-`HYPERFRAMES_BIN` kann auf eine bereits vorhandene CLI zeigen. Mit `./scripts/render-motion.sh raumbogen` lässt sich nur der Rundbogen neu rendern. Die fertigen Medien sind enthalten. Die Arbeitsweise folgt der [offiziellen HyperFrames-Dokumentation](https://hyperframes.heygen.com/).
+`HYPERFRAMES_BIN` kann auf eine bereits vorhandene CLI zeigen. Mit `./scripts/render-motion.sh raumbogen` lässt sich nur der Rundbogen neu rendern. `./scripts/render-motion.sh werkstatt` erzeugt die vier Werkstattfilme einschließlich Standbildern und WebP-Schleifen. Die fertigen Medien sind enthalten. Die Arbeitsweise folgt der [offiziellen HyperFrames-Dokumentation](https://hyperframes.heygen.com/).
 
 ## Anfragen
 

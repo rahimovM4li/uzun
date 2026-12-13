@@ -26,6 +26,10 @@ export const navigation = [
 ];
 export type PhotoKey = keyof typeof images;
 export const alt: Record<PhotoKey, string> = {
+  "leistung-wohnraum": "KI-Visualisierung eines hellen Wohnraums mit Boden in Holzoptik und gestreifter Akzentwand",
+  "leistung-kueche": "KI-Visualisierung einer Küche mit weißen Fronten, Holztür und durchgehendem Boden",
+  "leistung-fenster": "KI-Visualisierung einer freigelegten Wand mit Spuren von Fliesenkleber am offenen Fenster",
+  "leistung-wand": "KI-Visualisierung einer graublauen Wand mit zwei schmalen Farbstreifen im Streiflicht",
   modellstudie: "Architekturmodell eines hellen zweigeschossigen Hauses mit Holzlamellen auf einem Bronzesockel",
   fassade:
     "Architekturstudie einer auskragenden Sichtbetonfassade mit zurückgesetzten Fenstern im Abendlicht",
@@ -77,32 +81,32 @@ export const services: {
     name: "Innenausbau",
     description:
       "Vom Raumzuschnitt bis zur Oberfläche gestalten wir Innenräume, die zu Ihrem Alltag und Ihrer Nutzung passen.",
-    image: "wohnraum",
-    caption: "Innenraum · Wand und Boden",
+    image: "leistung-wohnraum",
+    caption: "KI-Visualisierung · Wand und Boden",
     motif: "M4 28V5h24v23H4ZM4 5l8 7h10l6-7M12 12v10l-8 6m8-6h10l6 6m-6-16v10",
   },
   {
     name: "Renovierung",
     description:
       "Neue Oberflächen geben bestehenden Räumen einen anderen Charakter. Wir modernisieren Ihre Wohn- und Gewerbeflächen nach Ihren Wünschen.",
-    image: "kueche",
-    caption: "Wohnung · Blick in die Küche",
+    image: "leistung-kueche",
+    caption: "KI-Visualisierung · Küche im Bestand",
     motif: "M3 10h22l-5-5m9 17H7l5 5M8 15h15",
   },
   {
     name: "Sanierung",
     description:
       "Wir betrachten die vorhandene Bausubstanz und besprechen mit Ihnen, welche Arbeiten Ihre Räume für die weitere Nutzung brauchen.",
-    image: "fenster",
-    caption: "Baustelle · freigelegte Substanz",
+    image: "leistung-fenster",
+    caption: "KI-Visualisierung · Freigelegter Untergrund",
     motif: "m3 13 13-8 13 8-13 8Zm0 5 13 8 13-8M3 23l13 8 13-8",
   },
   {
     name: "Malerarbeiten",
     description:
       "Saubere Oberflächen und aufeinander abgestimmte Farben geben Ihren Innenräumen ein stimmiges Gesamtbild.",
-    image: "wand",
-    caption: "Innenraum · Wandfläche im Tageslicht",
+    image: "leistung-wand",
+    caption: "KI-Visualisierung · Farbkante im Streiflicht",
     motif: "M4 5h18v7H4zM22 8h5v9H15v5m-2 0h4v8h-4z",
   },
 ];
@@ -113,22 +117,30 @@ export const projects: { key: PhotoKey; title: string; category: string }[] = [
 ];
 export const process = [
   [
+    "anfrage",
+    "Ein Stift zeichnet den Grundriss",
     "Anfrage",
     "Sie erzählen uns von Ihrem Vorhaben, Ihren Wünschen und den wichtigsten Rahmenbedingungen.",
   ],
   [
+    "abstimmung",
+    "Vier Materialmuster heben sich aus dem Musterkasten",
     "Abstimmung",
     "Gemeinsam besprechen wir die Anforderungen und legen die nächsten Schritte fest.",
   ],
   [
+    "umsetzung",
+    "Ein Raummodell entsteht Stein für Stein",
     "Umsetzung",
     "Wir führen die vereinbarten Arbeiten nach der gemeinsam abgestimmten Planung aus.",
   ],
   [
+    "fertigstellung",
+    "Küchenausbau und Beleuchtung im fertigen Modell",
     "Fertigstellung",
     "Wir schauen uns das Ergebnis gemeinsam an und klären die noch offenen Punkte.",
   ],
-];
+] as const;
 export const faq = [
   [
     "Welche Leistungen bietet UZUN Bau & Ausbau an?",

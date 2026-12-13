@@ -34,7 +34,25 @@ Für die neue Gestaltung wurden vollständige Seitenansichten, Einzelabschnitte 
 
 Auf Mobilgerät und Desktop wurden der Übergang vom Modell zur Zeichnung, die Rückkehr zum Ausgangsbild und die Öffnung des Materialfächers geprüft. In der Projektmappe wurden das Überlagern und Abdunkeln des ersten Fotos, der Direktsprung zum dritten Motiv und das anschließende Öffnen der Bildansicht getestet. Bei reduzierter Bewegung bleiben Bildausschnitte und Modell statisch. [Modell im Übergang](qa/modellzeichnung-1440.jpg) · [Projektmappe beim Scrollen](qa/projektstapel-1440.jpg) · [Galerie](qa/galerie-1440.jpg) · [Formularfehler](qa/formular-fehler-390.jpg)
 
-Der neue Rundbogenfilm spielt ausschließlich in „Aus Ideen wird Wirklichkeit“. Die Rohbauansicht verwendet die eigene axonometrische Modellmontage. HyperFrames meldete für alle vier Kompositionen jeweils null Lintfehler und null Warnungen. Der Rundbogenfilm umfasst 288 Bilder bei 24 Bildern pro Sekunde. Die Fahrt überquert die Türschwelle und die Spitzen beider geöffneten Flügel. Beim Übergang aus dem Innenraum erscheint die Bogenzeichnung. Erstes und letztes Produktionsbild stimmen in allen Farbkanälen und im Alphakanal pixelgenau überein. Geprüft wurden getrennte Videodateien, automatische Wiedergabe, Schleifensprung, Alpha, Pause und Ersatzdarstellung. [Rundbogenfilm](qa/filmstudie-raumbogen.jpg) · [Rohbaumontage](qa/filmstudie-entwurf.jpg) · [Schichtenstudie](qa/filmstudie-schichten.jpg) · [Zeichenstudie](qa/filmstudie-signatur.jpg)
+### Filmprüfung vom 13. Dezember 2026
+
+Die vier HyperFrames-Kompositionen für Entwurf, Rundbogen, Schichten und Signatur bestehen den Laufzeitcheck und das Linting. Die Layoutprüfung meldet beim Rundbogen drei Warnungen zu den Grenzen des Bildausschnitts. Die Bühne ist größer als das abgerundete Sichtfenster. Beide Türflügel verlassen bei der Durchfahrt den Bildausschnitt. Die gerenderten Sequenzen wurden an diesen Stellen visuell geprüft.
+
+Die transparenten WebM-Filme laufen mit 30 Bildern pro Sekunde. Die Modellmontage hat 300 Bilder, der Rundbogen 360, die Materialstudie 270 und die Signatur 150. Die Kamera passiert beide Türflügel und nähert sich dem hinteren Durchgang. Ein zweites Portal rahmt den Innenraum, bevor die Holzflügel schließen. Die sieben WebM-Dateien wurden dekodiert und auf transparente Ecken, sichtbare Motive und den Wechsel vom letzten zum ersten Bild geprüft. Die vier WebP-Schleifen haben dieselbe Dauer wie die Videos.
+
+Im lokalen Produktionsbuild wurden Chromium bei 320, 390 und 1440 Pixeln sowie WebKit bei 390 Pixeln geprüft. Die Schaltflächen bleiben erreichbar. Autoplay, Wiedereinstieg am Schleifenanfang, Pause und Stopp außerhalb des Sichtfelds funktionieren. Bei reduzierter Bewegung bleiben die Standbilder sichtbar, bis die Wiedergabe ausdrücklich gestartet wird. Bei blockiertem Autoplay zeigte Chromium die animierten WebP-Fassungen. Die vier WebM-Dateien summieren sich auf dem Handy auf 5,77 MB und auf dem Desktop auf 13,03 MB. Beim ersten Seitenaufruf wurde kein Film geladen.
+
+[Rundbogenfilm](qa/filmstudie-raumbogen.jpg) · [Rohbaumontage](qa/filmstudie-entwurf.jpg) · [Schichtenstudie](qa/filmstudie-schichten.jpg) · [Zeichenstudie](qa/filmstudie-signatur.jpg)
+
+### Zusammenarbeit, Leistungsbilder und Karte vom 13. Dezember 2026
+
+Das zusätzliche HyperFrames-Projekt `werkstatt` besteht Linting, Laufzeitprüfung und die Layoutprüfung an acht Zeitpunkten. Die vier Filme haben je 192 Bilder bei 30 Bildern pro Sekunde und zusammen 4,90 MB als WebM. Die dekodierten Sequenzen haben transparente Ecken und durchgängige Bewegung. Der Helligkeitsunterschied am Übergang zum ersten Bild liegt bei allen vier Sequenzen innerhalb der Schwankungen der übrigen Bildwechsel.
+
+Im lokalen Produktionsbuild wurden Autoplay, Transparenz, Schleife, manuelle Pause und das Anhalten außerhalb des Sichtfelds in Chromium bei 648 und 1440 Pixeln sowie WebKit bei 390 Pixeln geprüft. Chromium zeigte bei reduzierter Bewegung zunächst die Standbilder und bei blockiertem Autoplay die animierten WebP-Dateien. Die vier neuen Leistungsbilder wurden in beiden Browsern geladen. Die Galerie verwendet weiterhin die ursprünglichen Fotomotive.
+
+Die Positionen von Rheinturm, Dom und Beschriftungen wurden auf Bildschirmen mit 320, 390, 648 und 1440 CSS-Pixeln kontrolliert. Beim Scrollen ändern sich Neigung und Lichteinfall. Die Pause hält die Kartenbewegung und die Lichtimpulse an. Der Link zu den Kartendaten öffnet den passenden Abschnitt im Impressum.
+
+[Werkstattfilme](qa/werkstatt.jpg) · [Zusammenarbeit](qa/zusammenarbeit-648.jpg) · [Leistung Renovierung](qa/renovierung-390.jpg) · [NRW-Karte](qa/einsatzgebiet-648.jpg)
 
 ## Betriebsgrenzen
 
