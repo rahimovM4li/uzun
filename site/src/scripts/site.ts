@@ -46,7 +46,7 @@ function initialize() {
   const stageNo = document.getElementById("stage-number");
   const updateNavigation = setupNavigation(signal);
   let frame = 0,
-    active = 0;
+    active = pics.findIndex(pic => pic.classList.contains("active"));
   function paint() {
     frame = 0;
     const y = scrollY,
@@ -107,22 +107,6 @@ function initialize() {
       reveal.observe(el);
     });
   closed.push(reveal);
-  const map = document.querySelector<HTMLElement>(".map-plate");
-  if (map) {
-    const motion = map.querySelector<HTMLButtonElement>(".map-motion")!;
-    const visibility = new IntersectionObserver(([entry]) => {
-      map.classList.toggle("in-view", entry.isIntersecting);
-    }, { rootMargin: "0px 0px -80px", threshold: 0 });
-    map.classList.add("motion-ready");
-    visibility.observe(map);
-    closed.push(visibility);
-    motion.hidden = false;
-    motion.addEventListener("click", () => {
-      const paused = map.classList.toggle("paused");
-      motion.setAttribute("aria-label", paused ? "Kartenanimation fortsetzen" : "Kartenanimation pausieren");
-      if (!paused) schedule();
-    }, opts);
-  }
   window.addEventListener(
     "pagehide",
     () => {

@@ -1,4 +1,4 @@
-// Orthographic architectural renderer. Compiled into the two HyperFrames
+// Orthographic architectural renderer. Compiled into the HyperFrames
 // compositions for offline renders only. Coordinates are in metres, Y up.
 using uint = unsigned;
 struct V {
@@ -17,7 +17,8 @@ float sq(float f) { return f*f; }
 V mix(V a,V b,float f){ return a+(b-a)*f; }
 constexpr V white{1,1,1};
 constexpr int capacity=512;
-enum Material { travertine, basalt, oak, bronze, glass, light, water, plaster, concrete, marble, darkwood, oakEnd };
+enum Material { travertine, basalt, oak, bronze, glass, light, water, plaster, concrete, marble, darkwood, oakEnd,
+                skim, sage, steel, linen };
 struct Box { V lo,hi; int material; float seed; };
 struct Node { V lo,hi; int left,right; };
 struct Ray {
@@ -32,13 +33,22 @@ uint pixels[1600*800];
 float noiseTable[512*512];
 V sun,view;
 float glow,time;
+V corner, span;
+int interior;
 
 extern "C" float *texture(){ return noiseTable; }
 extern "C" void reset(float sunX,float sunY,float sunZ,float emission,float seconds){
   count = nodes = 0;
+  interior=0;
   sun=V{sunX,sunY,sunZ}.norm();
   glow=emission;
   time=seconds;
+}
+// One continuous coating across adjoining wall panels and window openings.
+extern "C" void finishes(float x,float y,float z,float w,float h,float d,int room){
+  corner={x,y,z};
+  span={w,h,d};
+  interior=room;
 }
 extern "C" void add(float x,float y,float z,float w,float h,float d,int mat,float seed){
   if (count>=capacity) __builtin_trap();
@@ -105,6 +115,33 @@ float band(float x,float center,float width){
   return t*t*(3-2*t);
 }
 V albedo(int mat,V p,V n,float seed){
+  if(mat==skim || mat==sage){
+    float u=n.x!=0?p.z:p.x,v=p.y;
+    float s=n.x!=0?(u-corner.z)/span.z:(u-corner.x)/span.x;
+    float fine=noise(u*100,v*100),grain=noise(u*34,v*43);
+    float dt=.03f*grain+.018f*fine;
+    float y=(1-(v-corner.y)/span.y)*3+dt;
+    int row=y<1?0:y<2?1:2;
+    float stroke=row+saturate((row==1?1-s:s)+.006f*grain+.003f*fine);
+    float covered=saturate((seed-stroke)*175+.5f);
+    float paint=saturate((seed-stroke-3)*145+.5f);
+    V finish=V{238,227,207};
+    if(mat==sage) finish=mix(finish,V{106,142,131},paint);
+    finish=finish*(1+fine*.03f+grain*.016f+.06f*band(seed,stroke,.07f));
+    if(covered>=1)return finish;
+    // Exposed brick, recessed mortar beds, fragments of old mineral plaster.
+    float yy=v*3.65f+.035f*grain;
+    int course=__builtin_floorf(yy);
+    float xx=u*1.58f+.5f*(course&1)+.022f*grain;
+    float brick=noise(__builtin_floorf(xx),course);
+    float mortar=saturate(9*(.087f-absf(yy-__builtin_floorf(yy+.5f))))+
+                 saturate(16*(.045f-absf(xx-__builtin_floorf(xx+.5f))));
+    float patch=noise(u*1.2f,v*1.2f)+.23f*noise(u*6,v*6)+.16f*grain;
+    V clay=mix(V{143,82,57},V{170,117,82},.5f+.5f*brick);
+    V rough=mix(clay,V{210,188,153},saturate(mortar));
+    rough=mix(rough,V{163,154,136},saturate((patch+.01f)*7));
+    return mix(rough*(1+grain*.19f+fine*.15f+.15f*brick),finish,covered);
+  }
   float u=(n.x!=0?p.z:p.x)+seed*31;
   float v=(n.y!=0?p.z:p.y)+seed*17;
   float fleck=noise(u*145,v*145), grain=noise(u*48,v*48);
@@ -133,6 +170,8 @@ V albedo(int mat,V p,V n,float seed){
     return (mat==concrete?V{156,144,129}:V{68,62,54})*f;
   }
   if(mat==bronze) return V{195,138,84}*(1+.05f*fleck);
+  if(mat==steel) return V{182,183,181}*(1+.07f*grain);
+  if(mat==linen) return V{114,135,118}*(1+.115f*fleck+.16f*grain);
   return V{215,201,181}*(1+.035f*fleck+.022f*grain);
 }
 V studio(V p,V d){
@@ -210,15 +249,25 @@ V shade(Hit h,V o,V d,int bounce){
   }
   float ambient=.49f+.14f*n.y-.046f*n.x;
   V result=base*(ambient*(1-.185f*occlusion));
+  if(interior) {
+    result=result+base*(.098f*(1-.13f*occlusion));
+    // Warm bounce confined to the actual shelving and pendant positions.
+    float wash=interior==1 ? band(p.x,-4.49f,1.3f)*band(p.z,-.81f,2.4f)
+      : band(p.x,-3.79f,1.52f)*band(p.y,1.97f,1.05f)
+      + (band(p.x,-.95f,1.13f)+band(p.x,.5f,1.13f)+band(p.x,1.95f,1.13f))
+        *band(p.z,.62f,1.44f)*band(p.y,1.53f,1.53f);
+    result=result+V{94,57,23}*(wash*glow);
+  }
   if(lit) result=result+base*V{1.07f,.91f,.72f}*(diffuse*.73f);
   if(bounce && mat!=light) {
     float lamp=band(p.x,4.4f,1.43f)+band(p.x,-2.61f,1.96f);
     result=result+V{112,63,19}*(glow*lamp*(.46f+.47f*band(p.z,-3.6f,2.1f)));
   }
-  if(mat==bronze || mat==marble || mat==oak || mat==oakEnd) {
+  if(mat==bronze || mat==marble || mat==oak || mat==oakEnd || mat==steel) {
     V reflection=studio(p,d-normal*(2*normal.dot(d)));
     float strip=band(p.x*.109f+p.z*.059f+sun.x*1.75f,-.48f,.27f);
-    if(mat==bronze) result=result*.78f+reflection*V{.43f,.28f,.17f}+V{148,116,76}*strip;
+    if(mat==steel) result=result*.86f+reflection*.59f+V{116,109,91}*strip;
+    else if(mat==bronze) result=result*.78f+reflection*V{.43f,.28f,.17f}+V{148,116,76}*strip;
     else result=result+reflection*(mat==marble?.095f:.05f)+V{55,44,31}*(strip*(n.y>0?.95f:.38f));
   }
   if(lit) {

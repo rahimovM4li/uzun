@@ -177,7 +177,6 @@ p {
 .category,
 .hero-values,
 .scroll-link,
-.frame-count,
 .figure-note,
 .stage-foot,
 .photo-credit {
@@ -333,7 +332,6 @@ p {
 .desktop-nav,
 .nav-actions,
 .hero-actions,
-.frame-controls,
 .footer-base > div {
   display: flex;
   align-items: center;
@@ -610,36 +608,6 @@ dialog::backdrop {
 .hero-values span {
   margin: 0 6px;
   color: #dfb18a;
-}
-.frame-controls {
-  justify-self: end;
-  gap: 0;
-}
-.frame-controls .square {
-  border: 0;
-  width: 40px;
-  height: 44px;
-}
-.frame-count {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: #d4cfc5;
-  font-size: 12px;
-  margin-right: 15px;
-}
-.frame-count strong {
-  font-weight: 400;
-  color: #fff;
-}
-.frame-count i {
-  width: 36px;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    var(--bronze) var(--amount),
-    #9e9c92 var(--amount)
-  );
 }
 .figure-note {
   position: absolute;

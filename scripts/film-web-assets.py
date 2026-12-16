@@ -10,12 +10,14 @@ sequence = Path(sys.argv[1])
 movie = Path(sys.argv[2])
 poster_time = float(sys.argv[3])
 paths = sorted(sequence.glob('frame_*.png'))
-# Werkstatt is one seekable timeline with four seamless 6.4-second studies.
+# Werkstatt combines three 8-second studies with a 12-second handover.
 study = len(sys.argv) > 4
 if study:
-    first = int(sys.argv[4]) * 192
-    paths = paths[first:first+192]
-    if len(paths) != 192:
+    shot = int(sys.argv[4])
+    first = shot * 240
+    count = 360 if shot == 3 else 240
+    paths = paths[first:first+count]
+    if len(paths) != count:
         raise ValueError(f'Incomplete study at {first}')
 if not paths:
     raise ValueError(f'No rendered frames in {sequence}')

@@ -37,29 +37,29 @@
 | PXL_20261121_131037160.jpg | 3064 × 4080 | Wohnungsflur in der Projektstrecke |
 | PXL_20261121_131043821.jpg | 3064 × 4080 | Innenraum mit Boden und Bett am rechten Rand. Persönliche Einrichtung, enges Motiv. |
 | PXL_20261121_131047396.jpg | 3064 × 4080 | Innenraum mit Bett, Kleidung und Fensterausblick. Wegen persönlicher Gegenstände zurückgestellt. |
-| PXL_20261121_131107959.jpg | 3064 × 4080 | Innenraum mit hellen Wandflächen als Gestaltungsbeispiel |
+| PXL_20261121_131107959.jpg | 3064 × 4080 | Interaktive Detailansicht mit Farbkante, Fensterlaibung und Sockelleiste |
 | PXL_20261121_131113240.jpg | 3064 × 4080 | Innenausbau, Projektstrecke und Innenraummotiv |
 
 ## Redaktionelle Auswahl
 
-Die hochauflösenden Hochformate zeigen fertige Innenräume bei unterschiedlichem Tageslicht. Wohnraum und Flur haben lesbare Raumachsen. Die Küchenansicht enthält private Einrichtungsgegenstände. Die Baustellenbilder sind komprimiert und eignen sich vor allem als Zustands- und Materialdetails. Das zweite Titelmotiv ist eine generierte Fassadenstudie. Das Dachbad ist an Dachfenster, Vorwand rechts und Anschlüssen wiederzuerkennen. Der Blickwinkel ändert sich zwischen den Bauständen.
+Die hochauflösenden Hochformate zeigen fertige Innenräume bei unterschiedlichem Tageslicht. Wohnraum und Flur haben lesbare Raumachsen. Die Küchenansicht enthält private Einrichtungsgegenstände. Die Baustellenbilder sind komprimiert und eignen sich vor allem als Zustands- und Materialdetails. Das Dachbad ist an Dachfenster, Vorwand rechts und Anschlüssen wiederzuerkennen. Der Blickwinkel ändert sich zwischen den Bauständen.
 
 ## Ableitungen und Freigabe
 
 Alle publizierbaren Ableitungen liegen unter site/public/bilder. Sie enthalten keine übernommenen EXIF- oder Standortdaten. Die Bearbeitung der Kundenfotos in der Projektgalerie beschränkt sich auf Ausrichtung, Skalierung, dezente Farb- und Kontrastanpassung und Ausschnitte. Das Material und der Bauzustand bleiben erhalten. Die Auswahl zeigt bei der Sichtprüfung keine erkennbaren Personen, Adressen oder Kennzeichen. Eigentums- und Nutzungsrechte sowie Innenraumansichten und Ausblicke sind vom Auftraggeber freizugeben. Die hochauflösenden Originaldateien bleiben unverändert.
 
-Die vier Leistungsbilder zu Innenausbau, Renovierung, Sanierung und Malerarbeiten wurden mit ImageGen neu visualisiert. Als Referenzen dienten die 760-Pixel-Fassungen von `wohnraum`, `kueche`, `fenster` und `wand`. Die Master liegen unter `artwork/leistungen/`. Abweichungen bei Licht, Perspektive, Einrichtung und Details sind möglich. Die Motive sind als KI-Visualisierungen gekennzeichnet. Die Projektgalerie verwendet weiterhin Kundenfotos.
+Vier Innenraummotive wurden mit ImageGen neu visualisiert. Drei davon begleiten die Leistungen Kernsanierung, Renovierung und Malerarbeiten. Die Wohnraumstudie bleibt in Reserve. Als Referenzen dienten die 760-Pixel-Fassungen von `wohnraum`, `kueche`, `fenster` und `wand`. Die Master liegen unter `artwork/leistungen/`. Abweichungen bei Licht, Perspektive, Einrichtung und Details sind möglich. Die Motive sind als KI-Visualisierungen gekennzeichnet. Die Projektgalerie verwendet weiterhin Kundenfotos.
 
-Die Bild-KI erhielt eine textliche Beschreibung eines fiktiven Sichtbetonbaus. Das Masterbild liegt unter artwork/fassadenstudie.png. Es erscheint als Architekturstudie im Einstieg, getrennt von der Kundenbildstrecke. Die 3D-Modelle der Filme sind illustrative Entwürfe.
+Das Titelmotiv zeigt einen Handwerker bei der Wandkontrolle im renovierten Altbau. Das Bild wurde mit ImageGen und dem UZUN-Schriftzug als Vorlage für den Textildruck erzeugt. Es ist als KI-Symbolbild gekennzeichnet. Die Person und der abgebildete Raum sind fiktiv. Die Vorlage liegt unter `artwork/innenraum.png`. Die 3D-Modelle der Filme sind illustrative Entwürfe.
 
-## Modell und Materialfächer
+## Materialfächer
 
-Die generierte Modellstudie (`artwork/modellstudie.png`) eröffnet die Seite. `scripts/model-drawing.py` leitet aus derselben Projektion die Linienzeichnung für den Scrollübergang ab. Für die Materialansichten wurden Ausschnitte der Kundenaufnahmen von Boden, Fliese und Wand gewählt. Die Bezeichnung Holzoptik beschreibt das Aussehen der Oberfläche.
+Für die Materialansichten wurden Ausschnitte der Kundenaufnahmen von Boden, Fliese und Wand gewählt. Die Bezeichnung Holzoptik beschreibt das Aussehen der Oberfläche.
 
 ## Weitere Bildquellen
 
 Das Ausgangsmaterial für den Landesumriss stammt aus dem frei nutzbaren Admin-1-Datensatz von Natural Earth. Die Website enthält einen vereinfachten lokalen SVG-Pfad und zwei Stadtmarken. [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)
 
-Das Relief basiert auf [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) im Terrarium-Format, Stand 13. Dezember 2026. `scripts/terrain.mjs` projiziert die Höhen auf den NRW-Ausschnitt, berechnet Schummerung und Höhenlinien und speichert das Ergebnis lokal als WebP. Europe terrain data produced using Copernicus data and information funded by the European Union – EU-DEM layers. [Datenquellen und Lizenzen](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)
+Das Relief basiert auf [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) im Terrarium-Format, Stand 16. Dezember 2026. `scripts/terrain.mjs` projiziert die Höhen auf den NRW-Ausschnitt, schattiert und färbt das Relief ein und speichert das Ergebnis lokal als WebP. Europe terrain data produced using Copernicus data and information funded by the European Union – EU-DEM layers. [Datenquellen und Lizenzen](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)
 
-Die sieben SVG-Dateien in `site/public/marke/` bilden den vorgeschlagenen Zeichensatz. Die acht Filmposter sind Einzelbilder der jeweiligen HyperFrames-Komposition. Für die Rohbau-, Material- und Werkstattstudien berechnet der lokale Renderer die Geometrie, Materialien und Beleuchtung aus den Szenen in `motion/`. Für den Rundbogenfilm wurde ein eigener Innenraum mit Travertinbank und Holzvertäfelung generiert. Der Master liegt in `artwork/raumbogen.png`. Die Textur der Türflügel entsteht in `motion/raumbogen/raum.js`. Die Steinlaibung verwendet einen Ausschnitt aus dem Travertinmotiv des Footers. Schriftlizenzen liegen in `site/public/lizenzen/`.
+Die sieben SVG-Dateien in `site/public/marke/` bilden den vorgeschlagenen Zeichensatz. Die acht Filmposter sind Einzelbilder der jeweiligen HyperFrames-Komposition. Für die Studien zu Raumteilung, Spachteltechnik, Material und Zusammenarbeit berechnet der lokale Renderer die Geometrie, Materialien und Beleuchtung aus den Szenen in `motion/`. Schriftlizenzen liegen in `site/public/lizenzen/`.

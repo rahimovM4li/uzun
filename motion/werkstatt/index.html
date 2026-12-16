@@ -10,20 +10,21 @@
   </style>
 </head>
 <body>
-  <main data-composition-id="werkstatt" data-start="0" data-width="960" data-height="480" data-duration="25.6">
+  <main data-composition-id="werkstatt" data-start="0" data-width="960" data-height="480" data-duration="36">
     <canvas width="960" height="480" aria-hidden="true"></canvas>
   </main>
   <script src="studio.js"></script>
   <script src="studies.js"></script>
   <script>
-    // The four independent shots each run for 192 frames at 30 fps.
+    // Three eight-second studies and a twelve-second handover.
     const studio = window.createStudio();
     const shots = window.createStudies(studio);
     window.__timelines = window.__timelines || {};
-    window.__timelines.werkstatt = studio.timeline(25.6, (t) => {
-      const shot = Math.min(3, Math.floor(t / 6.4 + 0.00001));
-      const seconds = Math.max(0, t - shot * 6.4);
-      shots[shot](seconds, Math.PI * 2 * seconds / 6.4);
+    window.__timelines.werkstatt = studio.timeline(36, (t) => {
+      const shot = Math.min(3, Math.floor(t / 8 + 0.00001));
+      const seconds = Math.max(0, t - shot * 8);
+      const duration = shot === 3 ? 12 : 8;
+      shots[shot](shot === 3 ? seconds : seconds * .8, Math.PI * 2 * seconds / duration);
     });
   </script>
 </body>

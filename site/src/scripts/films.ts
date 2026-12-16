@@ -31,7 +31,7 @@ export function setupFilms(signal: AbortSignal) {
     function verifyAlpha() {
       if (useImage || verified || !video.videoWidth) return;
       // Some decoders accept VP9 yet paint its transparent pixels black.
-      // Every frame has a clear top-left corner, including the photographic finale.
+      // Every frame has a clear top-left corner, including the final frame.
       const probe = document.createElement("canvas");
       probe.width = probe.height = 1;
       const ctx = probe.getContext("2d");

@@ -1,4 +1,4 @@
-/** Keep the reading position semantic while the gable previews pointer and keyboard destinations. */
+/** Keep the reading position semantic while the frame follows pointer and keyboard focus. */
 export function setupNavigation(signal: AbortSignal) {
   const options = { signal };
   const nav = document.querySelector<HTMLElement>(".desktop-nav")!;
@@ -11,7 +11,7 @@ export function setupNavigation(signal: AbortSignal) {
   const stops = links.map((link) =>
     document.getElementById(link.hash.slice(1)),
   );
-  const eave = nav.querySelector<SVGPathElement>(".house-eave")!;
+  const edge = nav.querySelector<SVGPathElement>(".marker-edge")!;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let current = -1;
   let pointer = -1;
@@ -19,16 +19,16 @@ export function setupNavigation(signal: AbortSignal) {
   let drawn = -1;
   let trace: Animation | undefined;
 
-  function placeHouse() {
+  function placeFrame() {
     const next = keyboard >= 0 ? keyboard : pointer >= 0 ? pointer : current;
     nav.dataset.visible = String(next >= 0);
     if (next === drawn) return;
     drawn = next;
     trace?.cancel();
     if (next < 0) return;
-    nav.style.setProperty("--house-index", String(next));
-    if (!reduced.matches && nav.getClientRects().length) {
-      trace = eave.animate(
+    nav.style.setProperty("--marker-index", String(next));
+    if (!reduced.matches && keyboard < 0 && nav.getClientRects().length) {
+      trace = edge.animate(
         [
           { strokeDasharray: "1", strokeDashoffset: ".92" },
           { strokeDasharray: "1", strokeDashoffset: "0" },
@@ -45,7 +45,7 @@ export function setupNavigation(signal: AbortSignal) {
         if (event.pointerType === "touch") return;
         pointer = index;
         keyboard = -1;
-        placeHouse();
+        placeFrame();
       },
       options,
     );
@@ -53,7 +53,7 @@ export function setupNavigation(signal: AbortSignal) {
       "focus",
       () => {
         keyboard = link.matches(":focus-visible") ? index : -1;
-        placeHouse();
+        placeFrame();
       },
       options,
     );
@@ -62,7 +62,7 @@ export function setupNavigation(signal: AbortSignal) {
     "pointerleave",
     () => {
       pointer = -1;
-      placeHouse();
+      placeFrame();
     },
     options,
   );
@@ -75,7 +75,7 @@ export function setupNavigation(signal: AbortSignal) {
       )
         return;
       keyboard = -1;
-      placeHouse();
+      placeFrame();
     },
     options,
   );
@@ -96,6 +96,6 @@ export function setupNavigation(signal: AbortSignal) {
         link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     }
-    placeHouse();
+    placeFrame();
   };
 }

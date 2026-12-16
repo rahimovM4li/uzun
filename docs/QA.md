@@ -1,5 +1,21 @@
 # Qualitätsprüfung
 
+## Innenausbau im Bestand vom 16. Dezember 2026
+
+Der lokale Produktionsbuild wurde in Chromium bei 1440 und 572 Pixeln sowie in mobilem WebKit bei 390 Pixeln geprüft. Die Layoutprüfung mit 31 Breiten von 320 bis 1920 Pixeln ergab in beiden Engines keinen horizontalen Überlauf.
+
+- Die neue Titelaufnahme wurde bei Breiten von 320 bis 2560 Pixeln auf den Bildausschnitt geprüft. In Chromium und WebKit wurden das Verschieben beider Bildebenen und die Rückkehr zur Ausgangsposition getestet. Für beide Ebenen genügte ein Download. Bei reduzierter Bewegung blieb das Bild unverändert.
+- Einzelnes Titelmotiv ohne Bildwechsel, Direktlink zum Bad, Tastaturbedienung des Vergleichs, Mobilmenü, Vorauswahl aller fünf Leistungen und Pflichtfeldfehler im Anfrageformular geprüft.
+- Das Raumfoto öffnet drei Detailausschnitte. Bildmarken, Tastaturwahl und Rückkehr zur Gesamtansicht wurden geprüft. Die NRW-Karte mit den beiden Stadtmarken blendet beim erneuten Scrollen wieder ein. Mit reduzierter Bewegung bleibt die Karte statisch.
+- HyperFrames meldete für Raumteilung, Spachtelarbeiten und die vier Szenen der Zusammenarbeit keine Fehler oder Warnungen. Die Raumteilung umfasst 450 Bilder und die Übergabe 360 Bilder bei jeweils 30 Bildern pro Sekunde. Die transparenten Ränder und der Übergang vom letzten zum ersten Bild wurden auch bei den beiden kleineren Filmfassungen geprüft.
+- Automatischer Start im sichtbaren Bereich, Pause, Schleife und Anhalten außerhalb des Bildschirms geprüft. In Chromium blieben bei reduzierter Bewegung die Standbilder bis zur Betätigung der Starttaste sichtbar. Bei blockiertem Autoplay liefen animierte WebP-Dateien.
+
+[Einstieg Desktop](qa/innenausbau-1440.jpg) · [Einstieg 572 px](qa/innenausbau-572.jpg) · [Einstieg 390 px](qa/innenausbau-390.jpg) · [NRW-Karte](qa/gelaende-572.jpg) · [Innenausbau](qa/raumteilung-572.jpg) · [Raumdetails](qa/details-572.jpg) · [Küche](qa/uebergabe-572.jpg) · [Spachtelarbeiten](qa/spachteln-390.jpg) · [Badvergleich](qa/dachbad-1440.jpg)
+
+## Frühere Prüfungen vom 12. und 13. Dezember 2026
+
+Die folgenden Messungen und Bildschirmaufnahmen dokumentieren die früheren Versionen vor der Umstellung auf Innenausbau.
+
 Geprüft wurde der lokal ausgelieferte Produktionsbuild am 12. Dezember 2026. Eine Neuinstallation aus dem Lockfile, der statische Build sowie Entwicklungs- und Vorschauserver wurden erfolgreich ausgeführt.
 
 ## Browser und Bedienung

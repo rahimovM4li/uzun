@@ -1,7 +1,7 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { seo, company } from "../data/site";
+import { seo, company, services } from "../data/site";
 import "../styles/base.css";
 import "../styles/sections.css";
 import "../styles/responsive.css";
@@ -18,8 +18,10 @@ const canonical = seo.origin
   : "";
 const business = {
   "@context": "https://schema.org",
-  "@type": "GeneralContractor",
+  "@type": "HomeAndConstructionBusiness",
   name: company.name,
+  description: seo.description,
+  knowsAbout: services.map((s) => s.name),
   telephone: company.tel,
   email: company.email,
   foundingDate: company.founded,
@@ -56,11 +58,11 @@ const business = {
     <meta property="og:description" content={description} />
     <meta
       property="og:image"
-      content={(seo.origin || "") + "/bilder/vorschau.jpg"}
+      content={(seo.origin || "") + "/bilder/innenraum-vorschau.jpg"}
     />
     <meta
       property="og:image:alt"
-      content="UZUN Bau & Ausbau – Modellstudie eines Wohnhauses"
+      content="UZUN Bau & Ausbau – Innenausbau im Altbau (KI-Symbolbild)"
     />
     {canonical && <meta property="og:url" content={canonical} />}
     <meta name="twitter:card" content="summary_large_image" />
@@ -69,13 +71,12 @@ const business = {
     )}
     <noscript>
       <style>
-        .frame-controls,
         .menu-toggle,
         .compare-view input,
         .compare-hint {
           display: none !important;
         }
-        .moving-house { display:none; }
+        .nav-marker { display:none; }
         .mast-inner {
           display: flex;
           justify-content: space-between;

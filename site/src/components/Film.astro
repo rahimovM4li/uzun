@@ -2,15 +2,15 @@
 import Icon from "./Icon.astro";
 import type { process } from "../data/site";
 interface Props {
-  id: "raumbogen" | "entwurf" | "schichten" | "signatur" | (typeof process)[number][0];
+  id: "raumteilung" | "spachteln" | "schichten" | "signatur" | (typeof process)[number][0];
   title: string;
   description?: string;
   compact?: boolean;
 }
 const { id, title, description, compact = false } = Astro.props;
 const base = "/film/" + id;
-const hasMobile = id === "entwurf" || id === "raumbogen" || id === "schichten";
-const outputWidth = id === "raumbogen" ? 1440 : hasMobile || id === "signatur" ? 1280 : 960;
+const hasMobile = id === "raumteilung" || id === "spachteln" || id === "schichten";
+const outputWidth = hasMobile || id === "signatur" ? 1280 : 960;
 ---
 
 <figure

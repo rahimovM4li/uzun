@@ -51,10 +51,10 @@ for (let i=0;i<data.length;i++) {
   const sun=(.88*dx+.66*dy+.41)/Math.sqrt(1+dx*dx+dy*dy);
   const high=Math.min(1,Math.max(0,h/765));
   const shade=(sun-.41)*.71;
-  const line=Math.abs(h/90-Math.round(h/90))<.035 && h>87 ? 10 : 0;
-  const values=[59+110*high+shade*121+line,103+62*high+shade*110+line,89+33*high+shade*82+line*.7];
+  // Warm, desaturated shaded relief. Keep the two city names dominant.
+  const values=[198+27*high+shade*59,204+21*high+shade*55,187+20*high+shade*53];
   for(let j=0;j<3;j++)rgb[3*i+j]=Math.min(255,Math.max(0,values[j]));
 }
 await sharp(rgb,{raw:{width:size,height:size,channels:3}})
-  .webp({quality:90,effort:6})
-  .toFile(fileURLToPath(new URL('../site/public/bilder/nrw-relief.webp',import.meta.url)));
+  .webp({quality:86,effort:6})
+  .toFile(fileURLToPath(new URL('../site/public/bilder/nrw-gelaende.webp',import.meta.url)));

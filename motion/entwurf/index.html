@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <title>UZUN · entwurf</title>
+  <title>UZUN · Innenausbau</title>
   <script src="gsap.min.js"></script>
   <style>
     body { margin: 0; background: transparent }
@@ -10,152 +10,15 @@
   </style>
 </head>
 <body>
-  <main data-composition-id="entwurf" data-start="0" data-width="1280" data-height="640" data-duration="10">
+  <main data-composition-id="entwurf" data-start="0" data-width="1280" data-height="640" data-duration="15">
     <canvas width="1280" height="640" aria-hidden="true"></canvas>
   </main>
   <script src="studio.js"></script>
+  <script src="raum.js"></script>
   <script>
-    const { renderer, add, stone, basalt, oak, brass, glass, led, pool, plaster, concrete, marble, walnut, plank, ctx, sin, cos, PI, ease, frame, xy, develop, halo, line, timeline } = window.createStudio();
-    // Courtyard villa, from a brass scale drawing to the illuminated model.
-    function villa(t) {
-      const arc=sin((t/10-.33)*2*PI);
-      const built=ease(t,0,5.55)*(1-ease(t,7.8,10));
-      const lit=ease(t,3.8,6.65)*(1-ease(t,7.72,9.64));
-      const sweep=sin(t*PI/5-.92);
-      frame(500,343+14*built,37+4.5*built,27+15*arc,18-6.5*built+2*arc);
-      renderer.reset(-.85+.53*sweep,.91,.58+.28*sweep,lit,3*arc);
-      // A stepped plinth with a reflecting pool cut through the stone.
-      add(-8.45,-.69,-5.18,16.9,.13,10.36,brass);
-      add(-8.36,-.56,-5.1,16.72,.46,10.2,basalt);
-      add(-8.15,-.1,-4.95,16.3,.28,6.88,stone);
-      add(-8.15,-.1,1.93,8.48,.28,2.4,stone);
-      add(6.6,-.1,1.93,1.55,.28,2.4,stone,2);
-      add(-8.15,-.1,4.33,16.3,.28,.32,stone);
-      add(.33,-.085,1.93,6.27,.209,2.4,pool);
-      for(let j=0;j<4;j++)add(-5.66,-.48,4.65+j*.288,4.8,.66-j*.15,.282,stone,j);
-      for(let j=0;j<7;j++)add(-7.65+j*.81,.18,2.31,.78,.035,1.72,marble,j);
-      // A section cut travels through the real solids, exposing the drawing.
-      const slice=ease(t,7.36,9.96);
-      const cut=6.86-13.77*slice;
-      const enter=(start,dur=1.44)=>ease(t,start,start+dur);
-      function fit(x,y,z,w,h,d,m,seed=0,limit=cut){
-        const span=Math.min(cut,limit,x+w)-x;
-        if(span>.001) add(x,y,z,span,h,d,m,seed);
-      }
-      function panel(x,y,z,w,h,d,m,progress,seed=0) {
-        if(progress>.001) fit(x,y,z,w,h*progress,d,m,seed);
-      }
-      function floor(y,h,progress,x,w,front) {
-        if(progress<=.001) return;
-        const top=y+.46*(1-progress), edge=x+w*progress;
-        fit(x,top,-4.3,w,h*progress,front+4.3,stone,2,edge);
-        fit(x+.04,top-.045*progress,front-.32,w-.08,.045*progress,.25,brass,0,edge);
-        fit(x+.09,top-.024*progress,front-.42,w-.18,.024*progress,.1,led,0,edge);
-      }
-      // Two recessed galleries. Each glass sheet has a room behind it.
-      for(let level=0;level<2;level++){
-        const start=.23+level*2.03, y=level?3.29:.18, h=level?2.45:2.68;
-        const wall=enter(start), curtain=enter(start+.61);
-        const x=level?-6.65:-5.86, end=level?5.53:6.14, z=level?.83:.41;
-        panel(x,y,-4.12,end-x,h,.23,plaster,wall);
-        panel(x,y,-3.89,.34,h,z+4.28,stone,wall);
-        panel(-.82,y,-3.89,.19,h,z+2.55,walnut,wall);
-        panel(2.2,y,-3.88,2.75,h,.095,walnut,wall,3);
-        for(let i=0;i<5;i++){
-          panel(x+1.24+i*2.48,y,-3.78,.06,h,.036,brass,wall);
-        }
-        const inside=enter(start+.81,.98);
-        if(inside>.001) {
-          function detail(dx,dy,dz,w,h,d,m){
-            fit(dx,y+(dy-y)*inside,dz,w*inside,h*inside,d,m);
-          }
-          detail(-4.4,y+1.9,-3.52,3.4,.031,.13,led);
-          detail(x+.35,y+h-.23,-3.64,end-x-.46,.052,.086,led);
-          detail(x+.4,y,-3.76,end-x-.6,.095,.18,led);
-          detail(-4.64,y,-2.62,3.32,.56,.47,walnut);
-          detail(-4.71,y+.56,-2.66,3.48,.083,.65,marble);
-          detail(1.05,y,-1.62,2.45,.38,.9,stone);
-          detail(1.05,y+.38,-1.71,2.45,.42,.23,plaster);
-          detail(4.33,y,-2.88,.18,1.07,.18,brass);
-          detail(4.19,y+1.07,-3.02,.46,.36,.46,led);
-        }
-        if(curtain>.001){
-          fit(x+.32,y,z,end-x-.32,h*curtain,.018,glass);
-          fit(end,y,-3.89,.018,h*curtain,z+3.89,glass);
-        }
-        for(let i=0;i<=8;i++){
-          const f=enter(start+.51+i*.055,1.13);
-          panel(x+.32+(end-x-.32)*i/8,y,z+.018,.062,h,.091,basalt,f);
-        }
-        for(let i=0;i<4;i++) panel(end+.018,y,-3.89+i*(z+3.89)/4,.09,h,.063,basalt,curtain);
-        // Vertical oak fins cast real moving shadows on the return.
-        const fins=level?17:10;
-        for(let i=0;i<fins;i++){
-          const f=enter(start+.91+i*.044,1.11);
-          panel((level?-3.86:3.74)+i*.164,y,z+.12,.083,h,.26,oak,f,i);
-        }
-        panel(end+.08,y,-3.99,.38,h,1.42,stone,wall,level);
-      }
-      floor(2.86,.43,enter(1.6,1.29),-6.85,13.66,1.78);
-      panel(-6.85,3.29,-4.3,.45,2.45,6.08,stone,enter(2.23));
-      panel(5.8,3.29,-4.3,.46,2.45,6.08,stone,enter(2.51));
-      panel(-5.48,.18,1.14,.28,2.68,.37,walnut,enter(.45));
-      panel(6.26,.18,.57,.45,2.68,1.2,stone,enter(.52));
-      const roof=enter(3.92,1.45);
-      floor(5.74,.44,roof,-6.85,13.12,1.78);
-      if(roof>.002){
-        const edge=-6.85+13.12*roof;
-        const top=5.74+.46*(1-roof)+.44*roof;
-        function cap(x,y,z,w,h,d,m){
-          fit(x,y,z,w,h,d,m,0,edge);
-        }
-        cap(-6.62,top,-4.06,12.68,.022,5.62,concrete);
-        cap(-4.11,top,-3.21,1.11,.48*roof,1.04,stone);
-        cap(-4.16,top+.48*roof,-3.26,1.21,.062*roof,1.14,brass);
-        cap(-6.85,top,1.714,13.12,.038*roof,.066,brass);
-        cap(6.205,top,-4.3,.065,.038*roof,6.014,brass);
-        for (let j=0;j<5;j++) cap(-6.85,top+.022,1.714-j*1.48,13.12,.008*roof,.013,basalt);
-      }
-      halo(512,348,432,148,'#0d0806a6');
-      const pencil=1-ease(t,2.2,5.62)+ease(t,7.37,9.53);
-      const ink=(points,strength,weight=1,portion=1)=>{
-        line(points.map(xy),'rgba(255,208,156,'+strength+')',weight,portion);
-      };
-      // Short sight lines sit behind the plinth, not across the model.
-      for(const x of [-7,6.54]) ink([[x,0,-6.6],[x,0,6.68]],.47*pencil);
-      for(const z of [-4.3,1.78,4.69]) ink([[-9.75,0,z],[9.75,0,z]],.53*pencil);
-      develop();
-      if(pencil>.002){
-        for(const y of [.2,2.86,3.29,5.74,6.18]){
-          const opacity=pencil*(y>3?.84:.68);
-          ink([[-6.85,y,1.78],[6.27,y,1.78],[6.27,y,-4.3]],opacity,1.84);
-          ink([[6.27,y,-4.3],[-6.85,y,-4.3],[-6.85,y,1.78]],opacity*.66,1.31);
-        }
-        for(let i=0;i<9;i++){
-          const x=-6.85+i*1.64;
-          ink([[x,.18,1.78],[x,6.18,1.78]],pencil*(i%4?.37:.89),i%4?1.31:1.96);
-        }
-        for(const x of [-6.85,6.27]) ink([[x,.18,-4.3],[x,6.18,-4.3]],.69*pencil,1.35);
-        const scan=.2+6*ease(t,0,4.72)*(1-slice);
-        ink([[-6.85,scan,1.78],[6.27,scan,1.78],[6.27,scan,-4.3]],pencil,2.35);
-        const [fx,fy]=xy([6.27,scan,1.78]);
-        halo(fx,fy,47,19,'rgba(255,193,101,'+pencil*.67+')');
-      }
-      if(slice>0 && slice<1) {
-        const alpha=sin(PI*slice);
-        ink([[cut,.18,1.78],[cut,6.18,1.78],[cut,6.18,-4.3]],alpha,2.72);
-        const [x,y]=xy([cut,6.18,1.78]);
-        halo(x,y,62,37,'rgba(255,198,116,'+.85*alpha+')');
-      }
-      if(lit>0){
-        for(const x of [-3.6,1.7,4.46]){
-          const [u,v]=xy([x,2.58,.65]);
-          halo(u,v,93,61,'rgba(255,166,77,'+lit*.31+')');
-        }
-      }
-    }
-    window.__timelines=window.__timelines||{};
-    window.__timelines.entwurf=timeline(10,villa);
+    const studio = window.createStudio();
+    window.__timelines = window.__timelines || {};
+    window.__timelines.entwurf = studio.timeline(15, window.scene(studio));
   </script>
 </body>
 </html>

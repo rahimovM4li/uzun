@@ -1,38 +1,30 @@
 ---
-import Photo from "./Photo.astro";
 import Icon from "./Icon.astro";
-import { heroSlides, photo } from "../data/site";
-const data = heroSlides.map((x) => ({ ...x, ...photo(x.key) }));
+import { photo } from "../data/site";
+const sizes = "(max-width: 859px) 108vw, max(82vw, min(120svh, 1350px))";
+const { alt: interiorAlt, ...interior } = photo("innenraum");
+const avif = interior.srcset.replaceAll(".webp", ".avif");
 ---
 
 <section
   class="hero atelier"
   id="start" tabindex="-1"
   aria-label="UZUN Bau & Ausbau"
-  data-slides={JSON.stringify(data)}
-  style={`--amount: ${100 / data.length}%`}
 >
   <div class="hero-media">
     <div class="hero-camera">
-      <picture>
-        <source
-          type="image/avif"
-          srcset="/bilder/modellstudie-480.avif 480w, /bilder/modellstudie-800.avif 800w, /bilder/modellstudie-1200.avif 1200w, /bilder/modellstudie-1536.avif 1536w"
-          sizes="(max-width: 859px) 100vw, 75vw"
-        />
-        <Photo
-          asset="modellstudie"
-          sizes="(max-width: 859px) 100vw, 75vw"
-          eager
-        />
-      </picture>
-      <div class="model-drawing" aria-hidden="true">
-        <img
-          data-drawing="/bilder/modellzeichnung.webp"
-          width="1200"
-          height="800"
-          alt=""
-        />
+      <div class="hero-shot">
+        <div class="hero-print">
+          <picture>
+            <source type="image/avif" srcset={avif} sizes={sizes} />
+            <img {...interior} alt={interiorAlt} sizes={sizes} fetchpriority="high" decoding="async" />
+          </picture>
+          {/* Reuse the same decoded photograph behind the opening. */}
+          <picture class="hero-reveal" aria-hidden="true">
+            <source type="image/avif" srcset={avif} sizes={sizes} />
+            <img {...interior} sizes={sizes} alt="" decoding="async" />
+          </picture>
+        </div>
       </div>
     </div>
   </div>
@@ -40,15 +32,14 @@ const data = heroSlides.map((x) => ({ ...x, ...photo(x.key) }));
   <div class="hero-inner">
     <div class="hero-copy">
       <div class="kicker hero-kicker">
-        <span class="rule"></span>Bau &amp; Ausbau in NRW
+        <span class="rule"></span>Köln · Düsseldorf · NRW
       </div>
       <h1>
-        <span>Wir bauen</span>
-        <em>Ihre Ideen.</em>
+        <span>Innenausbau</span>
+        <em>im Bestand.</em>
       </h1>
       <p>
-        Rohbau, Innenausbau und Sanierung für Ihr Vorhaben in Köln, Düsseldorf
-        und ganz NRW.
+        Wir teilen Räume neu auf, spachteln und streichen Wände und Decken. Vom einzelnen Zimmer bis zur Kernsanierung Ihrer Wohnung.
       </p>
       <div class="hero-actions">
         <a class="btn bronze" href="#kontakt">
@@ -59,7 +50,7 @@ const data = heroSlides.map((x) => ({ ...x, ...photo(x.key) }));
             <path class="inquiry-arrow" d="M5 16h12m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </a>
-        <a class="works-link" href="#projekte">
+        <a class="works-link" href="#vergleich">
           <svg class="portfolio-mark" width="28" height="26" viewBox="0 0 30 28" fill="none" aria-hidden="true">
             <g stroke="currentColor" stroke-linejoin="round" stroke-width="1.35">
               <path class="folio-back-sheet" d="M6 4h16v16H6z" fill="#725a44" />
@@ -67,7 +58,7 @@ const data = heroSlides.map((x) => ({ ...x, ...photo(x.key) }));
               <path d="M12 19l3-4 3 2 4-5" />
             </g>
           </svg>
-          <span>Arbeiten entdecken</span>
+          <span>Vorher &amp; Nachher</span>
         </a>
       </div>
     </div>
@@ -83,21 +74,6 @@ const data = heroSlides.map((x) => ({ ...x, ...photo(x.key) }));
       </span>
       <span>Weiter entdecken</span>
     </a>
-    <div class="model-legend">
-      <span class="frame-count">
-        <strong>01</strong>
-        <i></i>{String(data.length).padStart(2, "0")}
-      </span>
-      <span class="hero-kind">Modellvisualisierung</span>
-      <div class="frame-controls" aria-label="Bildauswahl">
-        <button class="square prev" aria-label="Vorheriges Titelbild">
-          <Icon name="prev" size={16} />
-        </button>
-        <button class="square next" aria-label="Nächstes Titelbild">
-          <Icon name="arrow" size={16} />
-        </button>
-      </div>
-    </div>
+    <span class="hero-kind">KI-Symbolbild</span>
   </div>
-  <span class="sr-only" aria-live="polite" id="hero-announcement"></span>
 </section>

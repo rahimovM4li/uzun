@@ -19,7 +19,7 @@ export function createScrollScenes(signal: AbortSignal) {
   const track = document.querySelector<HTMLElement>(".folio-plates");
   const mast = document.querySelector<HTMLElement>(".masthead");
   const hero = document.querySelector<HTMLElement>(".atelier");
-  const drawing = hero?.querySelector<HTMLImageElement>("[data-drawing]");
+  const heroMedia = hero?.querySelector<HTMLElement>(".hero-media");
   const folio = document.querySelector<HTMLElement>(".project-folio");
   const active = new Set<HTMLElement>();
   let lastIndex = -1;
@@ -27,15 +27,10 @@ export function createScrollScenes(signal: AbortSignal) {
 
   function update(height: number) {
     lastHeight = height;
-    if (hero && active.has(hero) && !reduced.matches) {
-      const travel = clamp((scrollY - 5) / hero.offsetHeight);
-      hero.style.setProperty("--departure", String(travel));
-      if (travel > 0.012 && drawing && !drawing.hasAttribute("src"))
-        drawing.src = drawing.dataset.drawing!;
-      hero.style.setProperty(
-        "--cut",
-        (100 * (1 - clamp(travel * 1.65))).toFixed(2) + "%",
-      );
+    if (hero && heroMedia && active.has(hero) && !reduced.matches) {
+      // On phones the photograph ends well before the copy does.
+      const travel = clamp(scrollY / Math.max(heroMedia.offsetHeight, 1));
+      hero.style.setProperty("--departure", travel.toFixed(4));
     }
     for (const figure of figures) {
       if (!active.has(figure) || reduced.matches) continue;
@@ -47,7 +42,7 @@ export function createScrollScenes(signal: AbortSignal) {
     }
     // Scroll controls the framing, independently of the film's playback clock.
     for (const scene of depthScenes) {
-      if (!active.has(scene) || reduced.matches || scene.classList.contains("paused")) continue;
+      if (!active.has(scene) || reduced.matches) continue;
       const rect = scene.getBoundingClientRect();
       const phase = clamp((height - rect.top) / (height + rect.height));
       scene.style.setProperty("--depth", phase.toFixed(4));
@@ -116,11 +111,15 @@ export function createScrollScenes(signal: AbortSignal) {
 
   const arrival = new IntersectionObserver(
     (entries) => {
-      for (const entry of entries)
+      for (const entry of entries) {
+        const repeat = entry.target.getAttribute("data-arrival") === "repeat";
         if (entry.isIntersecting) {
           entry.target.classList.add("enter-view");
-          arrival.unobserve(entry.target);
+          if (!repeat) arrival.unobserve(entry.target);
+        } else if (repeat) {
+          entry.target.classList.remove("enter-view");
         }
+      }
     },
     { rootMargin: "0px 0px -56px", threshold: 0 },
   );

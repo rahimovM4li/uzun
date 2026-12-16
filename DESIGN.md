@@ -1,8 +1,8 @@
 # UZUN Bau & Ausbau
 
-## Vom Entwurf zum Raum
+## Innenausbau im Bestand
 
-Im Auftakt steht ein Architekturmodell auf einem dunklen Sockel. Auf der rechten Bildhälfte läuft beim Scrollen eine Zeichnung über das Modell. Fenster, Dach und Treppe behalten dabei ihre Position. Ein Materialfächer aus den Aufnahmen des Betriebs leitet von der Entwurfsstudie zum tatsächlich ausgeführten Handwerk über.
+Der Einstieg zeigt einen Handwerker im UZUN-Shirt an einer frisch bearbeiteten Wand im Altbau. Die Hauptzeile benennt den Schwerpunkt des Betriebs. Von dort führen zwei Wege direkt zur Anfrage oder zum Vergleich der beiden Bauphasen im Dachbad. Drei Materialausschnitte aus dem Fotoarchiv des Betriebs führen zu den Leistungen.
 
 ## Farbe und Material
 
@@ -13,25 +13,25 @@ Im Auftakt steht ein Architekturmodell auf einem dunklen Sockel. Auf der rechten
 | Bronze `#C58B55` | Maßlinien, Baufortschritt und aktive Bedienelemente |
 | Naturstein `#D5CEC2` | Trennlinien und Materialflächen |
 | Weiß `#FFFFFF` | Beschriftung auf dunklen Untergründen |
-| Kupfer, Ton und dunkles Grün | Titelakzent, Hintergrund des Entwurfsfilms und Leistungsbereich |
+| Kupfer, Ton und dunkles Grün | Titelakzent, Hintergründe der Raumstudien und Leistungsbereich |
 
 ## Schrift
 
-**Bodoni Moda** eröffnet den Slogan mit „Wir bauen“. Ihre Kursive steht auch in den Bildstrecken und beim Abschluss. **Bricolage Grotesque** setzt „Ihre Ideen.“, die Leistungsnamen und die Schaltflächen. Für große Titel sind optische Größe und Buchstabenabstände eigens eingestellt. **Source Sans 3** trägt Lesetexte, Navigation und Formulare. Bildzähler und Zeichnungslegenden verwenden die lokale System-Monospace.
+**Bricolage Grotesque** setzt „Innenausbau“, die Leistungsnamen und die Schaltflächen. **Bodoni Moda** betont „im Bestand.“ und weitere kurze Zeilen in Kursivschrift. Für große Titel sind optische Größe und Buchstabenabstände eigens eingestellt. **Source Sans 3** trägt Lesetexte, Navigation und Formulare. Bildzähler und Zeichnungslegenden verwenden die lokale System-Monospace.
 
 Die drei Schriftfamilien werden als WOFF2 mit lateinischem Zeichensatz lokal ausgeliefert. Die SIL Open Font License erlaubt die kommerzielle Nutzung. Die Schriftdateien und ihre Lizenztexte gehören zur Auslieferung. [Bodoni Moda](site/public/lizenzen/Bodoni-Moda-OFL.txt) · [Bricolage Grotesque](site/public/lizenzen/Bricolage-Grotesque-OFL.txt) · [Source Sans 3](site/public/lizenzen/Source-Sans-3-OFL.txt)
 
 ## Bildfolge und Bewegung
 
-- **Auftakt.** Das Modell steht auf breiten Bildschirmen neben dem Slogan. Auf dem Handy bekommt es eine eigene Bildzeile. Die Pfeile wechseln zwischen Modell und Fassadenstudie. Jedes Bild trägt eine Herkunftsangabe.
+- **Auftakt.** Das gekennzeichnete KI-Symbolbild der Wandkontrolle bleibt als einziges Titelmotiv sichtbar. Auf kleinen Bildschirmen liegt das Motiv über der Überschrift. Das Bild bewegt sich beim Scrollen langsamer als der Text. Eine zweite Ebene zeigt den Blick durch die Türöffnung und verschiebt sich leicht gegenüber der Wand. Beide Ebenen verwenden dieselbe Bilddatei. Bei reduzierter Bewegung bleibt der Ausschnitt unverändert.
 - **Material.** Drei gerahmte Fotoausschnitte fächern sich um ihre untere Kante auf. Die Bewegung folgt dem Scrollweg in beide Richtungen.
-- **Leistungen.** Eine stehende Bildfläche wechselt mit der gerade gelesenen Leistung. Das erste Modell wächst aus Bronzezeichnungen zur beleuchteten Villa. Ein Schnitt führt zurück zur Zeichnung. Die vier weiteren Bilder zeigen anhand der Kundenfotos neu inszenierte Räume und Oberflächen bei warmem Seitenlicht. Auf dem Handy steht die gekennzeichnete Visualisierung direkt bei der Beschreibung.
-- **Navigation.** Ein Hausumriss mit Kamin und vierteiligem Fenster umfasst den aktuellen Menüpunkt. Beim Zeigen oder Fokussieren fährt er zum Ziel und zeichnet seine Dachkante nach. Im Mobilmenü erscheint das Motiv am gewählten Abschnitt.
-- **Entwurfsfilm.** Ein Lichtstreifen fällt über das Portal. Zwei geriffelte Holzflügel schwenken auf und geben den Blick auf einen eigens visualisierten Innenraum mit Travertinbank frei. Die Kamera fährt durch die offenen Flügel in den Raum. Im Innenraum laufen die Fugen des Bodens schneller unter dem Blickpunkt entlang als die Rückwand. Am Ende rahmt ein zweiter Bogen den hinteren Durchgang. Die Flügel schließen sich wieder.
+- **Leistungen.** Die Bildfläche folgt der aktuell gelesenen Leistung. Zwei 3D-Studien zeigen, wie ein leerer Raum zwei Nutzungsbereiche bekommt und wie eine Glättkelle eine Wand bearbeitet. Die Raumstudie beginnt mit freigelegtem Mauerwerk und führt über Spachtelarbeiten, Dielen und Trockenbau bis zu den Möbeln und der Beleuchtung. Die drei weiteren Leistungen zeigen gekennzeichnete Visualisierungen nach Kundenfotos. Auf dem Handy steht jedes Motiv direkt bei seiner Beschreibung.
+- **Navigation.** Ein dezenter Bogen rahmt den aktuellen Menüpunkt ein. Er folgt dem Fokus und der Zeigerbewegung. Die Dachkontur bleibt Teil des Firmenzeichens.
+- **Ein Raum. Drei Details.** Ein Foto aus dem Betrieb zeigt die Doppellinie der Akzentwand, die Fensterlaibung und die Sockelleiste. Die Bildmarken und die Liste öffnen denselben Ausschnitt. Über die Gesamtansicht oder Escape geht es zurück. Ohne JavaScript bleiben das Originalmotiv und die aufklappbaren Erklärungen erhalten.
 - **Projekte.** Großformatige Fotografien schieben sich auf breiten Displays übereinander. Die linke Motivliste erlaubt die direkte Auswahl. Auf dem Handy öffnen sich die Bildausschnitte beim Einrollen. Die Bildansicht unterstützt Vergrößern, Blättern und Wischen.
-- **Zusammenarbeit.** Ein Messingstift zeichnet den Grundriss. Vier Materialmuster heben sich aus dem Kasten. Das Mauerwerk wächst Reihe um Reihe. Zum Schluss fällt Licht in die fertige Modellküche. Beim Scrollen kippen die vier Ausschnitte leicht ins Blickfeld. Nummer, Titel und Beschreibung erscheinen nacheinander.
-- **Einsatzgebiet.** Beim Scrollen richtet sich das Relief auf. Streiflicht wandert über die Höhenzüge und eine helle Kontur folgt der Landesgrenze. Rheinturm und Kölner Dom erscheinen nacheinander. Ein Lichtpunkt wandert zwischen den pulsierenden Stadtmarken. Die Bewegung lässt sich direkt an der Karte pausieren.
+- **Zusammenarbeit.** Je acht Sekunden begleiten die Grundrissskizze, die Materialauswahl und die Bodenarbeiten. Die zwölf Sekunden lange Schlussszene zeigt Spachteln, Anstrich, Montage der Küchenzeile und Einrichtung. Die Lampen gehen nacheinander an.
+- **Einsatzgebiet.** Die dezente Geländeschattierung und die Außenkontur von NRW erscheinen beim Scrollen. Düsseldorf und Köln werden nacheinander eingeblendet. Die Karte bleibt bis zum Verlassen des Sichtbereichs ruhig.
 - **Kontakt.** Eine helle Formularfläche steht auf dunkelgrünem Grund. Beschriftungen, Feldzustände und die direkte Telefonnummer bleiben gut erkennbar.
 - **Footer.** Die elfenbeinfarbene Wortmarke erscheint auf einer eigens generierten Travertinansicht. Die senkrechten Rillen fangen seitliches Licht ein.
 
-Die Scrollgeschwindigkeit bestimmt der Browser. Bei reduzierter Bewegung bleiben Bildausschnitte, Modell und Materialfächer ruhig. Die acht freigestellten Motiongrafiken starten im sichtbaren Abschnitt automatisch und wiederholen sich. Jede Animation hat eine eigene Pausentaste. Bei reduzierter Bewegung ist zunächst das transparente Standbild zu sehen. Illustrative Studien sind als solche beschriftet. Die Projektgalerie zeigt Aufnahmen aus dem Betrieb.
+Die Scrollgeschwindigkeit bestimmt der Browser. Bei reduzierter Bewegung bleiben Bildausschnitte, Karte und Materialfächer ruhig. Die acht freigestellten Filme starten im sichtbaren Abschnitt automatisch und wiederholen sich. Jede Animation hat eine eigene Pausentaste. Bei reduzierter Bewegung ist zunächst das transparente Standbild zu sehen. Illustrative Studien sind als solche beschriftet. Die Projektgalerie zeigt Aufnahmen aus dem Betrieb.

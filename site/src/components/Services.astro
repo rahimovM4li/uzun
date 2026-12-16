@@ -16,25 +16,24 @@ import Film from "./Film.astro";
     </div>
     <div class="section-head">
       <h2 id="services-heading" data-arrival>
-        Was wir für
+        Was wir innen
         <br />
-        <em>Sie bauen.</em>
+        <em>verändern.</em>
       </h2>
       <p>
-        Von der tragenden Struktur bis zum letzten Detail. Fünf Leistungen für
-        Ihr Bauvorhaben.
+        Sie können einzelne Arbeiten beauftragen oder die Renovierung Ihrer Räume als Paket anfragen.
       </p>
     </div>
     <div class="services-layout">
-      <div class="service-stage">
+      <div class="service-stage" style={`--portion: ${1 / services.length}`}>
         <div class="stage-pics">
           {services.map((s, i) => (
             <div
               class:list={["stage-slide", { active: i === 0 }]}
               aria-hidden={i !== 0}
             >
-              {s.image === "modell" ? (
-                <Film id="entwurf" title="Axonometrische Rohbaustudie" compact />
+              {"film" in s ? (
+                <Film id={s.film} title={s.title} compact />
               ) : (
                 <Photo asset={s.image} />
               )}
@@ -56,7 +55,7 @@ import Film from "./Film.astro";
         </div>
         <div class="stage-foot">
           <span>
-            Leistung <b id="stage-number">01</b> / 05
+            Leistung <b id="stage-number">01</b> / {String(services.length).padStart(2,"0")}
           </span>
           <div class="stage-track">
             <i></i>
@@ -66,6 +65,7 @@ import Film from "./Film.astro";
       <div class="service-list">
         {services.map((s, i) => (
           <article
+            id={s.name.toLowerCase()}
             class:list={["service", { active: i === 0 }]}
             data-service={i}
           >
@@ -84,9 +84,9 @@ import Film from "./Film.astro";
               </svg>
             </div>
             <p>{s.description}</p>
-            <div class="service-mobile-img">
-              {s.image === "modell" ? (
-                <Film id="entwurf" title="Axonometrische Rohbaustudie" compact />
+            <div class:list={["service-mobile-img", {"service-film": "film" in s}]}>
+              {"film" in s ? (
+                <Film id={s.film} title={s.title} compact />
               ) : (
                 <div class="service-study" data-depth>
                   <Photo asset={s.image} sizes="100vw" />

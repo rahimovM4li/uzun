@@ -12,7 +12,7 @@ import "../styles/process.css";
     </header>
     <ol class="process-steps" role="list">
       {process.map(([shot, alt, title, copy], i) => (
-        <li class="process-step">
+        <li class="process-step" id={shot === "fertigstellung" ? "uebergabe" : shot}>
           <div class="study-plate" data-depth>
             <Film id={shot} title={alt} compact />
           </div>

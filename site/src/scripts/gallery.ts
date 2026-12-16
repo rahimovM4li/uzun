@@ -3,64 +3,9 @@ type Slide = {
   srcset: string;
   alt: string;
   title: string;
-  kind: string;
 };
 export function setupImages(signal: AbortSignal) {
   const opts = { signal };
-  const hero = document.querySelector<HTMLElement>("[data-slides]");
-  if (hero) {
-    const slides: Slide[] = JSON.parse(hero.dataset.slides!);
-    let at = 0;
-    let animation: Animation | undefined;
-    function change(offset: number) {
-      at = (at + offset + slides.length) % slides.length;
-      const slide = slides[at],
-        img = hero!.querySelector("img")!;
-      const avif = hero!.querySelector<HTMLSourceElement>(
-        'source[type="image/avif"]',
-      )!;
-      avif.media = at === 0 ? "all" : "not all";
-      hero!.dataset.motif = String(at);
-      img.srcset = slide.srcset;
-      img.src = slide.src;
-      img.alt = slide.alt;
-      hero!.querySelector(".hero-kind")!.textContent =
-        slide.kind;
-      hero!.querySelector(".frame-count strong")!.textContent = String(
-        at + 1,
-      ).padStart(2, "0");
-      hero!.style.setProperty(
-        "--amount",
-        ((at + 1) / slides.length) * 100 + "%",
-      );
-      document.getElementById("hero-announcement")!.textContent =
-        "Bild " +
-        (at + 1) +
-        " von " +
-        slides.length +
-        ". " +
-        slide.kind +
-        ", " +
-        slide.title +
-        ".";
-      animation?.cancel();
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-        animation = img.animate(
-          [
-            { clipPath: "inset(0 0 0 16%)", opacity: 0.45 },
-            { clipPath: "inset(0)", opacity: 1 },
-          ],
-          { duration: 420, easing: "cubic-bezier(.22,.7,.25,1)" },
-        );
-    }
-    hero
-      .querySelector(".next")!
-      .addEventListener("click", () => change(1), opts);
-    hero
-      .querySelector(".prev")!
-      .addEventListener("click", () => change(-1), opts);
-    signal.addEventListener("abort", () => animation?.cancel(), { once: true });
-  }
   const dialog = document.querySelector<HTMLDialogElement>(".lightbox");
   if (dialog) {
     const photos: (Slide & { category: string })[] = JSON.parse(

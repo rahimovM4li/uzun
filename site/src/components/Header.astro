@@ -2,7 +2,7 @@
 import { navigation, company } from "../data/site";
 import Icon from "./Icon.astro";
 import AnimatedLogo from "./AnimatedLogo.astro";
-import NavHouse from "./NavHouse.astro";
+import NavFrame from "./NavFrame.astro";
 const items = [["Start", "start"], ...navigation];
 const home = Astro.url.pathname === "/";
 const base = home ? "" : "/";
@@ -23,7 +23,7 @@ const base = home ? "" : "/";
       aria-label="Hauptnavigation"
       data-visible={home ? "true" : "false"}
     >
-      <NavHouse class="moving-house" />
+      <NavFrame class="nav-marker" />
       {items.map(([label, id], i) => (
         <a
           href={base + "#" + id}
@@ -46,7 +46,7 @@ const base = home ? "" : "/";
         aria-expanded="false"
       >
         <svg
-          class="menu-house-icon"
+          class="menu-icon"
           viewBox="0 0 36 36"
           aria-hidden="true"
           fill="none"
@@ -55,8 +55,8 @@ const base = home ? "" : "/";
           stroke-linecap="round"
           stroke-linejoin="round"
         >
-          <path class="menu-roof" d="m3.5 15 13-9 7 4.7V7h3v5.7l5.5 3.8" />
-          <path d="M7.5 19.5h21M7.5 25h15" />
+          <path class="menu-line" d="M6 10h24" />
+          <path d="M6 18h18M6 26h24" />
         </svg>
       </button>
     </div>
@@ -78,8 +78,7 @@ const base = home ? "" : "/";
         stroke-linecap="round"
         stroke-linejoin="round"
       >
-        <path d="m3.5 15 13-9 7 4.7V7h3v5.7l5.5 3.8" />
-        <path d="m13 17 9 9m0-9-9 9" />
+        <path d="M10 10l16 16M26 10 10 26" />
       </svg>
     </button>
   </div>
@@ -92,7 +91,7 @@ const base = home ? "" : "/";
         aria-current={home && i === 0 ? "location" : undefined}
       >
         <span class="menu-name">
-          <NavHouse class="menu-name-house" />
+          <NavFrame class="menu-name-marker" />
           <span>{label}</span>
         </span>
         <Icon name="up" />

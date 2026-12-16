@@ -1,12 +1,10 @@
 ---
 import { outline } from "../data/nrw";
-import Icon from "./Icon.astro";
-import RhineLandmark from "./RhineLandmark.astro";
 import "../styles/region.css";
 const cities = [
-  { x: 146, y: 277, name: "Düsseldorf", labelX: 25, labelY: -49 },
-  { x: 168, y: 331, name: "Köln", labelX: 72, labelY: -11 },
-] as const;
+  { x: 146, y: 277, name: "Düsseldorf" },
+  { x: 168, y: 331, name: "Köln" },
+];
 ---
 
 <section id="einsatzgebiet" class="region" aria-labelledby="region-heading">
@@ -18,94 +16,32 @@ const cities = [
         <em>Nordrhein-<wbr />Westfalen<span class="dot">.</span></em>
       </h2>
       <p class="prose" data-arrival>
-        In Köln, Düsseldorf und darüber hinaus. Wir betreuen private und
-        gewerbliche Bauvorhaben in ganz NRW.
+        Wir renovieren Wohnungen und Gewerberäume in Köln, Düsseldorf und ganz NRW.
+        Nennen Sie uns bei Ihrer Anfrage den Ort oder die Postleitzahl.
       </p>
     </div>
-    <figure class="map-plate" data-depth>
-      <svg
-        class="map"
-        viewBox="-16 0 540 464"
-        role="img"
-        aria-label="Reliefkarte von Nordrhein-Westfalen mit dem Düsseldorfer Rheinturm und dem Kölner Dom weiter südlich"
-      >
+    <figure class="map-plate" data-arrival="repeat">
+      <svg class="map" viewBox="5 9 491 465" role="img"
+        aria-label="Nordrhein-Westfalen mit den Städten Düsseldorf und Köln">
         <defs>
           <path id="map-land" d={outline} pathLength="1" />
           <clipPath id="map-boundary"><use href="#map-land" /></clipPath>
-          <linearGradient id="map-bronze">
-            <stop stop-color="#b77e45" /><stop offset=".24" stop-color="#fff5c9" />
-            <stop offset=".51" stop-color="#ffe2a6" /><stop offset=".75" stop-color="#ab6939" />
-            <stop offset="1" stop-color="#ffe2a3" />
-          </linearGradient>
-          <linearGradient id="map-gold" x2=".95" y2=".6">
-            <stop stop-color="#97673d" /><stop offset=".23" stop-color="#ffe1a3" />
-            <stop offset=".61" stop-color="#ae7d41" /><stop offset=".82" stop-color="#ffdea1" />
-            <stop offset="1" stop-color="#b6773b" />
-          </linearGradient>
-          <linearGradient id="map-wash" x1="0" x2="1" y1="0" y2=".35">
-            <stop stop-color="#ffe7b0" stop-opacity="0" />
-            <stop offset=".5" stop-color="#fff0c2" stop-opacity=".33" />
-            <stop offset="1" stop-color="#ffe7b0" stop-opacity="0" />
-          </linearGradient>
-          <radialGradient id="city-glow">
-            <stop stop-color="#ffbf56" /><stop offset="1" stop-color="#ffaf48" stop-opacity="0" />
-          </radialGradient>
-          <pattern id="map-grid" width="39" height="39" patternUnits="userSpaceOnUse">
-            <path d="M-3 0H3M0 -3V3M36 0H39V3M0 36V39H3M36 39H39V36" stroke="#eddbb6" stroke-width=".85" />
-          </pattern>
         </defs>
-
-        <rect x="-16" width="540" height="464" fill="url(#map-grid)" opacity=".26" />
-        <g class="map-compass" transform="translate(462 61)">
-          <circle r="23" fill="none" stroke="#f0d7a4" stroke-opacity=".44" stroke-width=".8" />
-          <circle r="26" fill="none" stroke="#edcf9f" stroke-dasharray="1 4.1" stroke-width="2" />
-          <path d="M0 -21 -7 12 0 6 7 12Z" stroke="#ffdeb4" fill="url(#map-bronze)" />
-          <path d="M0 -19V5L6 10Z" fill="#624c37" />
-          <text y="-34" font-size="12" text-anchor="middle" fill="#ffe7bf">N</text>
+        <use href="#map-land" fill="#c9cebf" />
+        <g clip-path="url(#map-boundary)">
+          <image class="map-terrain" width="520" height="520" href="/bilder/nrw-gelaende.webp" />
         </g>
-
-        <g class="map-orbit">
-          <g transform="translate(4 27) scale(1 .82)">
-            <use href="#map-land" transform="translate(3 35)" fill="#040e09" opacity=".8" style="filter:blur(11px)" />
-            <use href="#map-land" transform="translate(0 26)" fill="#111e16" stroke="#947040" stroke-width="2" />
-            <use href="#map-land" transform="translate(0 22)" fill="url(#map-gold)" stroke="#784f2a" stroke-width="2" />
-            <use href="#map-land" transform="translate(0 18)" fill="#172f26" stroke="#efd69d" stroke-width="1.6" />
-            {[15,12,9,6,3].map(dy=>
-              <use href="#map-land" transform={`translate(0 ${dy})`} fill="#18382d" stroke="#38604b" stroke-width=".8" />)}
-            <g class="map-surface">
-              <use href="#map-land" fill="#365b4a" stroke="url(#map-gold)" stroke-width="5" />
-              <g clip-path="url(#map-boundary)">
-                <image width="520" height="520" href="/bilder/nrw-relief.webp" />
-                <rect class="map-sun" width="320" height="520" fill="url(#map-wash)" />
-                <rect width="520" height="520" fill="url(#map-grid)" opacity=".28" />
-              </g>
-              <use href="#map-land" class="map-edge" fill="none" stroke="#ffebba" stroke-width="2.1" />
-              <path class="map-arc" d="M146 277Q112 324 168 331" pathLength="1" fill="none" stroke="#ffe2a0" stroke-width="2" />
-              <path class="map-travel" d="M146 277Q112 324 168 331" pathLength="1" fill="none" stroke="#fffcce" stroke-linecap="round" stroke-width="5" />
-              {cities.map(({ x, y, name, labelX, labelY }, i) => (
-                <g transform={`translate(${x} ${y})`} style={`--beat:${i * 1350}ms`}>
-                  <g class:list={["map-city", i === 0 ? "duesseldorf" : "koeln"]}>
-                    <circle r="34" class="map-glow" fill="url(#city-glow)" />
-                    <circle r="12" class="map-wave" fill="none" stroke="#ffda90" stroke-width="1.75" opacity="0" />
-                    <circle r="10.8" fill="#14251e" stroke="#ffe09b" stroke-width="2.1" />
-                    <circle r="5.8" fill="#fff4c4" />
-                    <g transform="scale(1 1.22)">
-                      <g class="landmark"><RhineLandmark city={name} /></g>
-                      <g transform={`translate(${labelX} ${labelY})`}>
-                        <text class="map-label" fill="#fff7df">{name}</text>
-                      </g>
-                    </g>
-                  </g>
-                </g>
-              ))}
+        <use href="#map-land" class="map-line" stroke="#828977" stroke-width="1.15" fill="none" />
+        {cities.map(({x,y,name},i) => (
+          <g transform={`translate(${x} ${y})`}>
+            <g class:list={["map-city", {second: i===1}]}>
+              <circle r="8" fill="#884522" stroke="#fffaf0" stroke-width="2.6" />
+              <text class="map-label" x="17" y="1" dominant-baseline="middle">{name}</text>
             </g>
           </g>
-        </g>
+        ))}
       </svg>
-      <a class="map-source" href="/impressum/#kartendaten">Kartendaten</a>
-      <button type="button" class="map-motion" aria-label="Kartenanimation pausieren" hidden>
-        <Icon name="pause" size={16} /><Icon name="play" size={16} />
-      </button>
+      <figcaption><a class="map-source" href="/impressum/#kartendaten">Kartendaten</a></figcaption>
     </figure>
   </div>
 </section>

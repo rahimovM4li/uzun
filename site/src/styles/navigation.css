@@ -1,7 +1,7 @@
-/* A single gable moves along the navigation and settles over the selected room. */
+/* An arched doorway follows the selected section. */
 .desktop-nav {
   --bay: clamp(76px, 6.7vw, 110px);
-  --house-index: 0;
+  --marker-index: 0;
   position: relative;
   isolation: isolate;
   align-items: center;
@@ -13,7 +13,7 @@
   flex: 0 0 var(--bay);
   width: var(--bay);
   height: 50px;
-  padding: 8px 0 0;
+  padding: 2px 0 0;
   border-radius: 6px;
   color: #393a32;
   font: 520 clamp(13px, 1.04vw, 16px)/1 var(--display-sans);
@@ -24,52 +24,49 @@
   color: #221e1a;
   font-weight: 680;
 }
-.moving-house {
+.nav-marker {
   position: absolute;
   z-index: -1;
   left: 0;
   top: 50%;
   width: var(--bay);
-  height: 47px;
+  height: 42px;
   pointer-events: none;
-  transform: translate(calc(var(--house-index) * 100%), -50%);
+  transform: translate(calc(var(--marker-index) * 100%), -50%);
   transition:
     transform 0.42s cubic-bezier(0.22, 0.85, 0.25, 1),
     opacity 0.2s;
 }
-.desktop-nav[data-visible="false"] .moving-house {
+.desktop-nav[data-visible="false"] .nav-marker {
   opacity: 0;
 }
-.house-face {
+.marker-face {
   fill: #eedec9;
-  stroke: #b28960;
+  stroke: none;
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
-.house-eave {
+.marker-edge {
   stroke: #815d3d;
-  stroke-width: 1.65;
+  stroke-width: 1.1;
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
-}
-.house-window {
-  fill: #9c6a3e;
 }
 .masthead .menu-toggle {
   border-radius: 10px;
   background: #eaddcc;
   color: #30291f;
 }
-.menu-house-icon {
+.menu-icon {
   width: 31px;
   height: 31px;
 }
-.menu-house-icon .menu-roof {
+.menu-icon .menu-line {
   transition: transform 0.22s var(--ease);
   transform-origin: 50% 50%;
 }
-.menu-toggle:is(:hover, :focus-visible) .menu-roof {
+.menu-toggle:is(:hover, :focus-visible) .menu-line {
   transform: translateY(-2px);
 }
 .menu-top .menu-close {
@@ -91,7 +88,7 @@
   align-items: center;
   padding: 6px 25px 3px 20px;
 }
-.menu-name-house {
+.menu-name-marker {
   position: absolute;
   inset: -5px -5px -4px;
   z-index: -1;
@@ -103,17 +100,14 @@
     opacity 0.24s,
     transform 0.35s var(--ease);
 }
-.menu-name-house .house-face {
+.menu-name-marker .marker-face {
   fill: #35322c;
   stroke: #977657;
 }
-.menu-name-house .house-eave {
+.menu-name-marker .marker-edge {
   stroke: #ddb085;
 }
-.menu-name-house .house-window {
-  fill: #dbad80;
-}
-.menu-dialog nav a:is([aria-current], :focus-visible) .menu-name-house {
+.menu-dialog nav a:is([aria-current], :focus-visible) .menu-name-marker {
   opacity: 1;
   transform: none;
 }
@@ -121,10 +115,10 @@
   color: #f3dcc3;
 }
 .menu-dialog nav a .menu-name {
-  padding-top: 12px;
+  padding-top: 6px;
 }
 @media (hover: hover) and (pointer: fine) {
-  .menu-dialog nav a:hover .menu-name-house {
+  .menu-dialog nav a:hover .menu-name-marker {
     opacity: 1;
     transform: none;
   }
@@ -163,11 +157,11 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .menu-dialog[open] [aria-current] .house-eave {
+  .menu-dialog[open] [aria-current] .marker-edge {
     stroke-dasharray: 1;
-    animation: trace-mobile-eave 0.6s 0.12s both;
+    animation: trace-mobile-marker 0.6s 0.12s both;
   }
-  @keyframes trace-mobile-eave {
+  @keyframes trace-mobile-marker {
     from {
       stroke-dashoffset: 1;
     }
@@ -177,9 +171,9 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .moving-house,
-  .menu-name-house,
-  .menu-house-icon .menu-roof {
+  .nav-marker,
+  .menu-name-marker,
+  .menu-icon .menu-line {
     transition: none;
   }
 }

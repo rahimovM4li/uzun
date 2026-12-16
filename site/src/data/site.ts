@@ -7,12 +7,12 @@ export const company = {
   email: "info-uzunbau@web.de",
   founded: "2026-08",
   regions: ["Köln", "Düsseldorf", "Nordrhein-Westfalen"],
-  slogan: "Wir bauen Ihre Ideen.",
+  slogan: "Innenausbau im Bestand.",
 };
 export const seo = {
-  title: "UZUN Bau & Ausbau | Rohbau, Innenausbau & Sanierung in NRW",
+  title: "Innenausbau & Kernsanierung in NRW | UZUN Bau & Ausbau",
   description:
-    "UZUN Bau & Ausbau – Rohbau, Innenausbau, Renovierung, Sanierung und Malerarbeiten in Köln, Düsseldorf und NRW. Jetzt Bauvorhaben anfragen.",
+    "UZUN Bau & Ausbau renoviert Wohnungen und Gewerberäume in Köln, Düsseldorf und ganz NRW. Vom Trockenbau über Spachtel- und Malerarbeiten bis zur Kernsanierung.",
   origin: (import.meta.env.PUBLIC_SITE_URL || "").replace(/\/$/, ""),
   indexed:
     import.meta.env.PUBLIC_INDEXING === "true" &&
@@ -30,9 +30,7 @@ export const alt: Record<PhotoKey, string> = {
   "leistung-kueche": "KI-Visualisierung einer Küche mit weißen Fronten, Holztür und durchgehendem Boden",
   "leistung-fenster": "KI-Visualisierung einer freigelegten Wand mit Spuren von Fliesenkleber am offenen Fenster",
   "leistung-wand": "KI-Visualisierung einer graublauen Wand mit zwei schmalen Farbstreifen im Streiflicht",
-  modellstudie: "Architekturmodell eines hellen zweigeschossigen Hauses mit Holzlamellen auf einem Bronzesockel",
-  fassade:
-    "Architekturstudie einer auskragenden Sichtbetonfassade mit zurückgesetzten Fenstern im Abendlicht",
+  innenraum: "KI-Symbolbild eines Handwerkers im UZUN-Shirt, der eine Wandkante in einem renovierten Altbau prüft",
   wohnraum:
     "Heller Wohnraum mit holzfarbenem Boden und einem Fenster neben einer Wandnische",
   material: "Nahaufnahme der Bodenstruktur entlang der weißen Küchenfront",
@@ -57,113 +55,115 @@ export function photo(key: PhotoKey) {
     alt: alt[key],
   };
 }
-export const heroSlides: { key: PhotoKey; title: string; kind: string }[] = [
-  { key: "modellstudie", title: "Das Modell", kind: "Modellvisualisierung" },
-  { key: "fassade", title: "Die Fassade", kind: "Architekturstudie" },
-];
-export const services: {
+
+type Service = {
   name: string;
   description: string;
-  image: PhotoKey | "modell";
   caption: string;
   motif: string;
-}[] = [
-  {
-    name: "Rohbau",
-    description:
-      "Die Grundlage für Ihr Bauvorhaben. Wir setzen die bauliche Struktur um und stimmen die Ausführung auf die Anforderungen Ihres Projekts ab.",
-    image: "modell",
-    caption: "Tragwerk · schematische Darstellung",
-    motif:
-      "M3 22 17 14 29 21 15 29ZM3 22v-9l14-8 12 7v9M3 13l12 8 14-9M15 21v8",
-  },
+} & (
+  | { film: "raumteilung" | "spachteln"; title: string }
+  | { image: PhotoKey }
+);
+
+export const services: Service[] = [
   {
     name: "Innenausbau",
     description:
-      "Vom Raumzuschnitt bis zur Oberfläche gestalten wir Innenräume, die zu Ihrem Alltag und Ihrer Nutzung passen.",
-    image: "leistung-wohnraum",
-    caption: "KI-Visualisierung · Wand und Boden",
-    motif: "M4 28V5h24v23H4ZM4 5l8 7h10l6-7M12 12v10l-8 6m8-6h10l6 6m-6-16v10",
+      "Aus einem großen Wohnraum kann ein separates Arbeitszimmer entstehen. Wir setzen Trockenbauwände und planen die Türöffnung so, dass beide Bereiche gut zugänglich bleiben.",
+    film: "raumteilung",
+    title: "Rohe Wände werden gespachtelt, Dielen verlegt und ein Arbeitszimmer mit Schiebetür eingerichtet",
+    caption: "Innenausbau · 3D-Studie",
+    motif: "M3 26V6h26v20H18m-6 0H3m10-20v9h6m-6 0v5m5 6v-6a6 6 0 0 0-6 6",
   },
   {
-    name: "Renovierung",
+    name: "Kernsanierung",
     description:
-      "Neue Oberflächen geben bestehenden Räumen einen anderen Charakter. Wir modernisieren Ihre Wohn- und Gewerbeflächen nach Ihren Wünschen.",
-    image: "leistung-kueche",
-    caption: "KI-Visualisierung · Küche im Bestand",
-    motif: "M3 10h22l-5-5m9 17H7l5 5M8 15h15",
-  },
-  {
-    name: "Sanierung",
-    description:
-      "Wir betrachten die vorhandene Bausubstanz und besprechen mit Ihnen, welche Arbeiten Ihre Räume für die weitere Nutzung brauchen.",
+      "Wir entfernen alte Beläge und nicht mehr benötigte Einbauten. Anschließend bereiten wir Wände, Decken und Böden für den neuen Innenausbau vor.",
     image: "leistung-fenster",
-    caption: "KI-Visualisierung · Freigelegter Untergrund",
+    caption: "KI-Visualisierung · Freigelegte Wand",
     motif: "m3 13 13-8 13 8-13 8Zm0 5 13 8 13-8M3 23l13 8 13-8",
+  },
+  {
+    name: "Spachtelarbeiten",
+    description:
+      "Wir schließen Fugen, gleichen Unebenheiten aus und spachteln bei Bedarf ganze Wand- und Deckenflächen. Nach dem Trocknen schleifen wir die Flächen für den Anstrich.",
+    film: "spachteln",
+    title: "Eine Glättkelle zieht die Spachtelmasse in überlappenden Bahnen ab",
+    caption: "Wand glätten · 3D-Studie",
+    motif: "M3 7h26l-4 12H7ZM9 19v3h14v-3m-9 3v5a2 2 0 0 0 4 0v-5",
   },
   {
     name: "Malerarbeiten",
     description:
-      "Saubere Oberflächen und aufeinander abgestimmte Farben geben Ihren Innenräumen ein stimmiges Gesamtbild.",
+      "Wir schützen Böden und Türrahmen, grundieren den Untergrund nach Bedarf und streichen Wände und Decken. Bei farbigen Flächen achten wir auf saubere Abschlüsse an Ecken und Kanten.",
     image: "leistung-wand",
-    caption: "KI-Visualisierung · Farbkante im Streiflicht",
+    caption: "KI-Visualisierung · Farbkante",
     motif: "M4 5h18v7H4zM22 8h5v9H15v5m-2 0h4v8h-4z",
+  },
+  {
+    name: "Renovierung",
+    description:
+      "Für eine komplette Wohnung oder einzelne Zimmer kombinieren wir die nötigen Arbeiten. Wir stimmen mit Ihnen ab, was bleiben soll und in welcher Reihenfolge wir die Räume renovieren.",
+    image: "leistung-kueche",
+    caption: "KI-Visualisierung · Küche im Bestand",
+    motif: "M3 10h22l-5-5m9 17H7l5 5M8 15h15",
   },
 ];
 export const projects: { key: PhotoKey; title: string; category: string }[] = [
-  { key: "wohnraum", title: "Raum im Tageslicht", category: "Innenausbau" },
-  { key: "fliese", title: "Fliese für Fliese", category: "Sanierung" },
-  { key: "flur", title: "Übergänge im Bestand", category: "Renovierung" },
+  { key: "wohnraum", title: "Akzentwand im Wohnraum", category: "Malerarbeiten" },
+  { key: "fliese", title: "Fliesen an der Vorwand", category: "Badsanierung" },
+  { key: "flur", title: "Durchgehender Boden im Flur", category: "Innenausbau" },
 ];
 export const process = [
   [
     "anfrage",
-    "Ein Stift zeichnet den Grundriss",
+    "Ein Stift zeichnet die Raumaufteilung",
     "Anfrage",
-    "Sie erzählen uns von Ihrem Vorhaben, Ihren Wünschen und den wichtigsten Rahmenbedingungen.",
+    "Welche Räume möchten Sie verändern? Beschreiben Sie uns den heutigen Zustand, die ungefähre Fläche und Ihre Wünsche.",
   ],
   [
     "abstimmung",
-    "Vier Materialmuster heben sich aus dem Musterkasten",
+    "Vier Oberflächen im Musterkasten",
     "Abstimmung",
-    "Gemeinsam besprechen wir die Anforderungen und legen die nächsten Schritte fest.",
+    "Wir klären, welche Flächen erhalten bleiben, wo neue Wände entstehen und welche Farben und Bodenbeläge zu Ihnen passen.",
   ],
   [
     "umsetzung",
-    "Ein Raummodell entsteht Stein für Stein",
+    "Bodenbelag und Sockelleisten werden im bestehenden Raum verlegt",
     "Umsetzung",
-    "Wir führen die vereinbarten Arbeiten nach der gemeinsam abgestimmten Planung aus.",
+    "Wir schützen die Flächen, die erhalten bleiben. Beim Ausbau achten wir besonders auf die Anschlüsse zwischen Wand, Boden und Sockelleiste.",
   ],
   [
     "fertigstellung",
-    "Küchenausbau und Beleuchtung im fertigen Modell",
-    "Fertigstellung",
-    "Wir schauen uns das Ergebnis gemeinsam an und klären die noch offenen Punkte.",
+    "Die Wände werden gespachtelt und grün gestrichen. Die Küche wird eingerichtet und die Leuchten gehen an.",
+    "Übergabe",
+    "Wir gehen mit Ihnen durch die renovierten Räume. Gemeinsam prüfen wir die Oberflächen, die Anschlüsse an Türen und die Übergänge zwischen den Böden.",
   ],
 ] as const;
 export const faq = [
   [
-    "Welche Leistungen bietet UZUN Bau & Ausbau an?",
-    "Unser Angebot umfasst Rohbau, Innenausbau, Renovierung, Sanierung und Malerarbeiten. Den Umfang besprechen wir anhand Ihres Vorhabens.",
+    "Welche Arbeiten übernimmt UZUN?",
+    "Wir sind auf den Innenausbau bestehender Wohnungen und Gewerberäume spezialisiert. Dazu gehören Trockenbau, Spachtel- und Malerarbeiten sowie Renovierungen und Kernsanierungen im Innenbereich.",
   ],
   [
-    "In welchen Regionen sind Sie tätig?",
-    "Wir arbeiten in Köln, Düsseldorf und in weiteren Orten in Nordrhein-Westfalen. Nennen Sie uns bei der Anfrage bitte den Projektort.",
+    "Kann ich nur eine Wand spachteln oder streichen lassen?",
+    "Ja. Nennen Sie uns die ungefähren Maße und beschreiben Sie die Oberfläche. Hilfreich ist auch, ob alte Farbe, Tapete oder Fliesen entfernt werden müssen.",
   ],
   [
-    "Kann ich einzelne Renovierungsarbeiten anfragen?",
-    "Ja. Beschreiben Sie uns den Raum und die gewünschten Arbeiten. Gemeinsam klären wir den passenden Umfang.",
+    "Was gehört zu einer kompletten Renovierung?",
+    "Das hängt vom Zustand der Räume ab. In einer Wohnung kann das zum Beispiel heißen, alte Tapeten zu entfernen, Wände glatt zu spachteln und anschließend die Wände und Decken zu streichen.",
   ],
   [
-    "Wie kann ich ein Bauvorhaben anfragen?",
-    "Rufen Sie uns an oder schreiben Sie uns eine E-Mail. Das Projektformular hilft Ihnen, die wichtigsten Angaben zusammenzustellen.",
+    "Wie planen wir eine neue Raumaufteilung?",
+    "Zeigen Sie uns, wo Türen, Fenster und Heizkörper liegen und wofür Sie den Raum nutzen möchten. Eine einfache Skizze mit Maßen hilft, die Position einer Trennwand und den Zugang zu beiden Bereichen zu besprechen.",
   ],
   [
-    "Arbeiten Sie auch für Gewerbekunden?",
-    "Ja. Neben privaten Eigentümern können auch Unternehmen, Hausverwaltungen und Bauträger ein Projekt anfragen.",
+    "Wo in NRW arbeiten Sie?",
+    "Wir renovieren private und gewerblich genutzte Räume in Köln, Düsseldorf und weiteren Orten in Nordrhein-Westfalen. Geben Sie bei der Anfrage bitte den Ort oder die Postleitzahl an.",
   ],
   [
     "Was benötigen Sie für eine erste Einschätzung?",
-    "Hilfreich sind der Ort, die gewünschte Leistung, der aktuelle Zustand und der ungefähre Umfang. Einen gewünschten Zeitraum können Sie ebenfalls nennen.",
+    "Nennen Sie uns den Ort, die Anzahl und Größe der Räume, die gewünschten Arbeiten und möglichst Ihren Zeitrahmen. Fotos vom jetzigen Zustand können Sie Ihrer E-Mail beifügen.",
   ],
 ];

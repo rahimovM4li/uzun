@@ -67,7 +67,6 @@
 .process,
 .contact,
 .about,
-.motion-section,
 .projects,
 .comparison,
 .faq {
@@ -184,9 +183,6 @@
 }
 .film figcaption {
   max-width: 95ch;
-}
-.motion-section {
-  padding-bottom: calc(var(--pad) * 0.75);
 }
 .projects {
   border-top: 1px solid var(--hair);

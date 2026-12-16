@@ -1,15 +1,5 @@
 {
-  "modellstudie": {
-    "width": 1536,
-    "height": 1024,
-    "widths": [
-      480,
-      800,
-      1200,
-      1536
-    ]
-  },
-  "fassade": {
+  "innenraum": {
     "width": 1536,
     "height": 1024,
     "widths": [
